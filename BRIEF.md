@@ -26,6 +26,11 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
 
 - No Christmas content or links on the page. It has one job: start a box. [Ben]
 
+## 3. Journey into the builder
+
+- "Build my box" sends people to the builder at step 1, the free meat choice, exactly as the current builder works. The free meat step stays first. [Ben]
+- The landing page shows all four box sizes and prices for information only. Every button goes to the free meat step, and the size is chosen in the builder. No builder changes. [Ben]
+
 ## The offer as it stands [Site]
 
 - Butcher Ben Box, regular order every 2 to 8 weeks, via Recharge.
