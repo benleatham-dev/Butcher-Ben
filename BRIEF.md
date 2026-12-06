@@ -31,6 +31,13 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
 - "Build my box" sends people to the builder at step 1, the free meat choice, exactly as the current builder works. The free meat step stays first. [Ben]
 - The landing page shows all four box sizes and prices for information only. Every button goes to the free meat step, and the size is chosen in the builder. No builder changes. [Ben]
 
+## 4. How it's built
+
+- A new page template in the current Shopify theme, using the theme's fonts, colours and basket, on a new page (address to be agreed, e.g. `/pages/family-meat-box`). [Ben]
+- Stripped-back header: logo only, no menu and no Christmas links. Footer kept for delivery, contact and legal links. [Ben]
+- Meta pixel, Recharge and Shopify analytics work as on the rest of the site. [Suggested]
+- The new template only affects the new page, which stays hidden from the menu and search until Ben approves it. Nothing on the existing site changes. [Suggested]
+
 ## The offer as it stands [Site]
 
 - Butcher Ben Box, regular order every 2 to 8 weeks, via Recharge.
