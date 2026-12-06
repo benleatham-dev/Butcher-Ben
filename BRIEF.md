@@ -8,14 +8,23 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
 
 - Ads for the Butcher Ben Box subscription on Meta currently send people to `/pages/build-your-box`. Too many leave at step 1 or 2 of the builder. [Ben]
 - The new page should explain the box to cold traffic before asking them to make choices, then hand them into the builder. [Suggested]
-- How we'll know it works: split Meta ad traffic 50/50 between the new page and the builder for 2 to 3 weeks; the winner is the one with the lower cost per first subscription order. [Ben]
-  - This needs two ad sets (or Meta's A/B test tool) with identical audience, creative and budget, differing only in the destination URL. [Suggested]
-  - Both URLs need UTM tags so Shopify and Recharge can attribute orders to each arm. [Suggested]
-
+- How we'll know it works: split Meta subscription ad traffic 50/50 between the new page and the builder. Main measure: the share of visitors who reach the box size step. First subscription orders are tracked too and used to confirm the winner once there are enough of them. [Ben]
+  - Changed from "cost per first order" because social traffic to the builder was 122 sessions with 0 orders in the last 30 days, too few to compare on orders. [Ben, 6 Dec]
+  - Needs: two ad sets (or Meta's A/B test tool) differing only in destination URL; UTM tags on both; an event fired when the size step is reached. [Suggested]
 - The ads lead on value against butchers (price per portion, beating premium butchers). The page's top section must repeat that promise. [Ben]
   - A comparative price claim needs evidence we can show and stand behind (ASA/CAP code: comparisons must be verifiable and like for like). [Suggested]
 
 - Ben has an existing price comparison against butchers/competitors. To be shared and checked before it goes on the page. [Ben]
+
+## 2. Audience and devices
+
+- Main audience: busy families (households of 3+), wanting convenience and a well-stocked freezer. [Ben]
+- All four box sizes shown equally, with no single box recommended. [Ben]
+  - The value comparison will need per-portion figures for each size, or a "from" figure for the best-value size. Decide once the comparison is shared. [Suggested]
+- Social traffic, last 30 days: mobile 81%, tablet 10%, desktop 9%. Design for phones first. [Site: Shopify analytics]
+- Social landing pages, last 30 days: whole cockerel 289, Christmas turkey 157, homepage 149, build-your-box 122 (0 orders, 44% bounce). [Site: Shopify analytics]
+
+- No Christmas content or links on the page. It has one job: start a box. [Ben]
 
 ## The offer as it stands [Site]
 
