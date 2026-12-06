@@ -38,6 +38,26 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
 - Meta pixel, Recharge and Shopify analytics work as on the rest of the site. [Suggested]
 - The new template only affects the new page, which stays hidden from the menu and search until Ben approves it. Nothing on the existing site changes. [Suggested]
 
+## 5. Content
+
+- Top section repeats the ads' promise: value against butchers, backed by the price comparison. [Ben]
+- Main trust proof: the farm (Telfit Farm photos, native breeds, every cut traced to a named farm) plus the satisfaction guarantee shown prominently. Trustpilot 4.6 shown, but small. [Ben]
+- Guarantee terms: any cut a customer isn't happy with is refunded or replaced in their next box, with no box returns needed. [Ben]
+- Under every "Build my box" button: "No commitment. Skip, pause or cancel any time before cut-off." Plus an FAQ explaining how cancelling works. [Ben]
+  - Customers can skip, pause and cancel online themselves, in their account. [Ben]
+
+## 6. Scope and timing
+
+- Live for ad traffic before Christmas, as soon as it's approved. [Ben]
+  - Christmas shopping will distort the A/B test, so read early results with care, and keep the test running into January before deciding. [Suggested]
+- First version: one landing page, one template, no builder changes. [Ben]
+- Not in the first version: separate versions for different ad angles, any change to the builder, Christmas content. [Suggested]
+
+## 7. Testing and sign-off
+
+- Ben approves the mock-up, then the built page on its hidden address, on his own phone, before any ad traffic goes to it. [Suggested]
+- Checks before going live: every button reaches the free meat step; Meta pixel fires on page view and button tap; UTM tags carry through to orders; works on iPhone and Android in Safari, Chrome and the Facebook/Instagram in-app browser. [Suggested]
+
 ## The offer as it stands [Site]
 
 - Butcher Ben Box, regular order every 2 to 8 weeks, via Recharge.
@@ -49,7 +69,9 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
 - Regenerative farms, native breeds, every cut traceable to a named farm (Telfit Farm, Yorkshire Dales).
 - Trustpilot 4.6 from 23 reviews.
 
-## Open points
+## Open points (needed before the mock-up is final)
 
-- Meta Ads connector needs re-authorising before Claude can see the live ads.
-- Site banner says first boxes arrive Thursday 10 December: confirm whether subscriptions are newly launched.
+1. The price comparison: Ben to share it so it can be checked as like for like, dated and fair on delivery costs.
+2. Copy or screenshots of the 2 or 3 best subscription ads, or re-sign in to the Meta Ads connector, so the top section matches them.
+3. Page address, e.g. `/pages/family-meat-box`.
+4. Site banner says first boxes arrive Thursday 10 December: confirm the delivery date the page should promise for new orders placed in December.
