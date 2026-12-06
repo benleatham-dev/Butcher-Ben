@@ -1,6 +1,6 @@
 # Brief: Meta ads subscription landing page
 
-Status: in progress, not approved.
+Status: approved by Ben, 6 December 2026. Suggestions marked [Suggested] in sections 1 to 7 were accepted with the brief.
 
 Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggested] Claude's idea, not agreed. [Assumed] gap filled to keep going.
 
