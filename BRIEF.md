@@ -160,3 +160,4 @@ Mock-up: `mockups/builder-plan-before-after.png`. Phone today is 1,471 px and 13
 - "When does it arrive?" paragraph becomes one line: first boxes date, "you'll choose your delivery date at the end", pause/change/cancel anytime. The old text says the date is picked "in your basket", which is no longer true.
 - Phone: the "Next, choose your cuts" button stays fixed at the bottom.
 - Desktop: everything fits on one screen.
+- Plan step: the "First boxes arrive…" line is dropped. "Pause, change or cancel anytime." is the main line under "How often", in larger type, with "You'll choose your delivery date at the end." as the small line beneath. Phone proposed: about 1,000 px, 90 words. [Ben, 7 Dec]

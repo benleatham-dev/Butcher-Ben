@@ -27,3 +27,4 @@
 | 7 Dec 2026 | The old basket hands a box-only basket over to Review, so subscriptions have five steps then checkout | Ben: Review is the basket for subscriptions; fewer steps, we are losing people |
 | 7 Dec 2026 | Desktop shows six delivery dates (two rows of three); phones keep four | Ben: lots of spare space on desktop |
 | 7 Dec 2026 | Review has an "About delivery prices" link (in the date question and under the price) that opens the basket's delivery fees pop-up | Ben asked for it |
+| 7 Dec 2026 | Plan step drops "First boxes arrive…" and leads with "Pause, change or cancel anytime" | Ben: the reassurance matters much more than the launch date |
