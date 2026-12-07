@@ -61,3 +61,4 @@
 | 7 Dec 2026 | Free meat step signed off and built on the theme branch (draft pull request 45, not live), with the heading beside a round Back arrow on phones for all five new-customer steps | Ben: "yes" to the final mock-up |
 | 7 Dec 2026 | Fill your box: smaller cut cards, no gap above "Cooking & storage", sausage links beside the count and smaller, tighter "Large box" label (mock-up drawn, awaiting Ben) | Ben: get more options on screen |
 | 7 Dec 2026 | Fill your box cards: a slightly bigger gap (6px more) between the pack line and "Cooking & storage" | Ben: so the two do not look combined |
+| 7 Dec 2026 | Fill your box: drop "Change size" and cut the explanation to one line (in the mock-up, awaiting sign-off) | Ben: "yes" to both |
