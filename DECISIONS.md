@@ -45,3 +45,4 @@
 | 7 Dec 2026 | Step bar letter spacing also follows the menu's tighter setting (.1em) on screens under 1440 px wide | Ben said yes to matching it |
 | 7 Dec 2026 | "Pause, change or cancel anytime" has no full stop | Ben asked for it |
 | 7 Dec 2026 | Plan step (screen 2) signed off and built on theme branch `ben/review-as-basket`, in the same pull request as Review (#45). "(up to N portions)" stays on the size cards, unchanged | Ben: "yes. now build it." He did not ask to change the portions wording |
+| 7 Dec 2026 | Plan step, desktop: 14 px more space between the step bar and the "Choose your plan" heading; Next now sits 636 px down | Ben: needs a bit more space there |

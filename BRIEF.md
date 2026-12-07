@@ -155,7 +155,7 @@ Ben: the phone design is good but it does not work on desktop. Proposed desktop 
 
 ### Step 2, "Choose your plan": agreed and built (7 Dec 2026)
 
-Built on theme branch `ben/review-as-basket` (pull request #45, draft). Not live. As built, the Next button is 622 px down on desktop. "Pause, change or cancel anytime" has no full stop. "(up to N portions)" stays on the size cards. "Edit my box" in the account keeps the older layout. Pictures of the build: `mockups/built-plan-desktop.png`, `mockups/built-plan-phone.png`.
+Built on theme branch `ben/review-as-basket` (pull request #45, draft). Not live. As built, the Next button is 636 px down on desktop, after 14 px of extra space was added above the heading at Ben's request; a small laptop shows about 650 px, so 14 px is left. "Pause, change or cancel anytime" has no full stop. "(up to N portions)" stays on the size cards. "Edit my box" in the account keeps the older layout. Pictures of the build: `mockups/built-plan-desktop.png`, `mockups/built-plan-phone.png`.
 Mock-up: `mockups/builder-plan-before-after.png`. Phone today is 1,471 px and 133 words; proposed is about 1,000 px and 96 words. [Suggested]
 - Box size cards keep the same content (name, price, choices, portions, badges) but are shorter.
 - "How often" becomes one row of four: 2 / 4 / 6 / 8 weeks.
