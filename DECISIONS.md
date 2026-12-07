@@ -42,3 +42,6 @@
 | 7 Dec 2026 | Plan step, desktop: "Pause, change or cancel anytime." sits on the same line as the "How often? Every…" heading (right-hand side); the Next button stays lined up with the bottom of the options | Ben: the previous placement did not look right; alignment matters on these screens |
 | 7 Dec 2026 | Alignment is checked by measurement on every screen before it is shown: shared left and right edges, shared top and bottom lines | Ben: "It's important to think a lot about alignment on these things" |
 | 7 Dec 2026 | Step bar labels ("Select your freebie" etc.): letter spacing tightened from .2em to .14em and size from .72rem to .7rem, the same as the site menu | Ben: bring it in line with the other menu text. Applies to all five steps |
+| 7 Dec 2026 | Step bar letter spacing also follows the menu's tighter setting (.1em) on screens under 1440 px wide | Ben said yes to matching it |
+| 7 Dec 2026 | "Pause, change or cancel anytime" has no full stop | Ben asked for it |
+| 7 Dec 2026 | Plan step (screen 2) signed off and built on theme branch `ben/review-as-basket`, in the same pull request as Review (#45). "(up to N portions)" stays on the size cards, unchanged | Ben: "yes. now build it." He did not ask to change the portions wording |
