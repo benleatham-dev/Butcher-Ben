@@ -54,3 +54,4 @@
 | 7 Dec 2026 | Phones, every step: the heading sits on the same line as the Back button, which becomes a round arrow button (proposal drawn, awaiting Ben) | Ben: put the header by the Back button on mobile to make more space |
 | 7 Dec 2026 | Free meat step keeps "You can change your choice anytime", now in bold | Ben: it is a key offer. I had cut it |
 | 7 Dec 2026 | Free meat step: the button reads "Get my free meat" (trying it in place of "Claim my offer") | Ben asked to try the word "get" |
+| 7 Dec 2026 | Free meat step: the button names the chosen cut ("Get beef mince", "Get chicken thighs", "Get sausages"). Replaces "Get my free meat" | Ben: he meant "get" as in "get beef mince" |
