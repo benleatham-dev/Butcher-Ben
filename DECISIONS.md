@@ -23,3 +23,4 @@
 | 7 Dec 2026 | Review needs its own desktop layout; proposal drawn, awaiting Ben | Ben: good on phone, not on desktop |
 | 7 Dec 2026 | All three Review questions use the same option button style | Ben: the questions looked different from each other and that looked strange |
 | 7 Dec 2026 | Question options use the site's existing card style (light outline, serif label, round tick) instead of heavy black buttons | Ben: the buttons were heavy and did not match the branding |
+| 7 Dec 2026 | Review built as the basket on theme branch `ben/review-as-basket`; Checkout goes straight to Shopify checkout | Ben: build it and remove the previous review process |

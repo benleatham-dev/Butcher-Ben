@@ -144,3 +144,11 @@ Ben: the phone design is good but it does not work on desktop. Proposed desktop 
 - No bar across the bottom on desktop; the right column does that job.
 - All three questions use one option button: white box with a dark outline, bold label, optional small line underneath, and a dark fill when chosen. This replaces the date buttons, the radio cards and the small chips. Phone: dates and meats two to a row, next-box options one to a row; question box 435 px. Desktop: dates four to a row, the other two three to a row; question box 318 px. [Ben, 7 Dec]
 - Option style changed to match the site's own box-size cards: paper background, thin soft outline, serif label, small round tick on the right. Chosen = cream background, dark outline, filled tick. No solid black fill. Phone question box 460 px, desktop 318 px. [Ben, 7 Dec]
+
+### Review screen: built on a branch (7 Dec 2026)
+- Built in the theme repo on branch `ben/review-as-basket` (pushed, not merged, not on any preview theme yet, not live). Picture of the built screen: `mockups/built-review.png`.
+- Checkout on Review goes straight to Shopify checkout; the basket page stays for Christmas, gifts and direct visits. [Ben]
+- Morning delivery is offered as a "Delivery time" choice in the summary once a weekday date is picked. [Assumed, Ben did not answer]
+- The account's edit screen is unchanged. [Assumed, Ben did not answer]
+- Saved answers and property names are unchanged, as the theme repo's new builder rules (7 Dec) require; only the words the customer reads changed.
+- Before live: preview theme, a real test subscription, Ben's OK, then squash-merge.
