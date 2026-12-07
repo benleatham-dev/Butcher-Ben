@@ -174,7 +174,7 @@ Mock-up: `mockups/builder-plan-before-after.png`. Phone today is 1,471 px and 13
 - Standing rule for every screen: check alignment by measurement before showing it. Items in a row share a top or bottom line; items in a column share a left or right edge. [Ben, 7 Dec]
 - Plan step, phones only: when the page opens, "Next, choose your cuts" is not pinned; it sits at the bottom of the page, below "How often?". Once the customer has scrolled down far enough to see it, it pins to the bottom of the screen and stays pinned if they scroll back up (for example to change size). On desktop it is never pinned; the whole step fits on one screen there. [Ben, 7 Dec]
 
-### Step 1, "Free meat for life": proposal (7 Dec 2026, not yet agreed)
+### Step 1, "Free meat for life": signed off and built (7 Dec 2026, Ben: "yes"), on draft pull request 45, not live
 
 Picture: `mockups/builder-freemeat-before-after.png`. Measured with the real site header.
 
