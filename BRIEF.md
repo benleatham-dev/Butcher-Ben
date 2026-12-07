@@ -75,3 +75,12 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
 2. Copy or screenshots of the 2 or 3 best subscription ads, or re-sign in to the Meta Ads connector, so the top section matches them.
 3. Page address, e.g. `/pages/family-meat-box`.
 4. Site banner says first boxes arrive Thursday 10 December: confirm the delivery date the page should promise for new orders placed in December.
+
+## Change 1 (7 Dec 2026): two audiences, pain points tested in the ads
+
+- Two ad sets: A. supermarket shoppers moving up; B. butcher shoppers wanting better value. [Ben]
+- Pain points are tested as 3 hooks per ad set, in the ads; each ad set sends to its own landing page. [Ben]
+- Busy families are an overlay on both, not a third group. [Ben]
+- Budget: £50+ a day in total. [Ben]
+- Supermarket page leads on provenance and quality, not price: the only supermarket comparison is Waitrose Organic, and mainstream premium ranges are likely cheaper per kg. [Suggested]
+- Butcher page leads on price per kg, backed by the comparison table. [Suggested]
