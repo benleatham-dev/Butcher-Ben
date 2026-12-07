@@ -9,3 +9,4 @@
 | 6 Dec 2026 | Built on branch `claude/meta-landing-page` in Butcher-Ben/ButcherBen-Theme (commit cdd215d), not merged, not live | Ben asked to build; publishing is Ben's decision |
 | 7 Dec 2026 | Two audiences (supermarket upgraders, butcher value); hooks tested in ads, one landing page per audience; families as overlay; £50+/day | Ben; traffic too thin to test many pages |
 | 7 Dec 2026 | Pare back the box builder one screen at a time, starting at Review; intent note for Review approved, mock-up made | Ben: the builder's information is overwhelming |
+| 7 Dec 2026 | Review: the two sold-out questions open in a panel that slides up from the bottom | Ben chose this over a swipe carousel, where the second question is easily missed |

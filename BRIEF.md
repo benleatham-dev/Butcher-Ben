@@ -91,7 +91,9 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
 - This reverses "no builder changes" in section 6. The 50/50 landing page test uses the builder as its baseline, so builder changes should not go live part-way through that test without deciding the order on purpose. [Suggested]
 - Screen 1 of 5, Review (mock-up: `mockups/builder-review-before-after.png`), not yet signed off: [Suggested]
   - Size and frequency become one "Change size or how often" link back to step 2.
-  - The sold-out and rather-not-have questions collapse to one line with "Change"; defaults unchanged (similar items, happy with anything).
+  - The sold-out and rather-not-have questions collapse to one line with "Change"; defaults unchanged (similar items, happy with anything). [Suggested]
+  - "Change" opens a panel that slides up from the bottom with both questions and a Done button (mock-up: `mockups/builder-review-sold-out-panel.png`). [Ben, 7 Dec]
+  - In the panel, "I'm happy with anything" is no longer its own card: leaving all the meats off means the same. [Suggested]
   - Freezer space comes off Review until the drawer figures are confirmed.
   - Cuts listed once; "Order summary" becomes "What you pay".
   - Subscription notice stays in full above the button; "You'll pick your delivery date next" goes under the button.
