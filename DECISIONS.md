@@ -59,3 +59,4 @@
 | 7 Dec 2026 | Free meat step: the "Get free ..." wording is the heading on each cut's card ("Get free beef mince", "Get free chicken thighs", "Get free sausages"). Round ticks stay, no button on each card, green button stays "Claim my offer". Replaces the three rows above | Ben: he meant the card heading |
 | 7 Dec 2026 | Free meat step, final wording: card headings read "Free beef mince", "Free chicken thighs", "Free sausages" (no "Get"); the green button reads "Get my free meat". Replaces the four rows above | Ben |
 | 7 Dec 2026 | Free meat step signed off and built on the theme branch (draft pull request 45, not live), with the heading beside a round Back arrow on phones for all five new-customer steps | Ben: "yes" to the final mock-up |
+| 7 Dec 2026 | Fill your box: smaller cut cards, no gap above "Cooking & storage", sausage links beside the count and smaller, tighter "Large box" label (mock-up drawn, awaiting Ben) | Ben: get more options on screen |
