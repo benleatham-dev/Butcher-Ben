@@ -100,3 +100,9 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
   - Edit my box and Gift a box are not touched.
   - Panel question: "If one of your cuts sells out. You can pick the swap yourself. If you'd rather not, what should we do?" The three options keep their names, because the automation reads them. [Ben, 7 Dec]
   - Not in this work: letting this choice decide the whole of every box ("Surprise me" = Ben picks the box). It needs its own brief because it changes the automation. [Ben, 7 Dec]
+- Review and the basket become one page, "Check and pay", for new box customers (mock-up: `mockups/builder-check-and-pay.png`), not yet signed off: [Ben, 7 Dec]
+  - The first delivery date is chosen on this page and is the only required choice; the button goes straight to checkout. [Ben]
+  - The soonest four dates are shown as buttons, with "See more dates" for the calendar. [Suggested]
+  - Freezer space is one line under the cuts. [Ben] It still uses the unconfirmed figures (25 litre drawer, 12 kg per drawer). [Assumed]
+  - Delivery instructions are a link that opens a text box. [Suggested]
+  - The basket page stays for Christmas orders, gift boxes and gift cards. [Suggested]
