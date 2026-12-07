@@ -115,3 +115,7 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
   - Only the date has no default; questions 2 and 3 start on "Similar items" and "happy with anything". [Suggested]
   - The question box is the same height on all three cards, so Back and Next never move. [Ben, 7 Dec]
   - The freezer line reads "Fills around X freezer drawer(s)", for example "Fills around 1½ freezer drawers"; the litres figure is dropped from the line. [Ben, 7 Dec; dropping litres is Suggested]
+  - Cut rows are compact: two to a row, small photo, no farm line; the free meat keeps a full-width row. [Ben, 7 Dec]
+  - Sold-out question reworded: "We keep your box the same wherever possible. If a cut does sell out, we'll fill the gap and email you what's gone in, so you can change it before you're charged." [Ben's intent, wording Suggested]
+  - Its options are shown as "Ask me first", "Something similar", "Surprise me". The values saved on the box stay "Keep my box the same", "Similar items", "Surprise me", because the automation and the account page read them. [Suggested]
+  - Not changed: the automation. It already fills a sold-out gap when the customer does not pick (falls back to something similar within 4 days of the charge) and sends the swap email. A box is not held for approval. [Site: worker.js, klaviyo-flows.html]
