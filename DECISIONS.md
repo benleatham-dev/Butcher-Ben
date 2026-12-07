@@ -38,3 +38,4 @@
 | 7 Dec 2026 | Plan step, desktop: "Pause, change or cancel anytime." and the line under it are right-aligned so they line up with the Next button | Ben: where the text sat looked wrong |
 | 7 Dec 2026 | Plan step: "You'll choose your delivery date at the end." moves to sit under the "How often? Every…" options; "Pause, change or cancel anytime." stands alone above the Next button | Ben asked for it. This also settles that the delivery-date line stays |
 | 7 Dec 2026 | Plan step: "You'll choose your delivery date at the end." sits straight after the "How often? Every…" heading, above the options (not under them) | Ben corrected the placement: "no, after the…" |
+| 7 Dec 2026 | Plan step, desktop: the bottom of the Next button lines up with the bottom of the "How often" options; "Pause, change or cancel anytime." sits just above the button | Ben asked for the buttons to line up along the bottom |
