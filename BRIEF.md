@@ -107,7 +107,7 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
   - Delivery instructions are a link that opens a text box. [Suggested]
   - The basket page stays for Christmas orders, gift boxes and gift cards. [Suggested]
 - "Check and pay" is the basket page itself, not a builder step; the builder drops to four steps and the header basket icon opens the same page. [Ben, 7 Dec]
-- The questions sit on a slider (mock-up: `mockups/builder-check-and-pay-slider.png`), not yet signed off: [Ben, 7 Dec]
+- The questions sit on a slider (mock-up: `mockups/builder-review-slider.png`), not yet signed off: [Ben, 7 Dec]
   - Three cards: first delivery date, if a cut sells out, anything you'd rather not have. Picking a date moves on by itself; Back and Next under each card. [Ben]
   - This replaces the slide-up panel agreed earlier the same day. [Ben]
   - When the last card is done, the cards fold into a three-line summary with "Change" on each line, and a Checkout bar sticks to the bottom of the screen. [Ben]
@@ -123,3 +123,4 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
   - The card says: "We keep your box the same wherever possible. Before every delivery we'll email you what's in your box, so you can check it and change anything. If a cut has sold out, what should we put in?" [Ben's intent, wording Suggested]
   - To check before build: that the upcoming-box email (sent by Recharge 3 days before the charge) lists the cuts in the box. If it does not, the wording or the email must change. [Assumed]
   - Existing boxes saved as "Keep my box the same" keep working; the automation is not changed. Whether the account page still offers that option is undecided. [Suggested]
+- The page is called "Review", not "Check and pay": payment happens at checkout, which comes after it. Read "Check and pay" above as "Review". [Ben, 7 Dec]
