@@ -113,3 +113,4 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
   - When the last card is done, the cards fold into a three-line summary with "Change" on each line, and a Checkout bar sticks to the bottom of the screen. [Ben]
   - The bar shows today's price and "then every N weeks £X, until you cancel" beside the button, so the subscription terms are always next to it. [Suggested]
   - Only the date has no default; questions 2 and 3 start on "Similar items" and "happy with anything". [Suggested]
+  - The question box is the same height on all three cards, so Back and Next never move. [Ben, 7 Dec]
