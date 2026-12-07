@@ -173,3 +173,16 @@ Mock-up: `mockups/builder-plan-before-after.png`. Phone today is 1,471 px and 13
 - Step bar across all five steps: label letter spacing .14em (was .2em) and size .7rem (was .72rem), matching the site menu's standard setting. On screens 1280 to 1439 px wide the menu itself tightens to .1em so it fits; the step bar stays at .14em there. [Ben, 7 Dec]
 - Standing rule for every screen: check alignment by measurement before showing it. Items in a row share a top or bottom line; items in a column share a left or right edge. [Ben, 7 Dec]
 - Plan step, phones only: when the page opens, "Next, choose your cuts" is not pinned; it sits at the bottom of the page, below "How often?". Once the customer has scrolled down far enough to see it, it pins to the bottom of the screen and stays pinned if they scroll back up (for example to change size). On desktop it is never pinned; the whole step fits on one screen there. [Ben, 7 Dec]
+
+### Step 1, "Free meat for life": proposal (7 Dec 2026, not yet agreed)
+
+Picture: `mockups/builder-freemeat-before-after.png`. Measured with the real site header.
+
+- Today on a phone the email box is 1,700 px down (two screens of scrolling) and the step has 106 words. On desktop the email box is 815 px down, off a small laptop's screen. [Rule]
+- Proposed phone: each cut is one row (small photo, name, one line, round tick). Three cuts, email, button and the "no thanks" link fit on one screen. 69 words. [Suggested]
+- Proposed desktop: three cards in a row with shorter photos; email box and button end 638 px down. The email box spans the first two cards and the button sits under the third. [Suggested]
+- Tapping a card selects it; the separate "Select this free meat" button inside each card goes. The round tick matches the size cards on the plan step. [Suggested]
+- Wording: sub-line "Pick one cut. We'll add it to every box, free, for life."; card names "Beef mince", "Chicken thighs", "Sausages"; button "Claim my free meat"; skip link "No thanks, carry on without free meat". [Suggested]
+- Found while measuring: on phones today the email box is squashed to about 23 px tall. Fixed in the proposal (52 px). [Rule]
+- Open: whether the email address stays on this first step.
+
