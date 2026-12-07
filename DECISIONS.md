@@ -75,3 +75,4 @@
 | 7 Dec 2026 | Checkout speed: left as it is now (early Recharge check, no further preloading) | Ben: "ok lets leave it" |
 | 7 Dec 2026 | Fill your box: in the product information pop-up the X stays in the top corner while scrolling (all pop-ups, phones and desktop). Built on draft pull request 45, not live | Ben: "it would be helpful if the X was static on the page as you scroll down" |
 | 7 Dec 2026 | Choose your plan on desktop: "Pause, change or cancel anytime" sits under the 2/4/6/8 weeks options, left-aligned with "How often? Every…". Built on draft pull request 45, not live | Ben: "I do think it would look better like that" |
+| 7 Dec 2026 | Cooking and storage pop-up in the builder: sections in the order Cooking, Defrosting, Storage. Built on draft pull request 45, not live. The product page keeps its own order for now | Ben: "It should go cooking, defrosting, storage in that order. Much more useful." |
