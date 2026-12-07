@@ -56,3 +56,4 @@
 | 7 Dec 2026 | Free meat step: the button reads "Get my free meat" (trying it in place of "Claim my offer") | Ben asked to try the word "get" |
 | 7 Dec 2026 | Free meat step: the button names the chosen cut ("Get beef mince", "Get chicken thighs", "Get sausages"). Replaces "Get my free meat" | Ben: he meant "get" as in "get beef mince" |
 | 7 Dec 2026 | Free meat step: the "Get free ..." wording goes on each cut's own button ("Get free beef mince", "Get free chicken thighs", "Get free sausages"), not on the green button, which goes back to "Claim my offer". Replaces the two rows above | Ben: he meant the product selector |
+| 7 Dec 2026 | Free meat step: the "Get free ..." wording is the heading on each cut's card ("Get free beef mince", "Get free chicken thighs", "Get free sausages"). Round ticks stay, no button on each card, green button stays "Claim my offer". Replaces the three rows above | Ben: he meant the card heading |
