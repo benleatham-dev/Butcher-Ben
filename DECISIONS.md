@@ -47,3 +47,5 @@
 | 7 Dec 2026 | Plan step (screen 2) signed off and built on theme branch `ben/review-as-basket`, in the same pull request as Review (#45). "(up to N portions)" stays on the size cards, unchanged | Ben: "yes. now build it." He did not ask to change the portions wording |
 | 7 Dec 2026 | Plan step, desktop: 14 px more space between the step bar and the "Choose your plan" heading; Next now sits 636 px down | Ben: needs a bit more space there |
 | 7 Dec 2026 | The 14 px of space under the step bar applies to all five builder steps on desktop | Ben: better, do this on every page |
+| 7 Dec 2026 | The green "Added to your box: …" notice on the free meat step is removed | Ben: it is useless |
+| 7 Dec 2026 | Every builder step opens with its heading the same size and the same distance under the step bar. Removed to achieve it: the small labels above the headings on Fill, Add ons and Review, and the butcher drawing above "Free meat for life" | Ben: the header text is not aligned from page to page |
