@@ -21,3 +21,4 @@
 | 7 Dec 2026 | Review (basket) mock-up signed off, subject to freezer figures and account page wording | Ben said yes |
 | 7 Dec 2026 | Two pieces of build work go with Review: a suggested box each cycle, and a pre-delivery email that lists the cuts and lets the customer change them | The new question promises a suggested box; today the system only swaps sold-out cuts |
 | 7 Dec 2026 | Review needs its own desktop layout; proposal drawn, awaiting Ben | Ben: good on phone, not on desktop |
+| 7 Dec 2026 | All three Review questions use the same option button style | Ben: the questions looked different from each other and that looked strange |
