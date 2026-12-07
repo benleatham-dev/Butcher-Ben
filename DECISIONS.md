@@ -14,3 +14,4 @@
 | 7 Dec 2026 | Combine Review and the basket into one "Check and pay" page for new box customers; freezer space kept as one line | Ben: the basket adds little beyond the delivery date, and the page overwhelms people |
 | 7 Dec 2026 | Check and pay is the basket page; its three questions go on a slider that moves on after the date is picked, with a sticky Checkout bar once done. Replaces the slide-up panel | Ben asked for it, to cut the decisions shown at once |
 | 7 Dec 2026 | Compact cut rows; sold-out question says the box stays the same where possible and gaps are filled and emailed; option shown as "Ask me first" | Ben: the old wording was wrong; customers should know we fill the gap and tell them |
+| 7 Dec 2026 | Remove the "keep my box the same / ask me" sold-out option for new boxes; say instead that the box is emailed before every delivery | Ben: simpler, and the email already gives customers the chance to change it |
