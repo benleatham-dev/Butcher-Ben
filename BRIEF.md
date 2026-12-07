@@ -135,3 +135,10 @@ Ben signed off the Review (basket) mock-up, `mockups/builder-review-slider.png`,
 Build work this screen depends on (not built, not live):
 1. A suggested box each cycle. For "Send something similar" and "Surprise me", a new set of cuts has to be chosen for every box, by Ben or by an automatic rule. Today the box repeats and only sold-out cuts are swapped. [Ben agreed, 7 Dec]
 2. An email before every delivery that lists the cuts in the suggested box and lets the customer change them before the charge. [Ben agreed, 7 Dec]
+
+### Review screen: desktop layout (7 Dec 2026, proposal, not yet agreed)
+Ben: the phone design is good but it does not work on desktop. Proposed desktop layout, `mockups/builder-review-desktop.png`: [Suggested]
+- The question box moves to the top of the left column, so the first question is on the first screen. Box contents sit below it, three cuts to a row.
+- Price and Checkout sit in the right column and stay in view while scrolling. Checkout is directly under the price, with the subscription wording below it.
+- The three next-box options sit side by side. Question box is 352 px on all three questions.
+- No bar across the bottom on desktop; the right column does that job.

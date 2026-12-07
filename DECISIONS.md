@@ -20,3 +20,4 @@
 | 7 Dec 2026 | Question 2 heading: "What should we suggest for your next box?" | Ben: we suggest a box and the customer confirms it by email |
 | 7 Dec 2026 | Review (basket) mock-up signed off, subject to freezer figures and account page wording | Ben said yes |
 | 7 Dec 2026 | Two pieces of build work go with Review: a suggested box each cycle, and a pre-delivery email that lists the cuts and lets the customer change them | The new question promises a suggested box; today the system only swaps sold-out cuts |
+| 7 Dec 2026 | Review needs its own desktop layout; proposal drawn, awaiting Ben | Ben: good on phone, not on desktop |
