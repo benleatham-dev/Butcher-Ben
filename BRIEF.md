@@ -143,3 +143,4 @@ Ben: the phone design is good but it does not work on desktop. Proposed desktop 
 - The three next-box options sit side by side. Question box is 352 px on all three questions.
 - No bar across the bottom on desktop; the right column does that job.
 - All three questions use one option button: white box with a dark outline, bold label, optional small line underneath, and a dark fill when chosen. This replaces the date buttons, the radio cards and the small chips. Phone: dates and meats two to a row, next-box options one to a row; question box 435 px. Desktop: dates four to a row, the other two three to a row; question box 318 px. [Ben, 7 Dec]
+- Option style changed to match the site's own box-size cards: paper background, thin soft outline, serif label, small round tick on the right. Chosen = cream background, dark outline, filled tick. No solid black fill. Phone question box 460 px, desktop 318 px. [Ben, 7 Dec]
