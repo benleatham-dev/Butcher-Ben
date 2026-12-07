@@ -124,3 +124,4 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
   - To check before build: that the upcoming-box email (sent by Recharge 3 days before the charge) lists the cuts in the box. If it does not, the wording or the email must change. [Assumed]
   - Existing boxes saved as "Keep my box the same" keep working; the automation is not changed. Whether the account page still offers that option is undecided. [Suggested]
 - The page is called "Review", not "Check and pay": payment happens at checkout, which comes after it. Read "Check and pay" above as "Review". [Ben, 7 Dec]
+- Question 2 is now "What should we do for your next box?" with three options: Keep the same items (as much as possible), Send something similar, Surprise me. This replaces the two-option version above. Question box is 484 px on all three cards. To check: today the automation only acts on these choices when a cut sells out. [Ben, 7 Dec]

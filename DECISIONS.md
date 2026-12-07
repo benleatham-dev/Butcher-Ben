@@ -16,3 +16,4 @@
 | 7 Dec 2026 | Compact cut rows; sold-out question says the box stays the same where possible and gaps are filled and emailed; option shown as "Ask me first" | Ben: the old wording was wrong; customers should know we fill the gap and tell them |
 | 7 Dec 2026 | Remove the "keep my box the same / ask me" sold-out option for new boxes; say instead that the box is emailed before every delivery | Ben: simpler, and the email already gives customers the chance to change it |
 | 7 Dec 2026 | The combined basket page is named "Review" | Ben: nothing is paid on this page; checkout comes next |
+| 7 Dec 2026 | Question 2 reads "What should we do for your next box?" with three options: keep the same items as much as possible, send something similar, surprise me | Ben's wording; brings back the "keep the same" option |
