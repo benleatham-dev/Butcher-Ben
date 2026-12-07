@@ -126,3 +126,12 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
 - The page is called "Review", not "Check and pay": payment happens at checkout, which comes after it. Read "Check and pay" above as "Review". [Ben, 7 Dec]
 - Question 2 is now "What should we do for your next box?" with three options: Keep the same items (as much as possible), Send something similar, Surprise me. This replaces the two-option version above. Question box is 484 px on all three cards. To check: today the automation only acts on these choices when a cut sells out. [Ben, 7 Dec]
 - Question 2 heading is "What should we suggest for your next box?" (was "do"). [Ben, 7 Dec]
+
+### Review screen: signed off as a mock-up (7 Dec 2026)
+Ben signed off the Review (basket) mock-up, `mockups/builder-review-slider.png`, subject to two open points:
+- Freezer figures (25 litre drawer, about 12 kg) still to be confirmed by Ben. [Assumed]
+- Account page: whether it shows the same three next-box options with the same wording. [To check]
+
+Build work this screen depends on (not built, not live):
+1. A suggested box each cycle. For "Send something similar" and "Surprise me", a new set of cuts has to be chosen for every box, by Ben or by an automatic rule. Today the box repeats and only sold-out cuts are swapped. [Ben agreed, 7 Dec]
+2. An email before every delivery that lists the cuts in the suggested box and lets the customer change them before the charge. [Ben agreed, 7 Dec]
