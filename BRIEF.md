@@ -195,7 +195,7 @@ Picture: `mockups/builder-freemeat-before-after.png`. Measured with the real sit
 - The "Your box is full, upgrade?" pop-up is switched off [Ben, 7 Dec: "too pushy"].
 - Not changed: how cuts are added, the limit per cut, sold-out handling, the "Cooking & storage" pop-up, what is saved to the order. [Rule]
 - Phones [Ben, 7 Dec]: no button in the top bar; the button is fixed to the bottom of the screen, greyed out ("3 to go") until the box is full, then Continue. First row of cuts starts at 473px on a phone. Desktop keeps Continue top right.
-- Top of the step [Ben, 7 Dec: "yes"]: "Change size" dropped (Back does it); explanation cut to "Change your picks with every box."; less space above and below the count bar. First row of cuts starts at 521px on a phone (640px today) and 460px on a small laptop (511px today).
+- Top of the step [Ben, 7 Dec: "yes"]: "Change size" replaced by a small "Change box" button at the right of the count row [Ben, 7 Dec]; explanation cut to "Change your picks with every box."; less space above and below the count bar. First row of cuts starts at 521px on a phone (640px today) and 460px on a small laptop (511px today).
 
 ### Step 4, Add-ons: built (7 Dec 2026), on draft pull request 45, not live
 - [Ben, 7 Dec] "Just make the button sticky on the phone." Under 900px the continue button is fixed to the bottom of the screen, full width; the floating basket button sits above it.
