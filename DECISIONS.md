@@ -10,3 +10,4 @@
 | 7 Dec 2026 | Two audiences (supermarket upgraders, butcher value); hooks tested in ads, one landing page per audience; families as overlay; £50+/day | Ben; traffic too thin to test many pages |
 | 7 Dec 2026 | Pare back the box builder one screen at a time, starting at Review; intent note for Review approved, mock-up made | Ben: the builder's information is overwhelming |
 | 7 Dec 2026 | Review: the two sold-out questions open in a panel that slides up from the bottom | Ben chose this over a swipe carousel, where the second question is easily missed |
+| 7 Dec 2026 | Sold-out question reworded but still only about sold-out cuts; a "choose my whole box for me" option is a separate, later piece of work | Ben chose option 1; the automation only swaps sold-out cuts today |

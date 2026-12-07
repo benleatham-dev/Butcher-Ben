@@ -98,3 +98,5 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
   - Cuts listed once; "Order summary" becomes "What you pay".
   - Subscription notice stays in full above the button; "You'll pick your delivery date next" goes under the button.
   - Edit my box and Gift a box are not touched.
+  - Panel question: "If one of your cuts sells out. You can pick the swap yourself. If you'd rather not, what should we do?" The three options keep their names, because the automation reads them. [Ben, 7 Dec]
+  - Not in this work: letting this choice decide the whole of every box ("Surprise me" = Ben picks the box). It needs its own brief because it changes the automation. [Ben, 7 Dec]
