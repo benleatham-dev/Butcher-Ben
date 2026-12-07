@@ -28,3 +28,4 @@
 | 7 Dec 2026 | Desktop shows six delivery dates (two rows of three); phones keep four | Ben: lots of spare space on desktop |
 | 7 Dec 2026 | Review has an "About delivery prices" link (in the date question and under the price) that opens the basket's delivery fees pop-up | Ben asked for it |
 | 7 Dec 2026 | Plan step drops "First boxes arrive…" and leads with "Pause, change or cancel anytime" | Ben: the reassurance matters much more than the launch date |
+| 7 Dec 2026 | Medium is the box size already chosen when a customer reaches "Choose your plan" (was Large) | Ben asked for it; Medium is the one badged "Popular" |

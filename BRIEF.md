@@ -161,3 +161,4 @@ Mock-up: `mockups/builder-plan-before-after.png`. Phone today is 1,471 px and 13
 - Phone: the "Next, choose your cuts" button stays fixed at the bottom.
 - Desktop: everything fits on one screen.
 - Plan step: the "First boxes arrive…" line is dropped. "Pause, change or cancel anytime." is the main line under "How often", in larger type, with "You'll choose your delivery date at the end." as the small line beneath. Phone proposed: about 1,000 px, 90 words. [Ben, 7 Dec]
+- Plan step: Medium (£139, "Popular") is the size already chosen for a new customer, in place of Large (£175). A customer who has already picked a size keeps their own choice. Changed on the theme build branch through the "Default size SKU" setting, so it goes live with that branch, not before. [Ben, 7 Dec]
