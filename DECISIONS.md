@@ -64,3 +64,4 @@
 | 7 Dec 2026 | Fill your box: drop "Change size" and cut the explanation to one line (in the mock-up, awaiting sign-off) | Ben: "yes" to both |
 | 7 Dec 2026 | Fill your box signed off and built on the theme branch (draft pull request 45, not live). "Edit my box" not changed | Ben: "yes" to the mock-up |
 | 7 Dec 2026 | Add-ons: the continue button is fixed to the bottom of the screen on phones. Nothing else on the step changes. Built on draft pull request 45, not live | Ben: "just make the button sticky on the phone" |
+| 7 Dec 2026 | Fill your box on phones: Continue slides up from the bottom of the screen when the box is full; the "3 to go" button row at the top is gone on phones. Desktop unchanged. Built on draft pull request 45, not live | Ben: "make the continue pop up from the bottom on the fill your box page" |
