@@ -189,7 +189,7 @@ Picture: `mockups/builder-freemeat-before-after.png`. Measured with the real sit
 - Phones, all five steps (proposal, `mockups/builder-phone-back-beside-heading.png`): Back becomes a round arrow button, 44 px, at the left of the heading's own line; the heading is centred beside it at 28 px (was 32 px). This saves about 46 px on every step. Short headings take one line; "Choose 8 for your Large box", "Anything extra for this box?" and Review's heading take two. [Ben asked; details Suggested]
 
 
-### Step 3, "Fill your box": proposal (7 Dec 2026, not yet agreed)
+### Step 3, "Fill your box": signed off and built (7 Dec 2026, Ben: "yes"), on draft pull request 45, not live
 - Goal [Ben, 7 Dec]: more cuts on screen. Smaller cut cards; the gap between the photo and "Cooking & storage" closed; the sausage links beside the "Large box 0 / 8" count and a good bit smaller; tighter letter spacing on the "Large box" label.
 - Mock-up (no farm link on the cards, as on the live site [Ben, 7 Dec]): cards 323px to 245px tall on a phone and 367px to 264px on desktop, with a small gap (6px more) kept between the pack line and "Cooking & storage" so they read as separate [Ben, 7 Dec]; five cards per row on desktop (was four); sausages on the count's own line on phones (the separate sausage row is gone).
 - Not changed: how cuts are added, the limit per cut, sold-out handling, the "Cooking & storage" pop-up, the size upgrade offer, what is saved to the order. [Rule]
