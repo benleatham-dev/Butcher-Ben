@@ -8,3 +8,4 @@
 | 6 Dec 2026 | Landing page content taken from the home page and How it works page | Ben: "use content from our homepage" |
 | 6 Dec 2026 | Built on branch `claude/meta-landing-page` in Butcher-Ben/ButcherBen-Theme (commit cdd215d), not merged, not live | Ben asked to build; publishing is Ben's decision |
 | 7 Dec 2026 | Two audiences (supermarket upgraders, butcher value); hooks tested in ads, one landing page per audience; families as overlay; £50+/day | Ben; traffic too thin to test many pages |
+| 7 Dec 2026 | Pare back the box builder one screen at a time, starting at Review; intent note for Review approved, mock-up made | Ben: the builder's information is overwhelming |

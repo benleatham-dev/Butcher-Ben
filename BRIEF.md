@@ -84,3 +84,15 @@ Tags: [Ben] Ben said so. [Site] taken from butcherben.co.uk or Shopify. [Suggest
 - Budget: £50+ a day in total. [Ben]
 - Supermarket page leads on provenance and quality, not price: the only supermarket comparison is Waitrose Organic, and mainstream premium ranges are likely cheaper per kg. [Suggested]
 - Butcher page leads on price per kg, backed by the comparison table. [Suggested]
+
+## Change 2 (7 Dec 2026): pare back the box builder, one screen at a time
+
+- The builder shows too much information; pare it back screen by screen, starting at Review. [Ben]
+- This reverses "no builder changes" in section 6. The 50/50 landing page test uses the builder as its baseline, so builder changes should not go live part-way through that test without deciding the order on purpose. [Suggested]
+- Screen 1 of 5, Review (mock-up: `mockups/builder-review-before-after.png`), not yet signed off: [Suggested]
+  - Size and frequency become one "Change size or how often" link back to step 2.
+  - The sold-out and rather-not-have questions collapse to one line with "Change"; defaults unchanged (similar items, happy with anything).
+  - Freezer space comes off Review until the drawer figures are confirmed.
+  - Cuts listed once; "Order summary" becomes "What you pay".
+  - Subscription notice stays in full above the button; "You'll pick your delivery date next" goes under the button.
+  - Edit my box and Gift a box are not touched.
