@@ -8,3 +8,4 @@
 | 6 Dec 2026 | Landing page content taken from the home page and How it works page | Ben: "use content from our homepage" |
 | 6 Dec 2026 | Built on branch `claude/meta-landing-page` in Butcher-Ben/ButcherBen-Theme (commit cdd215d), not merged, not live | Ben asked to build; publishing is Ben's decision |
 | 7 Dec 2026 | Two audiences (supermarket upgraders, butcher value); hooks tested in ads, one landing page per audience; families as overlay; £50+/day | Ben; traffic too thin to test many pages |
+| 7 Dec 2026 | Pages built: /pages/better-value-meat (butcher shoppers) and /pages/know-your-farm (supermarket upgraders), theme branch claude/meta-landing-page; ads left to Ben | Ben: "don't worry about the ads" |
