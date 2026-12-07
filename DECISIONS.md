@@ -31,3 +31,4 @@
 | 7 Dec 2026 | Medium is the box size already chosen when a customer reaches "Choose your plan" (was Large) | Ben asked for it; Medium is the one badged "Popular" |
 | 7 Dec 2026 | Plan step: the small "How do choices work?" link becomes a button reading "What is a choice?"; the pop-up it opens takes the same heading | Ben asked for it; the old link was easy to miss |
 | 7 Dec 2026 | Plan step: on phones the "Next, choose your cuts" button is pinned to the bottom of the screen wherever the customer scrolls; on desktop it stays in its place | Ben: pin it to the bottom, only on mobile. On desktop the whole step fits on one screen |
+| 7 Dec 2026 | Plan step, phones: the Next button is not pinned when the page opens. It pins to the bottom of the screen only once the customer has scrolled down to it, and then stays pinned if they scroll back up | Ben: only pin it if they have actually scrolled to the bottom. Replaces "always pinned on phones" from earlier the same day |
