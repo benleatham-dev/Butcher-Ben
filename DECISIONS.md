@@ -51,3 +51,5 @@
 | 7 Dec 2026 | Every builder step opens with its heading the same size and the same distance under the step bar. Removed to achieve it: the small labels above the headings on Fill, Add ons and Review, and the butcher drawing above "Free meat for life" | Ben: the header text is not aligned from page to page |
 | 7 Dec 2026 | Free meat step (screen 3 of the work, step 1 of the builder): proposal drawn, awaiting Ben | Ben chose it as the next screen |
 | 7 Dec 2026 | Free meat step: the "No thanks, I don't want emails or free meat" link stays, with its wording unchanged | Ben: we legally need a way to say no to emails |
+| 7 Dec 2026 | Phones, every step: the heading sits on the same line as the Back button, which becomes a round arrow button (proposal drawn, awaiting Ben) | Ben: put the header by the Back button on mobile to make more space |
+| 7 Dec 2026 | Free meat step keeps "You can change your choice anytime", now in bold | Ben: it is a key offer. I had cut it |

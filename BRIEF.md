@@ -185,4 +185,6 @@ Picture: `mockups/builder-freemeat-before-after.png`. Measured with the real sit
 - Wording: sub-line "Pick one cut. We'll add it to every box, free, for life."; card names "Beef mince", "Chicken thighs", "Sausages"; button "Claim my free meat"; [Suggested] The skip link keeps today's wording, "No thanks, I don't want emails or free meat", and must stay: it is the customer's way to refuse marketing emails. [Ben, 7 Dec: legal requirement]
 - Found while measuring: on phones today the email box is squashed to about 23 px tall. Fixed in the proposal (52 px). [Rule]
 - Open: whether the email address stays on this first step.
+- Free meat sub-line: "Pick one cut. We'll add it to every box, free, for life. **You can change your choice anytime.**" The last sentence is a key offer and must stay. [Ben, 7 Dec]
+- Phones, all five steps (proposal, `mockups/builder-phone-back-beside-heading.png`): Back becomes a round arrow button, 44 px, at the left of the heading's own line; the heading is centred beside it at 28 px (was 32 px). This saves about 46 px on every step. Short headings take one line; "Choose 8 for your Large box", "Anything extra for this box?" and Review's heading take two. [Ben asked; details Suggested]
 
