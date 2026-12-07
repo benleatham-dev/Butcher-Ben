@@ -152,3 +152,11 @@ Ben: the phone design is good but it does not work on desktop. Proposed desktop 
 - The account's edit screen is unchanged. [Assumed, Ben did not answer]
 - Saved answers and property names are unchanged, as the theme repo's new builder rules (7 Dec) require; only the words the customer reads changed.
 - Before live: preview theme, a real test subscription, Ben's OK, then squash-merge.
+
+### Step 2, "Choose your plan": proposal (7 Dec 2026, not yet agreed)
+Mock-up: `mockups/builder-plan-before-after.png`. Phone today is 1,471 px and 133 words; proposed is about 1,000 px and 96 words. [Suggested]
+- Box size cards keep the same content (name, price, choices, portions, badges) but are shorter.
+- "How often" becomes one row of four: 2 / 4 / 6 / 8 weeks.
+- "When does it arrive?" paragraph becomes one line: first boxes date, "you'll choose your delivery date at the end", pause/change/cancel anytime. The old text says the date is picked "in your basket", which is no longer true.
+- Phone: the "Next, choose your cuts" button stays fixed at the bottom.
+- Desktop: everything fits on one screen.
