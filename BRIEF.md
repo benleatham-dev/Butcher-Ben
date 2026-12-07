@@ -194,3 +194,7 @@ Picture: `mockups/builder-freemeat-before-after.png`. Measured with the real sit
 - Mock-up (no farm link on the cards, as on the live site [Ben, 7 Dec]): cards 323px to 245px tall on a phone and 367px to 264px on desktop, with a small gap (6px more) kept between the pack line and "Cooking & storage" so they read as separate [Ben, 7 Dec]; five cards per row on desktop (was four); sausages on the count's own line on phones (the separate sausage row is gone).
 - Not changed: how cuts are added, the limit per cut, sold-out handling, the "Cooking & storage" pop-up, the size upgrade offer, what is saved to the order. [Rule]
 - Top of the step [Ben, 7 Dec: "yes"]: "Change size" dropped (Back does it); explanation cut to "Change your picks with every box."; less space above and below the count bar. First row of cuts starts at 521px on a phone (640px today) and 460px on a small laptop (511px today).
+
+### Step 4, Add-ons: built (7 Dec 2026), on draft pull request 45, not live
+- [Ben, 7 Dec] "Just make the button sticky on the phone." Under 900px the continue button is fixed to the bottom of the screen, full width; the floating basket button sits above it.
+- Nothing else changed. Not taken up: continue button in view on desktop (it sits at 743px on a 650px laptop screen with one add-on), smaller cards, new button wording. [Suggested, not agreed]
