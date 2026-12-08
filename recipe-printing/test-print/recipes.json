@@ -3,12 +3,40 @@
     "title": "Cottage Pie",
     "hand": "Rich beef mince under a crisp, golden mash.",
     "stats": [
-      { "label": "Oven", "value": "200°C" },
-      { "label": "Done when", "value": "Golden on top" },
-      { "label": "Serves", "value": "6" },
-      { "label": "Time", "value": "2 hours" }
+      {
+        "label": "Oven",
+        "value": "200°C"
+      },
+      {
+        "label": "Done when",
+        "value": "Golden on top"
+      },
+      {
+        "label": "Serves",
+        "value": "6"
+      },
+      {
+        "label": "Time",
+        "value": "2 hours"
+      }
     ],
-    "ingredients": "You’ll need 750g of beef mince (about 15% fat), 2 onions and 2 carrots finely diced, 3 crushed garlic cloves, 2 tablespoons of tomato purée, a tablespoon of plain flour, 500ml of beef stock, 2 tablespoons of Worcestershire sauce, 2 sprigs of thyme, 1.2kg of floury potatoes such as Maris Piper, 100g of butter, 75ml of milk, 50g of grated mature cheddar if you like, a little rapeseed oil, and salt and pepper.",
+    "ingredients": [
+      "750g beef mince",
+      "2 onions, diced",
+      "2 carrots, diced",
+      "3 garlic cloves",
+      "2 tbsp tomato purée",
+      "1 tbsp plain flour",
+      "500ml beef stock",
+      "2 tbsp Worcestershire",
+      "2 sprigs of thyme",
+      "1.2kg floury potatoes",
+      "100g butter",
+      "75ml milk",
+      "50g grated cheddar",
+      "Rapeseed oil",
+      "Salt and pepper"
+    ],
     "steps": [
       "Brown the mince in batches and set it aside. In the same pan, soften the onions and carrots for about 10 minutes, then add the garlic.",
       "Stir in the purée and flour for 2 minutes. Add the mince, stock, Worcestershire sauce and thyme, and simmer uncovered for 35 to 40 minutes until thick. Season and tip into a dish.",
@@ -23,11 +51,32 @@
     "titleSize": 34,
     "hand": "Slow-roasted first, then glazed until sticky.",
     "stats": [
-      { "label": "Oven", "value": "160°C → 210°C" },
-      { "label": "Serves", "value": "4" },
-      { "label": "Time", "value": "1½ hours" }
+      {
+        "label": "Oven",
+        "value": "160°C → 210°C"
+      },
+      {
+        "label": "Serves",
+        "value": "4"
+      },
+      {
+        "label": "Time",
+        "value": "1½ hours"
+      }
     ],
-    "ingredients": "You’ll need 1kg of pork belly slices (about 8, cut 1.5cm thick), 3 tablespoons of honey, 4 tablespoons of soy sauce, 2 tablespoons of rice vinegar, a thumb of grated ginger, 3 crushed garlic cloves, a teaspoon of Chinese five-spice, a finely sliced red chilli, salt and pepper, plus 2 sliced spring onions and a tablespoon of sesame seeds to serve.",
+    "ingredients": [
+      "1kg pork belly slices",
+      "3 tbsp honey",
+      "4 tbsp soy sauce",
+      "2 tbsp rice vinegar",
+      "Thumb of ginger",
+      "3 garlic cloves",
+      "1 tsp five-spice",
+      "1 red chilli, sliced",
+      "2 spring onions",
+      "1 tbsp sesame seeds",
+      "Salt and pepper"
+    ],
     "steps": [
       "Season the slices and lay them on a rack over a roasting tray. Roast at 160°C for about 50 minutes, until the fat has rendered and the meat is tender.",
       "While they roast, mix the honey, soy sauce, vinegar, ginger, garlic, five-spice and chilli into a glaze.",

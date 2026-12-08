@@ -53,7 +53,7 @@ body{margin:0;background:#FFFFFF}
 .tip{margin-top:6px}
 `;
 
-// Added to the design: ingredients as a bulleted list in columns (used when "ingredients" is a list).
+// Added to the design at Ben's request: ingredients always print as bullet points in columns.
 const listCss = `
 .ings{margin:0;padding:0;list-style:none;column-gap:16px;font-size:16px;line-height:1.3}
 .ings li{break-inside:avoid;padding-left:13px;position:relative}
@@ -71,6 +71,7 @@ const logo = `data:image/png;base64,${b64('logo-butcher-ben.png')}`;
 
 const card = (r) => {
   if (r.steps.length > 5) throw new Error(`"${r.title}" has ${r.steps.length} steps; the design allows 5 at most`);
+  if (!Array.isArray(r.ingredients)) throw new Error(`"${r.title}": ingredients must be a list, one short item each, so they print as bullet points`);
   const titleStyle = r.titleSize ? ` style="font-size:${Number(r.titleSize)}px"` : '';
   return `
 <div class="card">
@@ -83,9 +84,8 @@ const card = (r) => {
 <div class="stats" style="grid-template-columns:repeat(${r.stats.length},minmax(0,1fr))">
 ${r.stats.map((s) => `<div class="stat"><b>${esc(s.label)}</b><span>${esc(s.value)}</span></div>`).join('\n')}
 </div>
-${Array.isArray(r.ingredients)
-    ? `<div class="label">You’ll need</div>\n<ul class="ings" style="column-count:${Number(r.ingredientColumns) || 3}">${r.ingredients.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`
-    : `<p class="ingp">${esc(r.ingredients)}</p>`}
+<div class="label">You’ll need</div>
+<ul class="ings" style="column-count:${Number(r.ingredientColumns) || 3}">${r.ingredients.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 <div class="label">How I do it</div>
 <div class="steps">
 ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div></div>`).join('\n')}
