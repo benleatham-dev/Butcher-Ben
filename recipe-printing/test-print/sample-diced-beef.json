@@ -20,7 +20,21 @@
         "value": "3 hours"
       }
     ],
-    "ingredients": "You’ll need 860g of diced beef (2 packs), 2 tablespoons of plain flour, 2 sliced onions, 3 carrots cut into chunks, 2 sliced sticks of celery, 2 crushed garlic cloves, a tablespoon of tomato purée, a 330ml bottle of brown ale, 400ml of beef stock, 2 bay leaves, a few sprigs of thyme, a little oil or beef dripping, and salt and pepper.",
+    "ingredients": [
+      "860g diced beef",
+      "2 tbsp plain flour",
+      "2 onions, sliced",
+      "3 carrots, in chunks",
+      "2 celery sticks, sliced",
+      "2 garlic cloves",
+      "1 tbsp tomato purée",
+      "330ml brown ale",
+      "400ml beef stock",
+      "2 bay leaves",
+      "Sprigs of thyme",
+      "Oil or beef dripping",
+      "Salt and pepper"
+    ],
     "steps": [
       "Take the beef out of the fridge 30 minutes ahead and heat the oven to 160°C. Pat it dry, season it well and toss it in the flour.",
       "Brown the beef in a hot casserole in 2 or 3 batches, about 4 minutes each, until dark on all sides. Set it aside.",

@@ -53,6 +53,13 @@ body{margin:0;background:#FFFFFF}
 .tip{margin-top:6px}
 `;
 
+// Added to the design: ingredients as a bulleted list in columns (used when "ingredients" is a list).
+const listCss = `
+.ings{margin:0;padding:0;list-style:none;column-gap:16px;font-size:16px;line-height:1.3}
+.ings li{break-inside:avoid;padding-left:13px;position:relative}
+.ings li::before{content:'';position:absolute;left:1px;top:.5em;width:5px;height:5px;border-radius:50%;background:#1A1714}
+`;
+
 // Added for printing only: one card per A5 page.
 const printCss = `
 @page{size:559px 794px;margin:0}
@@ -79,7 +86,9 @@ const card = (r) => {
 <div class="stats" style="grid-template-columns:repeat(${r.stats.length},minmax(0,1fr))">
 ${r.stats.map((s) => `<div class="stat"><b>${esc(s.label)}</b><span>${esc(s.value)}</span></div>`).join('\n')}
 </div>
-<p class="ingp">${esc(r.ingredients)}</p>
+${Array.isArray(r.ingredients)
+    ? `<div class="label">You’ll need</div>\n<ul class="ings" style="column-count:${Number(r.ingredientColumns) || 3}">${r.ingredients.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`
+    : `<p class="ingp">${esc(r.ingredients)}</p>`}
 <div class="label">How I do it</div>
 <div class="steps">
 ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div></div>`).join('\n')}
@@ -90,7 +99,7 @@ ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div>
 };
 
 (async () => {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${fonts}${cardCss}${printCss}</style></head><body>${recipes.map(card).join('')}</body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${fonts}${cardCss}${listCss}${printCss}</style></head><body>${recipes.map(card).join('')}</body></html>`;
   const browser = await chromium.launch();
   const p = await browser.newPage({ viewport: { width: 559, height: 794 }, deviceScaleFactor: 2 });
   await p.setContent(html, { waitUntil: 'load' });
