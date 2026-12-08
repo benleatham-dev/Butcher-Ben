@@ -77,7 +77,7 @@ const underlineCss = `
 // Added at Ben's request: everything except the logo and the small headings looks hand drawn.
 // The title uses the handwriting font; the border, boxes and tip panel get rough, drawn-by-hand outlines.
 const handCss = `
-.title{font-family:'Butcher Ben Scrappy 14',cursive;font-size:38px;line-height:1.12}
+.title{font-family:'Butcher Ben Scrappy 14',cursive;font-size:38px;line-height:1.04}
 .frame{border:0}
 .stat{border:0;position:relative}
 .tip{background:none}
