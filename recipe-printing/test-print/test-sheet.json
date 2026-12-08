@@ -42,7 +42,8 @@
       "Pour in the ale and scrape up the sticky bits from the bottom of the pan. Add the stock, bay, thyme and the beef with its juices, and bring it to a simmer.",
       "Put the lid on and cook in the oven for 2½ hours, until the beef breaks apart under a spoon. Season it and rest it for 10 minutes."
     ],
-    "tip": "I brown the beef in small batches. Crowd the pan and it stews instead of browning, and you lose the flavour."
+    "tip": "I brown the beef in small batches. Crowd the pan and it stews instead of browning, and you lose the flavour.",
+    "serveWith": "Buttery mash and greens, or crusty bread for the gravy."
   },
   {
     "title": "Chicken Tray Bake",
@@ -85,6 +86,7 @@
       "It's ready when the skin is crisp and the juices run clear at the bone. Rest it for 5 minutes, then squeeze over the roasted lemon."
     ],
     "tip": "I use a tray big enough to keep everything in one layer. Pile it up and it steams, and the skin won't crisp.",
-    "titleSize": 36
+    "titleSize": 36,
+    "serveWith": "A green salad or steamed greens. The potatoes are already in the tray."
   }
 ]

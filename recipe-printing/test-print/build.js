@@ -72,6 +72,7 @@ const logo = `data:image/png;base64,${b64('logo-butcher-ben.png')}`;
 const card = (r) => {
   if (r.steps.length > 5) throw new Error(`"${r.title}" has ${r.steps.length} steps; the design allows 5 at most`);
   if (!Array.isArray(r.ingredients)) throw new Error(`"${r.title}": ingredients must be a list, one short item each, so they print as bullet points`);
+  if (!r.serveWith) throw new Error(`"${r.title}": add a "serveWith" note (a carb or side) so the card is a full meal`);
   const titleStyle = r.titleSize ? ` style="font-size:${Number(r.titleSize)}px"` : '';
   return `
 <div class="card">
@@ -90,6 +91,7 @@ ${r.stats.map((s) => `<div class="stat"><b>${esc(s.label)}</b><span>${esc(s.valu
 <div class="steps">
 ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div></div>`).join('\n')}
 </div>
+<p class="works" style="font-size:16px"><b>Serve with</b>${esc(r.serveWith)}</p>
 <div class="tip"><strong>Ben’s tip:</strong> ${esc(r.tip)}</div>
 </div>`;
 };
