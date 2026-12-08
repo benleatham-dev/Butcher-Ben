@@ -1,7 +1,7 @@
 [
   {
-    "title": "Pan-Seared Ribeye",
-    "hand": "A hot pan, plenty of butter and a proper rest.",
+    "title": "Chimichurri Ribeye",
+    "hand": "Charred ribeye under a sharp, garlicky herb sauce.",
     "product": "ribeye steaks",
     "stats": [
       {
@@ -10,7 +10,7 @@
       },
       {
         "label": "Prep time",
-        "value": "5 minutes"
+        "value": "15 minutes"
       },
       {
         "label": "Cook time",
@@ -23,21 +23,23 @@
     ],
     "ingredients": [
       "2 ribeye steaks",
-      "1 tbsp beef dripping",
-      "40g butter",
+      "Bunch of parsley",
+      "1 tsp dried oregano",
       "2 garlic cloves",
-      "Sprigs of thyme",
-      "Flaky sea salt",
-      "Black pepper"
+      "1 red chilli",
+      "2 tbsp wine vinegar",
+      "5 tbsp olive oil",
+      "1 tbsp beef dripping",
+      "Flaky sea salt"
     ],
     "steps": [
-      "Take the steaks out of the fridge 30 minutes ahead. Pat them dry and season both sides generously with salt just before cooking.",
-      "Heat a heavy frying pan until it is smoking hot, then add the dripping. Lay the steaks in, away from you, and leave them alone.",
-      "Cook for 2 minutes on each side for medium-rare, or 3 minutes for medium. Hold the fat edge against the pan for 30 seconds to crisp it.",
-      "Turn the heat down and add the butter, the bashed garlic cloves and the thyme. Spoon the foaming butter over the steaks for 1 minute.",
-      "Rest the steaks on a warm plate for 5 minutes. Pour over the pan juices, add pepper and slice across the grain."
+      "Take the steaks out of the fridge 30 minutes ahead. Finely chop the parsley, garlic and chilli, by hand and not in a blender.",
+      "Stir them together with the oregano, vinegar, olive oil and a good pinch of salt. Leave the chimichurri to sit while you cook.",
+      "Pat the steaks dry and salt them well. Heat a heavy frying pan until smoking hot, add the dripping and lay the steaks in.",
+      "Cook for 2 minutes on each side for medium-rare, or 3 for medium. Hold the fat edge against the pan for 30 seconds to crisp it.",
+      "Rest the steaks for 5 minutes, then slice them across the grain. Spoon over the chimichurri and any juices from the plate."
     ],
-    "serveWith": "Chunky chips and a dressed green salad.",
-    "tip": "I only turn a steak once. Leave it alone and it builds a dark crust, and that crust is where the flavour is."
+    "serveWith": "Crispy roast potatoes and a tomato and red onion salad.",
+    "tip": "I make the chimichurri first. Half an hour sitting takes the raw edge off the garlic and lets the vinegar soften the herbs."
   }
 ]
