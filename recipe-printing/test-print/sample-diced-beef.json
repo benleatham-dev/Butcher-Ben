@@ -1,20 +1,32 @@
 [
   {
     "title": "Beef and Ale Stew",
-    "hand": "Slow-cooked until the beef falls apart.",
+    "hand": "Slow-cooked in brown ale until the beef falls apart.",
     "stats": [
-      { "label": "Oven", "value": "160°C" },
-      { "label": "Done when", "value": "Fork-tender" },
-      { "label": "Serves", "value": "4" },
-      { "label": "Time", "value": "3 hours" }
+      {
+        "label": "Oven",
+        "value": "160°C"
+      },
+      {
+        "label": "Done when",
+        "value": "Fork-tender"
+      },
+      {
+        "label": "Serves",
+        "value": "4"
+      },
+      {
+        "label": "Time",
+        "value": "3 hours"
+      }
     ],
     "ingredients": "You’ll need 860g of diced beef (2 packs), 2 tablespoons of plain flour, 2 sliced onions, 3 carrots cut into chunks, 2 sliced sticks of celery, 2 crushed garlic cloves, a tablespoon of tomato purée, a 330ml bottle of brown ale, 400ml of beef stock, 2 bay leaves, a few sprigs of thyme, a little oil or beef dripping, and salt and pepper.",
     "steps": [
-      "Heat the oven to 160°C. Pat the beef dry, season it well and toss it in the flour.",
-      "Brown the beef in a hot casserole in 2 or 3 batches, then set it aside.",
-      "Soften the onions, carrots and celery for about 8 minutes. Stir in the garlic and tomato purée for 1 minute.",
-      "Pour in the ale and scrape the bottom of the pan. Add the stock, bay, thyme and the beef, and bring it to a simmer.",
-      "Put the lid on and cook in the oven for 2½ hours, until the beef falls apart when pressed. Season it and rest it for 10 minutes."
+      "Take the beef out of the fridge 30 minutes ahead and heat the oven to 160°C. Pat it dry, season it well and toss it in the flour.",
+      "Brown the beef in a hot casserole in 2 or 3 batches, about 4 minutes each, until dark on all sides. Set it aside.",
+      "Turn the heat down and soften the onions, carrots and celery for about 8 minutes. Stir in the garlic and tomato purée for 1 minute.",
+      "Pour in the ale and scrape up the sticky bits from the bottom of the pan. Add the stock, bay, thyme and the beef with its juices, and bring it to a simmer.",
+      "Put the lid on and cook in the oven for 2½ hours, until the beef breaks apart under a spoon. Season it and rest it for 10 minutes."
     ],
     "tip": "I brown the beef in small batches. Crowd the pan and it stews instead of browning, and you lose the flavour."
   }
