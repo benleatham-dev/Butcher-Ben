@@ -58,12 +58,31 @@ const listCss = `
 .ings{margin:0;padding:0;list-style:none;column-gap:16px;font-size:16px;line-height:1.3}
 .ings li{break-inside:avoid;padding-left:13px;position:relative}
 .ings li::before{content:'';position:absolute;left:1px;top:.5em;width:5px;height:5px;border-radius:50%;background:#1A1714}
+/* Uneven bullets, so they look dotted in by hand rather than typed. */
+.ings li:nth-child(5n+1)::before{width:5.5px;height:4.5px;border-radius:55% 45% 50% 60%;top:.48em;transform:rotate(-18deg)}
+.ings li:nth-child(5n+2)::before{width:4.2px;height:5.2px;border-radius:60% 50% 45% 55%;top:.56em;left:2px}
+.ings li:nth-child(5n+3)::before{width:6px;height:4.6px;border-radius:45% 60% 55% 40%;top:.46em;left:0;transform:rotate(22deg)}
+.ings li:nth-child(5n+4)::before{width:4.6px;height:4.2px;border-radius:50% 40% 60% 50%;top:.55em;left:1.5px}
+.ings li:nth-child(5n)::before{width:5.2px;height:5.8px;border-radius:40% 55% 50% 60%;top:.46em;left:.5px;transform:rotate(-30deg)}
+/* Extra room under the line that carries the double underline. */
+.ings li.has-ours{padding-bottom:7px}
 `;
 
 // Added at Ben's request: a rough, hand-drawn double underline under the product Butcher Ben sells.
 const underlineSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'><g fill='none' stroke='%231A1714' stroke-width='1.3' stroke-linecap='round' vector-effect='non-scaling-stroke'><path vector-effect='non-scaling-stroke' d='M1 3.2 C 14 0.8, 30 3.6, 52 1.6 S 84 3.2, 99 1.2'/><path vector-effect='non-scaling-stroke' d='M6 6.8 C 22 4.8, 44 7.4, 66 5.4 S 86 6.6, 94 5'/></g></svg>`;
 const underlineCss = `
 .ours{background:url("data:image/svg+xml;utf8,${underlineSvg}") no-repeat left bottom/100% 7px;padding-bottom:4px}
+`;
+
+// Added at Ben's request: everything except the logo and the small headings looks hand drawn.
+// The title uses the handwriting font; the border, boxes and tip panel get rough, drawn-by-hand outlines.
+const handCss = `
+.title{font-family:'Butcher Ben Scrappy 14',cursive;font-size:38px;line-height:1.12}
+.frame{border:0}
+.stat{border:0;position:relative}
+.tip{background:none}
+.tip .rough{z-index:-1}
+.rough{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 `;
 
 // Added for printing only: one card per A5 page.
@@ -101,7 +120,7 @@ const card = (r) => {
 ${r.stats.map((s) => `<div class="stat"><b>${esc(s.label)}</b><span>${esc(s.value)}</span></div>`).join('\n')}
 </div>
 <div class="label">You’ll need</div>
-<ul class="ings" style="column-count:${Number(r.ingredientColumns) || 3}">${r.ingredients.map((x) => `<li>${markProduct(x, r.product)}</li>`).join('')}</ul>
+<ul class="ings" style="column-count:${Number(r.ingredientColumns) || 3}">${r.ingredients.map((x) => `<li${x.toLowerCase().includes(r.product.toLowerCase()) ? ' class="has-ours"' : ''}>${markProduct(x, r.product)}</li>`).join('')}</ul>
 <div class="label">My recipe</div>
 <div class="steps">
 ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div></div>`).join('\n')}
@@ -112,14 +131,46 @@ ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div>
 };
 
 (async () => {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${fonts}${cardCss}${listCss}${underlineCss}${printCss}</style></head><body>${recipes.map(card).join('')}</body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${fonts}${cardCss}${listCss}${underlineCss}${handCss}${printCss}</style></head><body>${recipes.map(card).join('')}</body></html>`;
   const browser = await chromium.launch();
   const p = await browser.newPage({ viewport: { width: 559, height: 794 }, deviceScaleFactor: 2 });
   await p.setContent(html, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
+  // Draw the rough outlines to fit each box. The wobble is fixed per box, so every build looks the same.
+  await p.evaluate(() => {
+    let seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; };
+    const line = (x1, y1, x2, y2, w) => {
+      const j = () => rnd() * w * 2;
+      const mx = (x1 + x2) / 2 + j(), my = (y1 + y2) / 2 + j();
+      return `M${(x1 + j()).toFixed(1)} ${(y1 + j()).toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${(x2 + j()).toFixed(1)} ${(y2 + j()).toFixed(1)}`;
+    };
+    const box = (el, { stroke, fill, wobble, over }) => {
+      const w = el.offsetWidth, h = el.offsetHeight;
+      const o = over;
+      let d = '';
+      for (let pass = 0; pass < (stroke ? 2 : 0); pass++) {
+        d += line(-o, 0, w + o, 0, wobble) + line(w, -o, w, h + o, wobble) + line(w + o, h, -o, h, wobble) + line(0, h + o, 0, -o, wobble);
+      }
+      let shape = '';
+      if (fill) {
+        const pts = [];
+        const n = 7;
+        for (let i = 0; i <= n; i++) pts.push([w * i / n, rnd() * 5]);
+        for (let i = 1; i <= 2; i++) pts.push([w + rnd() * 4, h * i / 2]);
+        for (let i = n - 1; i >= 0; i--) pts.push([w * i / n, h + rnd() * 5]);
+        pts.push([rnd() * 4, h / 2]);
+        shape = `<polygon points="${pts.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' ')}" fill="${fill}"/>`;
+      }
+      el.insertAdjacentHTML('afterbegin', `<svg class="rough" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${shape}${stroke ? `<path d="${d}" fill="none" stroke="#1A1714" stroke-width="${stroke}" stroke-linecap="round"/>` : ''}</svg>`);
+    };
+    document.querySelectorAll('.frame').forEach((el) => box(el, { stroke: 0.9, wobble: 1.6, over: 0 }));
+    document.querySelectorAll('.stat').forEach((el) => box(el, { stroke: 1.1, wobble: 1.1, over: 3 }));
+    document.querySelectorAll('.tip').forEach((el) => box(el, { fill: '#F1EBDC', wobble: 0, over: 0 }));
+  });
   // Check every font the design uses actually loaded, so a fallback font is never printed by mistake.
   const fontsOk = await p.evaluate(() =>
-    ['400 16px "IM Fell English"', '400 16px "Butcher Ben Scrappy 14"', '700 16px "Montserrat"'].map((f) => [f, document.fonts.check(f)]));
+    ['400 16px "Butcher Ben Scrappy 14"', '700 16px "Montserrat"'].map((f) => [f, document.fonts.check(f)]));
   // The design's rule: nothing may run past the bottom border. Measure the tip panel (the last thing on the card) against the frame.
   const fit = await p.evaluate(() =>
     [...document.querySelectorAll('.card')].map((el, i) => {
