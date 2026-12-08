@@ -94,12 +94,9 @@ const printCss = `
 
 const logo = `data:image/png;base64,${b64('logo-butcher-ben.png')}`;
 
-// Wraps the product we sell in the underline, wherever it appears in an ingredient.
-const markProduct = (text, product) => {
-  const i = text.toLowerCase().indexOf(product.toLowerCase());
-  if (i < 0) return esc(text);
-  return `${esc(text.slice(0, i))}<span class="ours">${esc(text.slice(i, i + product.length))}</span>${esc(text.slice(i + product.length))}`;
-};
+// Underlines the whole ingredient line that names the product we sell, quantity included.
+const markProduct = (text, product) =>
+  text.toLowerCase().includes(product.toLowerCase()) ? `<span class="ours">${esc(text)}</span>` : esc(text);
 
 const card = (r) => {
   if (!r.product || !r.ingredients.some((x) => x.toLowerCase().includes(r.product.toLowerCase()))) throw new Error(`"${r.title}": set "product" to the Butcher Ben product exactly as it is worded in the ingredients, so it can be underlined`);
