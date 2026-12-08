@@ -60,6 +60,12 @@ const listCss = `
 .ings li::before{content:'';position:absolute;left:1px;top:.5em;width:5px;height:5px;border-radius:50%;background:#1A1714}
 `;
 
+// Added at Ben's request: a rough, hand-drawn double underline under the product Butcher Ben sells.
+const underlineSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'><g fill='none' stroke='%231A1714' stroke-width='1.3' stroke-linecap='round' vector-effect='non-scaling-stroke'><path vector-effect='non-scaling-stroke' d='M1 3.2 C 14 0.8, 30 3.6, 52 1.6 S 84 3.2, 99 1.2'/><path vector-effect='non-scaling-stroke' d='M6 6.8 C 22 4.8, 44 7.4, 66 5.4 S 86 6.6, 94 5'/></g></svg>`;
+const underlineCss = `
+.ours{background:url("data:image/svg+xml;utf8,${underlineSvg}") no-repeat left bottom/100% 7px;padding-bottom:4px}
+`;
+
 // Added for printing only: one card per A5 page.
 const printCss = `
 @page{size:559px 794px;margin:0}
@@ -69,7 +75,15 @@ const printCss = `
 
 const logo = `data:image/png;base64,${b64('logo-butcher-ben.png')}`;
 
+// Wraps the product we sell in the underline, wherever it appears in an ingredient.
+const markProduct = (text, product) => {
+  const i = text.toLowerCase().indexOf(product.toLowerCase());
+  if (i < 0) return esc(text);
+  return `${esc(text.slice(0, i))}<span class="ours">${esc(text.slice(i, i + product.length))}</span>${esc(text.slice(i + product.length))}`;
+};
+
 const card = (r) => {
+  if (!r.product || !r.ingredients.some((x) => x.toLowerCase().includes(r.product.toLowerCase()))) throw new Error(`"${r.title}": set "product" to the Butcher Ben product exactly as it is worded in the ingredients, so it can be underlined`);
   if (r.steps.length > 5) throw new Error(`"${r.title}" has ${r.steps.length} steps; the design allows 5 at most`);
   if (!Array.isArray(r.ingredients)) throw new Error(`"${r.title}": ingredients must be a list, one short item each, so they print as bullet points`);
   if (!r.serveWith) throw new Error(`"${r.title}": add a "serveWith" note (a carb or side) so the card is a full meal`);
@@ -86,7 +100,7 @@ const card = (r) => {
 ${r.stats.map((s) => `<div class="stat"><b>${esc(s.label)}</b><span>${esc(s.value)}</span></div>`).join('\n')}
 </div>
 <div class="label">You’ll need</div>
-<ul class="ings" style="column-count:${Number(r.ingredientColumns) || 3}">${r.ingredients.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+<ul class="ings" style="column-count:${Number(r.ingredientColumns) || 3}">${r.ingredients.map((x) => `<li>${markProduct(x, r.product)}</li>`).join('')}</ul>
 <div class="label">My recipe</div>
 <div class="steps">
 ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div></div>`).join('\n')}
@@ -97,7 +111,7 @@ ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div>
 };
 
 (async () => {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${fonts}${cardCss}${listCss}${printCss}</style></head><body>${recipes.map(card).join('')}</body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${fonts}${cardCss}${listCss}${underlineCss}${printCss}</style></head><body>${recipes.map(card).join('')}</body></html>`;
   const browser = await chromium.launch();
   const p = await browser.newPage({ viewport: { width: 559, height: 794 }, deviceScaleFactor: 2 });
   await p.setContent(html, { waitUntil: 'load' });
