@@ -43,7 +43,11 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
 
 1. Trigger: iPacky webhook "Order First Scan", topic `order.first_scan`. [Checked: iPacky webhook guide, dated 3 Dec 2026]
 2. The documented payload carries the Shopify order ID, order name, Shopify location ID (`actionFromLocationId`) and iPacky user ID (`actionByUserId`). It does not show a station number. [Checked]
-3. iPacky has already added the station to the webhook. [Ben, 8 Dec 2026] The published guide does not show it yet, so the field name is unknown. Needed: one real first-scan payload from our account.
+3. Ben: iPacky have added the station to the webhook, and it is the field called location id (`actionFromLocationId`). [Ben, 8 Dec 2026] **Not yet confirmed, and the evidence points the other way:** [Checked]
+   1. iPacky's guide describes that field as "the location from which the action was performed". In iPacky, "Locations" means Shopify locations (Dashboard, Tools, Locations lists the store's Shopify locations). "Workstations" is a separate iPacky feature.
+   2. The Butcher Ben store has two Shopify locations: "Butcher Ben" (121488146564) and "My Custom Location" (121563250820). If the field is the Shopify location, every station sends 121488146564 and stations cannot be told apart.
+   3. Test that settles it: scan the first product of one order at two different stations and compare the location id in the two webhooks. Different values means it is the station. The same value means it is the warehouse.
+   4. If it is the warehouse, the fallbacks are: one iPacky login per station and use `actionByUserId`, or ask iPacky to add the workstation to the webhook.
 4. iPacky allows 5 seconds for a reply, retries failures at 1m, 5m, 30m, 2h, 12h, and switches the webhook off after 6 failures in a row. Each delivery has an ID for spotting duplicates and a signature to prove it came from iPacky. [Checked]
 5. The recipe PDF is prepared before packing and linked to the order in a Shopify metafield; the worker only fetches and prints. [Ben]
 6. Printing goes through PrintNode, one printer per numbered station. [Ben]
@@ -71,7 +75,7 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
 
 ## Needed from Ben
 
-1. One real first-scan webhook from iPacky, to see what the station field is called.
+1. Two real first-scan webhooks from two different stations, to prove the location id differs by station.
 2. Number of stations, printer make and model, and each printer's name in PrintNode.
 3. A PrintNode API key, added through the secure form when asked for, never pasted into chat.
 4. Cloudflare access for deploying the worker. The Cloudflare connection in this session failed to connect.

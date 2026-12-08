@@ -19,3 +19,4 @@
 | 8 Dec 2026 | How failed prints are reported is left to be confirmed. | Ben: no Microsoft Teams. To be settled when the print tool is designed. |
 | 8 Dec 2026 | Launch is everything at once across all stations. | Ben: chosen over proving one station first. |
 | 8 Dec 2026 | Target is live before Christmas dispatch, about 19 December. | Ben: chosen over going live in January. |
+| 8 Dec 2026 | Station field: Ben says it is "location id" in the webhook. Held as unconfirmed. | iPacky documents that field as a location, the store has one fulfilling Shopify location, so it may be the same for every station. A scan at two stations will settle it. |
