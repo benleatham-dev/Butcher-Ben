@@ -1,0 +1,80 @@
+# Brief: recipe sheets printed at the packing station
+
+Status: brief written, waiting for Ben's approval. No plan or build yet.
+
+Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [Suggested] builder's idea, not agreed. [Assumed] gap filled to keep going.
+
+## 1. Purpose
+
+1. When a packer scans the first product of a box in iPacky, the printer at that station prints one double-sided A5 recipe sheet for that order. [Ben]
+2. Each side is a recipe for a product in the box. The two sides are for two different products. [Ben, 8 Dec 2026]
+3. Neither recipe has been sent to this customer before, so regulars do not get repeats. [Ben, 8 Dec 2026] This needs a record of which recipes each customer has had.
+4. Stopgap until iPacky offers this itself. [Ben]
+
+## 2. People and equipment
+
+1. Each packing station has a paper printer on PrintNode that prints both sides automatically and takes A5. [Ben, 8 Dec 2026] Make and model not yet given; needed to set the paper size and double-sided options correctly.
+2. The worker finds a station's printer from the printer's name in PrintNode (for example "Station 3 Recipes"). Swapping a printer means renaming it in PrintNode; there is no separate list. [Ben, 8 Dec 2026]
+3. Number of stations: not yet given.
+
+## 4. Data
+
+1. Recipes come from a library. Claude drafts several recipes per product into the template, Ben approves each one once, and only approved recipes can print. [Ben, 8 Dec 2026]
+2. For each order the system only chooses two recipes; it does not write new ones. [Ben, 8 Dec 2026]
+3. No recipes exist today. Claude drafts the whole library from the product list. [Ben, 8 Dec 2026]
+4. The library is kept in Shopify, each recipe linked to its product, with a status of Draft or Approved. Ben approves in Shopify admin. [Ben, 8 Dec 2026]
+
+5. How an order looks in Shopify (read from orders #BB01105 to #BB01110, 8 Dec 2026): [Checked]
+   1. A subscription box is one "Butcher Ben Box" line, then each cut appears twice: the cut itself (for example "Diced Beef", type Beef, SKU BEE-DICED-U) and its pack ("Diced Beef - Pack", type Pack, SKU BEE-DICED-00430-FR-R).
+   2. One-off orders (for example the Christmas turkey order) list products directly with no box line.
+   3. Some orders have no meat at all (gift cards only).
+6. Recipes link to the cut, not the pack, so one recipe covers every pack size of that cut. [Suggested]
+7. The store has 386 active products. Roughly half are packs, which leaves somewhere near 170 to 190 cuts and other items. Some are ready meals (Beef Bourguignon, Beef Rendang, Beg Wot) or items such as stock bones and carcasses that do not suit a normal recipe. [Checked, cut count estimated from the first 100 products]
+8. First library: about 3 recipes each for the 30 or so cuts that go into the most boxes (around 90 recipes), counted from real orders. Other cuts are added in batches later. [Ben, 8 Dec 2026]
+9. An order metafield "Recipe Card" (`custom.recipe_card`, a file) already exists in Shopify. [Checked]
+
+## 5. Rules
+
+1. If two new recipes for two different products are not available, fill the gap with the recipe this customer was sent longest ago, keeping two different products where possible. Every sheet is double-sided. Each time this happens it is logged, so cuts that need more recipes show up. [Ben, 8 Dec 2026]
+2. Every order with meat prints a sheet, subscription box or one-off, as long as at least one product has an approved recipe. Gift-card-only orders print nothing. [Ben, 8 Dec 2026]
+3. The two recipes are chosen and the PDF attached the evening before dispatch, by a scheduled job that reads the order's "Dispatch" date tag. A check at first scan catches contents changed on the day. [Ben, 8 Dec 2026]
+
+## 9. Connections
+
+1. Trigger: iPacky webhook "Order First Scan", topic `order.first_scan`. [Checked: iPacky webhook guide, dated 3 Dec 2026]
+2. The documented payload carries the Shopify order ID, order name, Shopify location ID (`actionFromLocationId`) and iPacky user ID (`actionByUserId`). It does not show a station number. [Checked]
+3. iPacky has already added the station to the webhook. [Ben, 8 Dec 2026] The published guide does not show it yet, so the field name is unknown. Needed: one real first-scan payload from our account.
+4. iPacky allows 5 seconds for a reply, retries failures at 1m, 5m, 30m, 2h, 12h, and switches the webhook off after 6 failures in a row. Each delivery has an ID for spotting duplicates and a signature to prove it came from iPacky. [Checked]
+5. The recipe PDF is prepared before packing and linked to the order in a Shopify metafield; the worker only fetches and prints. [Ben]
+6. Printing goes through PrintNode, one printer per numbered station. [Ben]
+7. The worker runs on Cloudflare Workers, with the code in this repository. It answers the webhook, runs the evening job and keeps the log. [Ben, 8 Dec 2026]
+8. How people are told about a failed print: to be confirmed. Butcher Ben does not use Microsoft Teams. [Ben, 8 Dec 2026] Until it is decided, every failure is written to the log so none is lost. [Suggested]
+
+## 10. Scope
+
+1. The whole thing is built and switched on across all stations together, not one station first. [Ben, 8 Dec 2026]
+2. The work is still built and checked one tool at a time before launch, as the Butcher Ben build process requires, and a real test print is made early because printing is the riskiest part. Nothing goes live to packers until all of it is ready. [Suggested]
+
+3. Target: live before Christmas dispatch, about 19 December 2026. [Ben, 8 Dec 2026]
+4. Because of that date, the first library is counted from the orders due out in Christmas week, so it includes Christmas products such as the turkey, and may be smaller than 90 recipes at launch. [Suggested]
+5. Waits until later: recipes for the remaining cuts, a personal line per customer, an approval screen outside Shopify admin. [Suggested]
+
+## Suggested points for Ben to accept or change
+
+1. Recipes link to the cut, not the pack (section 4, point 6).
+2. One sheet per order. A second first-scan message for the same order does not print again. A reprint is a deliberate action.
+3. A recipe counts as "sent" to a customer only once its sheet has printed. The history is kept on the customer in Shopify.
+4. Ready meals, stock bones, carcasses and offal get no recipe in the first library.
+5. Built and checked one tool at a time, with an early real test print (section 10, point 2).
+6. Failures go to the log until the alert method is chosen (section 9, point 8).
+7. First library counted from Christmas week orders (section 10, point 4).
+
+## Needed from Ben
+
+1. One real first-scan webhook from iPacky, to see what the station field is called.
+2. Number of stations, printer make and model, and each printer's name in PrintNode.
+3. A PrintNode API key, added through the secure form when asked for, never pasted into chat.
+4. Cloudflare access for deploying the worker. The Cloudflare connection in this session failed to connect.
+5. The iPacky webhook secret, added the same secure way.
+6. How failed prints should be reported, since Teams is not used.
+7. The look of the recipe sheet: any existing printed material or brand files to match.

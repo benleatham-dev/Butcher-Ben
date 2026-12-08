@@ -1,0 +1,21 @@
+# Decisions: recipe sheets printed at the packing station
+
+| Date | Decision | Reason |
+| --- | --- | --- |
+| 8 Dec 2026 | Print on iPacky's first scan of an order, not on fulfilment. | Ben: it must happen when the first product is scanned. Fulfilment comes after the box is packed. |
+| 8 Dec 2026 | Station comes from the iPacky webhook itself. | Ben: iPacky have already added it. Field name to be confirmed from a real payload. |
+| 8 Dec 2026 | Side two is a recipe for a product in the box that this customer has not been sent before. | Ben: chosen over "a product never bought" and "a product new in this box". |
+| 8 Dec 2026 | Both sides are recipes the customer has not been sent, for two different products in the box. | Ben: simplest rule, most variety. |
+| 8 Dec 2026 | Recipes come from a library Ben approves once; the per-order job only picks two. | Unreviewed cooking instructions should not reach customers, it is cheaper to run, and repeats can be tracked. |
+| 8 Dec 2026 | No existing recipes; Claude drafts the whole library for approval. | Ben. |
+| 8 Dec 2026 | Recipe library kept in Shopify, linked to products, with Draft and Approved statuses. | Ben: one system fewer in the print path. |
+| 8 Dec 2026 | First library covers the most-packed cuts, about 3 recipes each; the rest follow in batches. | Ben: covers most boxes with about 90 recipes to approve instead of 500. |
+| 8 Dec 2026 | When new recipes run out, repeat the one sent longest ago and log it. | Ben: every box gets a full sheet, and the log shows where the library is thin. |
+| 8 Dec 2026 | Every order with meat prints a sheet; gift-card-only orders do not. | Ben: one rule for packers. |
+| 8 Dec 2026 | Recipes are chosen the evening before dispatch, not when the order is placed. | Ben: box contents can change after ordering; by the evening before they are settled. |
+| 8 Dec 2026 | Existing station printers are used; they print both sides and take A5. | Ben. Make and model still to confirm. |
+| 8 Dec 2026 | Station to printer link is read from the printer name in PrintNode. | Ben: no separate list to maintain. |
+| 8 Dec 2026 | The worker runs on Cloudflare Workers. | Ben: already connected, fast enough for the 5 second limit, has scheduled jobs and a database. |
+| 8 Dec 2026 | How failed prints are reported is left to be confirmed. | Ben: no Microsoft Teams. To be settled when the print tool is designed. |
+| 8 Dec 2026 | Launch is everything at once across all stations. | Ben: chosen over proving one station first. |
+| 8 Dec 2026 | Target is live before Christmas dispatch, about 19 December. | Ben: chosen over going live in January. |
