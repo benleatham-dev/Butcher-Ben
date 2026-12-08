@@ -78,7 +78,7 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
 1. Two real first-scan webhooks from two different stations, to prove the location id differs by station.
 2. Number of stations, printer make and model, and each printer's name in PrintNode.
 3. A PrintNode API key, added through the secure form when asked for, never pasted into chat.
-4. Cloudflare access for deploying the worker. Reading the account works from this session (7 existing workers listed, 8 Dec 2026). Deploying does not yet: this session's network allows only three websites and Cloudflare's is not one of them, and a Cloudflare API token is needed. Both are requested through an approval card when the build reaches that point. [Checked]
+4. Cloudflare access: in place. Cloudflare's address is allowed for this environment and a saved API token is accepted; with it this session can see the account and its 7 workers (checked 8 Dec 2026). Permission to publish is proven only at the first deploy. [Checked]
 5. The iPacky webhook secret, added the same secure way.
 6. How failed prints should be reported, since Teams is not used.
 7. The look of the recipe sheet: any existing printed material or brand files to match.
