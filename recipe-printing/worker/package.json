@@ -2,5 +2,6 @@
   "name": "bb-recipe-print",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test test/core.test.mjs", "deploy": "wrangler deploy" }
+  "scripts": { "test": "node --test test/core.test.mjs", "deploy": "wrangler deploy" },
+  "dependencies": { "@cloudflare/puppeteer": "^2.0.1" }
 }

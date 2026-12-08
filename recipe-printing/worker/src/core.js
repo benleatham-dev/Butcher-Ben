@@ -5,7 +5,10 @@
 //   2. The address iPacky's "Order First Scan" webhook can call.
 //   3. The PrintNode calls both of them use.
 //
-// For now every print is the same test sheet. Choosing recipes per order comes later.
+// The test button prints a fixed sheet. A recipe pasted into the page is drawn with the card
+// template (template.js) and printed the same way. Choosing recipes per order comes later.
+
+import { checkSheet, sheetHtml, fitProblems } from './template.js';
 
 const PRINTNODE = 'https://api.printnode.com';
 
@@ -58,7 +61,7 @@ async function printnode(env, path, init = {}) {
 }
 
 class UserError extends Error {
-  constructor(message, status = 400) { super(message); this.status = status; }
+  constructor(message, status = 400, problems) { super(message); this.status = status; this.problems = problems; }
 }
 
 // Printers that can print the sheet: double-sided and A5.
@@ -148,16 +151,29 @@ button:disabled{background:#8A8276;cursor:not-allowed}
 #result b{display:block;font-size:18px}
 .note{margin-top:28px;font-size:14px;color:#5c554c}
 .err{background:#f6dcd6!important}
+textarea{width:100%;min-height:220px;padding:12px;border:1.5px solid #1A1714;background:#fff;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.quiet{background:#fff;color:#1A1714;border:1.5px solid #1A1714;margin-right:8px}
+.quiet:hover{background:#F1EBDC}
+#cardresult{margin-top:22px;padding:14px;background:#F1EBDC;display:none}
+#cardresult b{display:block;font-size:18px}
+#cardresult ul{margin:6px 0 0;padding-left:20px}
+a{color:#3D6622}
 </style>
 </head>
 <body>
 <main>
 <h1>Recipe sheet test print</h1>
-<p class="sub">Prints one double-sided A5 sheet: Cottage Pie on the front, Sticky Glazed Pork Belly Slices on the back.</p>
+<p class="sub">Prints one double-sided A5 sheet: Beef and Ale Stew on the front, Chicken Tray Bake on the back.</p>
 <h2>Choose a printer</h2>
 <div id="printers">Loading printers…</div>
 <button id="go" disabled>Print test sheet</button>
 <div id="result" role="status" aria-live="polite"></div>
+<h2>Print a new recipe card</h2>
+<p>Paste a recipe written with <a href="/t/${token}/prompt" target="_blank" rel="noopener">the recipe prompt</a>. One recipe prints on one side. Two recipes in a list print front and back.</p>
+<textarea id="recipe" spellcheck="false" aria-label="Recipe" placeholder='{ "title": "...", ... }'></textarea>
+<button id="preview" class="quiet">Check and preview</button>
+<button id="printcard">Print this card</button>
+<div id="cardresult" role="status" aria-live="polite"></div>
 <p class="note">Only printers that can print both sides on A5 are listed. Load A5 paper before printing. If the computer is not connected, the sheet waits up to one hour and then gives up.</p>
 </main>
 <script>
@@ -201,12 +217,72 @@ go.addEventListener('click', async () => {
   } catch (e) { show('Not sent', e.message, true); }
   go.disabled = false;
 });
+const cardBox = document.getElementById('cardresult'), recipeBox = document.getElementById('recipe');
+const cardShow = (title, html, bad) => { cardBox.style.display = 'block'; cardBox.className = bad ? 'err' : ''; cardBox.innerHTML = '<b>' + esc(title) + '</b>' + (html || ''); };
+const problemList = (list) => '<ul>' + list.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>';
+function readRecipe() {
+  const text = recipeBox.value.trim().replace(/^\`\`\`(json)?/, '').replace(/\`\`\`$/, '');
+  if (!text) { cardShow('Nothing to check', 'Paste a recipe first.', true); return null; }
+  try { return JSON.parse(text); } catch (e) { cardShow('This is not a complete recipe', 'The text could not be read. Copy the whole reply, from the first { to the last }.', true); return null; }
+}
+async function cardCall(path, payload) {
+  const res = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+  if (res.ok && (res.headers.get('content-type') || '').includes('application/pdf')) return { pdf: await res.blob() };
+  const body = await res.json().catch(() => ({ error: 'Unexpected reply from the server.' }));
+  if (!res.ok) { const e = new Error(body.error || 'Something went wrong.'); e.problems = body.problems; throw e; }
+  return body;
+}
+document.getElementById('preview').addEventListener('click', async () => {
+  const recipes = readRecipe(); if (!recipes) return;
+  cardShow('Checking…', '');
+  try {
+    const { pdf } = await cardCall('/card.pdf', { recipes });
+    cardShow('The card fits', '<a href="' + URL.createObjectURL(pdf) + '" target="_blank" rel="noopener">Open the preview</a>');
+  } catch (e) { cardShow(e.message, e.problems ? problemList(e.problems) : '', true); }
+});
+document.getElementById('printcard').addEventListener('click', async () => {
+  const recipes = readRecipe(); if (!recipes) return;
+  const chosen = document.querySelector('input[name=p]:checked');
+  if (!chosen) { cardShow('Choose a printer first', '', true); return; }
+  cardShow('Sending…', '');
+  try {
+    const { jobId } = await cardCall('/print-card', { recipes, printerId: Number(chosen.value) });
+    cardShow('Sent to the printer', 'Job ' + esc(jobId) + '. Progress shows for the test sheet only, so check the printer.');
+  } catch (e) { cardShow(e.message, e.problems ? problemList(e.problems) : '', true); }
+});
 load();
 </script>
 </body>
 </html>`;
 
-export function createHandler(pdf) {
+// Accepts one recipe, a list of one or two, or { recipes: ... }.
+const recipesFrom = (body) => {
+  const r = body && body.recipes !== undefined ? body.recipes : body;
+  if (Array.isArray(r)) return r;
+  return r && typeof r === 'object' ? [r] : [];
+};
+
+// `card` is what the worker needs to draw a recipe: the fonts and logo, a way to turn the
+// finished page into a PDF, and the prompt text. Tests pass stand-ins.
+export function createHandler(pdf, card = {}) {
+  // Checks the recipe, draws it, and checks it fits. Problems come back as plain sentences.
+  async function drawCard(env, body) {
+    const recipes = recipesFrom(body);
+    const rules = checkSheet(recipes);
+    if (rules.length) throw new UserError('The recipe needs changing before it can print.', 422, rules);
+    if (!card.toPdf) throw new UserError('This worker cannot draw recipe cards yet.', 503);
+    let drawn, sheet;
+    try {
+      ({ pdf: drawn, sheet } = await card.toPdf(env, sheetHtml(recipes, card.assets())));
+    } catch (err) {
+      console.log(JSON.stringify({ event: 'draw_failed', error: String(err && err.message) }));
+      throw new UserError(`The card could not be drawn. Cloudflare's browser said: ${String(err && err.message).split('\n')[0]}`, 502);
+    }
+    const fit = fitProblems(sheet);
+    if (fit.length) throw new UserError('The recipe does not fit the card.', 422, fit);
+    return { pdf: drawn, recipes };
+  }
+
   return async function handle(request, env, ctx) {
     const url = new URL(request.url);
     try {
@@ -242,10 +318,21 @@ export function createHandler(pdf) {
         const job = rest.match(/^\/job\/(\d+)$/);
         if (job && request.method === 'GET') return json(await jobStatus(env, job[1]));
         if (rest === '/sheet.pdf' && request.method === 'GET') return new Response(pdf, { headers: { 'content-type': 'application/pdf' } });
+        if (rest === '/prompt' && request.method === 'GET') return new Response(card.prompt || '', { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+        if (rest === '/card.pdf' && request.method === 'POST') {
+          const drawn = await drawCard(env, await request.json().catch(() => null));
+          return new Response(drawn.pdf, { headers: { 'content-type': 'application/pdf', 'cache-control': 'no-store' } });
+        }
+        if (rest === '/print-card' && request.method === 'POST') {
+          const body = await request.json().catch(() => null);
+          const drawn = await drawCard(env, body);
+          const title = `Recipe card: ${drawn.recipes.map((r) => r.title).join(' / ')}`;
+          return json({ jobId: await sendSheet(env, drawn.pdf, body.printerId, title) });
+        }
       }
       return new Response('Not found', { status: 404 });
     } catch (err) {
-      if (err instanceof UserError) return json({ error: err.message }, err.status);
+      if (err instanceof UserError) return json(err.problems ? { error: err.message, problems: err.problems } : { error: err.message }, err.status);
       console.log(JSON.stringify({ event: 'error', error: String(err && err.message) }));
       return json({ error: 'Something went wrong on the server.' }, 500);
     }

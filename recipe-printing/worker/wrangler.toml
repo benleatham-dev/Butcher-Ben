@@ -1,10 +1,17 @@
 name = "bb-recipe-print"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
-# The recipe sheet PDF is bundled into the worker as a file.
-rules = [{ type = "Data", globs = ["**/*.pdf"], fallthrough = true }]
+# Files bundled into the worker: the fixed test sheet, the card's fonts and logo, and the prompt.
+rules = [
+  { type = "Data", globs = ["**/*.pdf", "**/*.otf", "**/*.woff2", "**/*.png"], fallthrough = true },
+  { type = "Text", globs = ["**/*.md"], fallthrough = true },
+]
+
+# Cloudflare's browser, used to turn a recipe card into a PDF for the printer.
+browser = { binding = "BROWSER" }
 
 [observability]
 enabled = true

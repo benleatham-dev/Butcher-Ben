@@ -117,3 +117,74 @@ test('signature check matches iPacky\'s documented method', async () => {
   assert.equal(await verifyIpacky('s', 'body', createHmac('sha256', 's').update('body').digest('base64')), true);
   assert.equal(await verifyIpacky('s', 'body', 'AAAA'), false);
 });
+
+// --- Recipe cards ------------------------------------------------------------------------------
+const RECIPE = {
+  title: 'Test Stew', hand: 'A test.', product: 'diced beef',
+  stats: [{ label: 'Oven', value: '160°C' }, { label: 'Prep time', value: '20 minutes' }, { label: 'Cook time', value: '3 hours' }, { label: 'Serves', value: '4' }],
+  ingredients: ['860g diced beef', '2 onions, sliced'], steps: ['Brown the beef.', 'Cook it slowly.'],
+  serveWith: 'Mash and greens.', tip: 'I brown in batches.',
+};
+let drawn, fitResult;
+const cardHandle = createHandler(pdf, {
+  assets: () => ({ handwriting: 'AA', headings: 'BB', logo: 'CC' }),
+  prompt: 'the prompt',
+  toPdf: async (_env, html) => { drawn = html; return { pdf: new TextEncoder().encode('%PDF-card').buffer, sheet: fitResult }; },
+});
+const cardPost = (path, body) => cardHandle(new Request('https://x.test/t/tok123' + path, { method: 'POST', body: JSON.stringify(body) }), env, ctx);
+beforeEach(() => { drawn = null; fitResult = { fonts: [{ name: 'f', loaded: true }], sides: [{ side: 1, title: 'Test Stew', overBy: 0 }] }; });
+
+test('a good recipe is drawn with the template and comes back as a PDF', async () => {
+  const res = await cardPost('/card.pdf', RECIPE);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'application/pdf');
+  assert.match(drawn, /<h1 class="title">Test Stew<\/h1>/);
+  assert.match(drawn, /<li class="ours-line"><span class="ours">860g diced beef<\/span><\/li>/);
+  assert.match(drawn, /You’ll need[\s\S]*My recipe[\s\S]*Serve with/);
+});
+
+test('a recipe that breaks the card rules is refused in plain words and never drawn', async () => {
+  const bad = { ...RECIPE, serveWith: '', product: 'lamb', steps: ['1', '2', '3', '4', '5', '6'], stats: RECIPE.stats.map((s) => (s.label === 'Cook time' ? { label: 'Done when', value: 'x' } : s)) };
+  const res = await cardPost('/card.pdf', { recipes: [bad] });
+  assert.equal(res.status, 422);
+  const body = await res.json();
+  assert.equal(drawn, null);
+  assert.equal(body.problems.length, 5);
+  assert.ok(body.problems.some((p) => p.includes('"Cook time" box')));
+  assert.ok(body.problems.some((p) => p.includes('"Done when"')));
+  assert.ok(body.problems.some((p) => p.includes('6 steps')));
+  assert.ok(body.problems.some((p) => p.includes('"Serve with"')));
+  assert.ok(body.problems.some((p) => p.includes('"lamb" is not in the ingredients')));
+});
+
+test('a recipe too long for the card is refused and not printed', async () => {
+  fitResult.sides[0].overBy = 40;
+  const res = await cardPost('/print-card', { recipes: [RECIPE], printerId: 2 });
+  assert.equal(res.status, 422);
+  assert.match((await res.json()).problems[0], /runs 40px past the bottom border/);
+  assert.ok(!calls.some((c) => String(c.url).endsWith('/printjobs')));
+});
+
+test('three recipes are refused: a sheet has two sides', async () => {
+  const res = await cardPost('/card.pdf', [RECIPE, RECIPE, RECIPE]);
+  assert.equal(res.status, 422);
+});
+
+test('printing a recipe card sends the drawn PDF to the chosen printer', async () => {
+  const res = await cardPost('/print-card', { recipes: RECIPE, printerId: 2 });
+  assert.deepEqual(await res.json(), { jobId: 555 });
+  const sent = JSON.parse(calls.find((c) => String(c.url).endsWith('/printjobs')).init.body);
+  assert.equal(atob(sent.content), '%PDF-card');
+  assert.equal(sent.title, 'Recipe card: Test Stew');
+  assert.deepEqual(sent.options, { paper: 'A5', duplex: 'long-edge', fit_to_page: false, copies: 1 });
+});
+
+test('recipe text cannot inject markup into the card', async () => {
+  await cardPost('/card.pdf', { ...RECIPE, tip: 'I <script>alert(1)</script>' });
+  assert.ok(!drawn.includes('<script>alert(1)'));
+});
+
+test('the prompt is served on the private address only', async () => {
+  assert.equal(await (await cardHandle(new Request('https://x.test/t/tok123/prompt'), env, ctx)).text(), 'the prompt');
+  assert.equal((await cardHandle(new Request('https://x.test/t/wrong/prompt'), env, ctx)).status, 404);
+});
