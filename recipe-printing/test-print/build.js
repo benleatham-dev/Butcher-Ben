@@ -7,7 +7,12 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const dir = __dirname;
-const recipes = JSON.parse(fs.readFileSync(path.join(dir, 'recipes.json'), 'utf8'));
+// Optional arguments: the recipes file and the name for the output files.
+// node build.js                       -> recipes.json  -> recipe-sheet.pdf
+// node build.js sample.json sample    -> sample.json   -> sample.pdf
+const input = process.argv[2] || 'recipes.json';
+const outName = process.argv[3] || 'recipe-sheet';
+const recipes = JSON.parse(fs.readFileSync(path.join(dir, input), 'utf8'));
 const b64 = (f) => fs.readFileSync(path.join(dir, 'design', f)).toString('base64');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -98,12 +103,14 @@ ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div>
     [...document.querySelectorAll('.card')].map((el, i) => {
       const frame = el.querySelector('.frame').getBoundingClientRect();
       const foot = el.querySelector('.foot').getBoundingClientRect();
-      return { side: i + 1, footBottom: Math.round(foot.bottom - el.getBoundingClientRect().top), frameBottom: Math.round(frame.bottom - el.getBoundingClientRect().top), overflowPx: el.scrollHeight - el.clientHeight };
+      // Lines per step, for information: the template notes ask for two lines at most.
+      const stepLines = [...el.querySelectorAll('.step > div')].map((d) => Math.round(d.getBoundingClientRect().height / (16 * 1.35)));
+      return { side: i + 1, stepLines, footBottom: Math.round(foot.bottom - el.getBoundingClientRect().top), frameBottom: Math.round(frame.bottom - el.getBoundingClientRect().top), overflowPx: el.scrollHeight - el.clientHeight };
     }));
-  await p.pdf({ path: path.join(dir, 'recipe-sheet.pdf'), width: '559px', height: '794px', printBackground: true });
+  await p.pdf({ path: path.join(dir, `${outName}.pdf`), width: '559px', height: '794px', printBackground: true });
   const sides = await p.$$('.card');
   for (let i = 0; i < sides.length; i++) {
-    await sides[i].screenshot({ path: path.join(dir, `preview-side-${i + 1}.png`) });
+    await sides[i].screenshot({ path: path.join(dir, outName === 'recipe-sheet' ? `preview-side-${i + 1}.png` : `${outName}-side-${i + 1}.png`) });
   }
   await browser.close();
   console.log(JSON.stringify({ fontsOk, fit }));
