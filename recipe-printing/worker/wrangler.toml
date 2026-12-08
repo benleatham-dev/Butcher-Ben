@@ -1,0 +1,19 @@
+name = "bb-recipe-print"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# The recipe sheet PDF is bundled into the worker as a file.
+rules = [{ type = "Data", globs = ["**/*.pdf"], fallthrough = true }]
+
+[observability]
+enabled = true
+
+[vars]
+# Printer used when iPacky's webhook fires: Brother MFC-J6940DW on EATTELFIT.
+DEFAULT_PRINTER_ID = "74992692"
+
+# Secrets, set in Cloudflare and never stored in this repository:
+#   TEST_TOKEN             the private part of the test page's address
+#   PRINTNODE_API_KEY      PrintNode API key
+#   IPACKY_WEBHOOK_SECRET  from iPacky Dashboard > Tools > Webhooks
