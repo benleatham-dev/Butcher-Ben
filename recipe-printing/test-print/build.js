@@ -91,7 +91,6 @@ ${r.stats.map((s) => `<div class="stat"><b>${esc(s.label)}</b><span>${esc(s.valu
 ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div></div>`).join('\n')}
 </div>
 <div class="tip"><strong>Ben’s tip:</strong> ${esc(r.tip)}</div>
-<div class="foot"><span>butcherben.co.uk</span></div>
 </div>`;
 };
 
@@ -103,12 +102,12 @@ ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div>
   await p.evaluate(() => document.fonts.ready);
   // Check every font the design uses actually loaded, so a fallback font is never printed by mistake.
   const fontsOk = await p.evaluate(() =>
-    ['400 16px "IM Fell English"', '400 16px "Butcher Ben Scrappy 14"', '600 16px "Montserrat"', '700 16px "Montserrat"'].map((f) => [f, document.fonts.check(f)]));
-  // The design's rule: nothing may run past the bottom border. Measure the footer against the frame.
+    ['400 16px "IM Fell English"', '400 16px "Butcher Ben Scrappy 14"', '700 16px "Montserrat"'].map((f) => [f, document.fonts.check(f)]));
+  // The design's rule: nothing may run past the bottom border. Measure the tip panel (the last thing on the card) against the frame.
   const fit = await p.evaluate(() =>
     [...document.querySelectorAll('.card')].map((el, i) => {
       const frame = el.querySelector('.frame').getBoundingClientRect();
-      const foot = el.querySelector('.foot').getBoundingClientRect();
+      const foot = el.querySelector('.tip').getBoundingClientRect();
       // Lines per step, for information: the template notes ask for two lines at most.
       const stepLines = [...el.querySelectorAll('.step > div')].map((d) => Math.round(d.getBoundingClientRect().height / (16 * 1.35)));
       return { side: i + 1, stepLines, footBottom: Math.round(foot.bottom - el.getBoundingClientRect().top), frameBottom: Math.round(frame.bottom - el.getBoundingClientRect().top), overflowPx: el.scrollHeight - el.clientHeight };
