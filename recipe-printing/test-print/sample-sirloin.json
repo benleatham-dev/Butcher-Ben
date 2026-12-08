@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Peppercorn Sirloin",
+    "hand": "Seared hard, with a quick sauce in the same pan.",
+    "product": "sirloin steaks",
+    "stats": [
+      {
+        "label": "Pan",
+        "value": "Very hot"
+      },
+      {
+        "label": "Prep time",
+        "value": "10 minutes"
+      },
+      {
+        "label": "Cook time",
+        "value": "12 minutes"
+      },
+      {
+        "label": "Serves",
+        "value": "2"
+      }
+    ],
+    "ingredients": [
+      "2 sirloin steaks",
+      "1 tbsp peppercorns",
+      "1 tbsp beef dripping",
+      "1 shallot, diced",
+      "25g butter",
+      "50ml brandy",
+      "150ml beef stock",
+      "100ml double cream",
+      "Flaky sea salt"
+    ],
+    "steps": [
+      "Take the steaks out of the fridge 30 minutes ahead. Roughly crush the peppercorns, pat the steaks dry and season them with salt.",
+      "Heat a heavy frying pan until smoking hot and add the dripping. Stand the steaks on their fat edge for 1 minute to render it.",
+      "Lay them flat and cook for 2 minutes on each side for medium-rare, or 3 for medium. Rest them on a warm plate while you make the sauce.",
+      "Turn the heat down. Soften the shallot in the butter with the peppercorns for 2 minutes, then add the brandy and bubble it away.",
+      "Pour in the stock and boil until it has reduced by half. Stir in the cream and the resting juices, simmer for 2 minutes and season."
+    ],
+    "serveWith": "Chunky chips and buttered greens, or watercress.",
+    "tip": "I render the fat edge first. It crisps the fat and gives you beef fat to fry the steak in."
+  }
+]
