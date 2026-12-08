@@ -1,0 +1,43 @@
+[
+  {
+    "title": "Pan-Seared Ribeye",
+    "hand": "A hot pan, plenty of butter and a proper rest.",
+    "product": "ribeye steaks",
+    "stats": [
+      {
+        "label": "Pan",
+        "value": "Very hot"
+      },
+      {
+        "label": "Prep time",
+        "value": "5 minutes"
+      },
+      {
+        "label": "Cook time",
+        "value": "6 minutes"
+      },
+      {
+        "label": "Serves",
+        "value": "2"
+      }
+    ],
+    "ingredients": [
+      "2 ribeye steaks",
+      "1 tbsp beef dripping",
+      "40g butter",
+      "2 garlic cloves",
+      "Sprigs of thyme",
+      "Flaky sea salt",
+      "Black pepper"
+    ],
+    "steps": [
+      "Take the steaks out of the fridge 30 minutes ahead. Pat them dry and season both sides generously with salt just before cooking.",
+      "Heat a heavy frying pan until it is smoking hot, then add the dripping. Lay the steaks in, away from you, and leave them alone.",
+      "Cook for 2 minutes on each side for medium-rare, or 3 minutes for medium. Hold the fat edge against the pan for 30 seconds to crisp it.",
+      "Turn the heat down and add the butter, the bashed garlic cloves and the thyme. Spoon the foaming butter over the steaks for 1 minute.",
+      "Rest the steaks on a warm plate for 5 minutes. Pour over the pan juices, add pepper and slice across the grain."
+    ],
+    "serveWith": "Chunky chips and a dressed green salad.",
+    "tip": "I only turn a steak once. Leave it alone and it builds a dark crust, and that crust is where the flavour is."
+  }
+]
