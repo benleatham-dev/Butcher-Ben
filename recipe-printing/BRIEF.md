@@ -16,6 +16,11 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
 1. Each packing station has a paper printer on PrintNode that prints both sides automatically and takes A5. [Ben, 8 Dec 2026] Make and model not yet given; needed to set the paper size and double-sided options correctly.
 2. The worker finds a station's printer from the printer's name in PrintNode (for example "Station 3 Recipes"). Swapping a printer means renaming it in PrintNode; there is no separate list. [Ben, 8 Dec 2026]
 3. Number of stations: not yet given.
+4. What PrintNode shows (read 8 Dec 2026, about 19:30): [Checked]
+   1. One computer, "EATTELFIT", disconnected at the time of checking.
+   2. Two printers can print both sides and take A5: "Brother MFC-J6940DW Printer" (74992692) and "EPSONAFFF71 (ET-2850 Series)" (75805041).
+   3. "PackingStation1" (75022353) and "Picking Station 2" (75022874) are label printers: one paper size, no double-sided printing. They cannot print a recipe sheet.
+   4. This does not match point 1 above. As PrintNode stands, there is not a double-sided A5 printer per station.
 
 ## 4. Data
 
