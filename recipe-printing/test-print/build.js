@@ -86,7 +86,7 @@ ${r.stats.map((s) => `<div class="stat"><b>${esc(s.label)}</b><span>${esc(s.valu
 </div>
 <div class="label">You’ll need</div>
 <ul class="ings" style="column-count:${Number(r.ingredientColumns) || 3}">${r.ingredients.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-<div class="label">How I do it</div>
+<div class="label">My recipe</div>
 <div class="steps">
 ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div></div>`).join('\n')}
 </div>
