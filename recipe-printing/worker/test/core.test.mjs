@@ -82,6 +82,12 @@ test('a missing PrintNode key gives a clear message', async () => {
   assert.match((await res.json()).error, /PrintNode key has not been added/);
 });
 
+test('the PrintNode key is also read from a secret named printnode', async () => {
+  const res = await handle(new Request('https://x.test/t/tok123/printers'), { ...env, PRINTNODE_API_KEY: undefined, printnode: ' key2\n' }, ctx);
+  assert.equal(res.status, 200);
+  assert.equal(calls[0].init.headers.authorization, 'Basic ' + Buffer.from('key2:').toString('base64'));
+});
+
 test('iPacky webhook with a good signature prints to the default printer', async () => {
   const body = JSON.stringify({ id: 1, name: '1110', actionFromLocationId: 9, actionByUserId: 8 });
   const res = await post('/ipacky/first-scan', body, { 'x-webhook-hmac-sha256': sign(body) });

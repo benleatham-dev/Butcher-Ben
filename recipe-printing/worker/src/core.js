@@ -40,10 +40,12 @@ const safeEqual = (a, b) => {
 };
 
 async function printnode(env, path, init = {}) {
-  if (!env.PRINTNODE_API_KEY) throw new UserError('The PrintNode key has not been added to this worker yet.', 503);
+  // The secret was saved in Cloudflare under the name "printnode", so both names are accepted.
+  const apiKey = (env.PRINTNODE_API_KEY || env.printnode || '').trim();
+  if (!apiKey) throw new UserError('The PrintNode key has not been added to this worker yet.', 503);
   const res = await fetch(PRINTNODE + path, {
     ...init,
-    headers: { authorization: 'Basic ' + btoa(env.PRINTNODE_API_KEY + ':'), 'content-type': 'application/json', ...(init.headers || {}) },
+    headers: { authorization: 'Basic ' + btoa(apiKey + ':'), 'content-type': 'application/json', ...(init.headers || {}) },
   });
   const text = await res.text();
   let body;

@@ -15,5 +15,5 @@ DEFAULT_PRINTER_ID = "74992692"
 
 # Secrets, set in Cloudflare and never stored in this repository:
 #   TEST_TOKEN             the private part of the test page's address
-#   PRINTNODE_API_KEY      PrintNode API key
+#   printnode              PrintNode API key (PRINTNODE_API_KEY is also accepted)
 #   IPACKY_WEBHOOK_SECRET  from iPacky Dashboard > Tools > Webhooks
