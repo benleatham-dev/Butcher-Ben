@@ -182,17 +182,17 @@ ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div>
       };
       const nudge = (el, deg, shift) => { el.style.transform = `translate(${f(rnd() * shift * 2)}px, ${f(rnd() * shift)}px) rotate(${(rnd() * deg * 2).toFixed(2)}deg)`; };
 
-      cardEl.querySelectorAll('.frame').forEach((el) => pen(el, { stroke: 1, wobble: 1.3, over: 4 }));
-      cardEl.querySelectorAll('.stat').forEach((el) => pen(el, { stroke: 1.2, wobble: 0.9, over: 4 }));
-      cardEl.querySelectorAll('.tip').forEach((el) => { paper(el); el.style.transform = `rotate(${(-0.8 + rnd() * 1.4).toFixed(2)}deg)`; });
+      cardEl.querySelectorAll('.frame').forEach((el) => pen(el, { stroke: 1, wobble: 0.7, over: 3 }));
+      cardEl.querySelectorAll('.stat').forEach((el) => pen(el, { stroke: 1.2, wobble: 0.45, over: 2.5 }));
+      cardEl.querySelectorAll('.tip').forEach((el) => { paper(el); el.style.transform = `rotate(${(-0.7 + rnd() * 0.8).toFixed(2)}deg)`; });
 
       // Handwriting never sits dead level: tilt and shift each piece a touch.
-      const title = cardEl.querySelector('.title'); title.style.transformOrigin = 'left center'; nudge(title, 0.7, 0);
-      const hand = cardEl.querySelector('.hand'); hand.style.transformOrigin = 'left center'; nudge(hand, 0.5, 0);
-      cardEl.querySelectorAll('.stat span').forEach((el) => { el.style.display = 'inline-block'; el.style.transformOrigin = 'left center'; nudge(el, 1.2, 0.8); });
-      cardEl.querySelectorAll('.ings li').forEach((el) => { el.style.transformOrigin = 'left center'; nudge(el, 0.9, 1); });
-      cardEl.querySelectorAll('.step > div').forEach((el) => { el.style.transformOrigin = 'left center'; nudge(el, 0.35, 1); });
-      cardEl.querySelectorAll('.step em').forEach((el) => { el.style.display = 'inline-block'; el.style.fontSize = `${(22 + rnd() * 3).toFixed(1)}px`; nudge(el, 5, 1); });
+      const title = cardEl.querySelector('.title'); title.style.transformOrigin = 'left center'; nudge(title, 0.4, 0);
+      const hand = cardEl.querySelector('.hand'); hand.style.transformOrigin = 'left center'; nudge(hand, 0.3, 0);
+      cardEl.querySelectorAll('.stat span').forEach((el) => { el.style.display = 'inline-block'; el.style.transformOrigin = 'left center'; nudge(el, 0.7, 0.5); });
+      cardEl.querySelectorAll('.ings li').forEach((el) => { el.style.transformOrigin = 'left center'; nudge(el, 0.5, 0.6); });
+      cardEl.querySelectorAll('.step > div').forEach((el) => { el.style.transformOrigin = 'left center'; nudge(el, 0.2, 0.6); });
+      cardEl.querySelectorAll('.step em').forEach((el) => { el.style.display = 'inline-block'; el.style.fontSize = `${(22 + rnd() * 2).toFixed(1)}px`; nudge(el, 3, 0.6); });
     });
   });
   // Check every font the design uses actually loaded, so a fallback font is never printed by mistake.
