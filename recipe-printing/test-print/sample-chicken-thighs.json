@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Chicken Tray Bake",
+    "hand": "One tray, crisp skin and hardly any washing up.",
+    "stats": [
+      {
+        "label": "Oven",
+        "value": "200°C"
+      },
+      {
+        "label": "Done when",
+        "value": "Clear juices"
+      },
+      {
+        "label": "Serves",
+        "value": "4"
+      },
+      {
+        "label": "Time",
+        "value": "1 hour"
+      }
+    ],
+    "ingredients": [
+      "8 chicken thighs",
+      "750g new potatoes",
+      "2 red onions",
+      "1 lemon",
+      "6 garlic cloves",
+      "2 tbsp olive oil",
+      "1 tsp smoked paprika",
+      "Sprigs of rosemary",
+      "Cherry tomatoes",
+      "Salt and pepper"
+    ],
+    "steps": [
+      "Take the chicken out of the fridge 20 minutes ahead and heat the oven to 200°C. Pat the skin dry with kitchen paper.",
+      "Halve the potatoes, cut the onions and lemon into wedges, and tip them into a large roasting tray with the whole garlic cloves.",
+      "Add the chicken, oil, paprika and rosemary. Season well, toss it all together, then sit the thighs on top, skin side up.",
+      "Roast for 30 minutes. Add a couple of handfuls of tomatoes, spoon the juices over the potatoes and roast for another 15 minutes.",
+      "It's ready when the skin is crisp and the juices run clear at the bone. Rest it for 5 minutes, then squeeze over the roasted lemon."
+    ],
+    "tip": "I use a tray big enough to keep everything in one layer. Pile it up and it steams, and the skin won't crisp.",
+    "titleSize": 36
+  }
+]

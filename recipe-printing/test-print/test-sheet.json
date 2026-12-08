@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Beef and Ale Stew",
+    "hand": "Slow-cooked in brown ale until the beef falls apart.",
+    "stats": [
+      {
+        "label": "Oven",
+        "value": "160°C"
+      },
+      {
+        "label": "Done when",
+        "value": "Fork-tender"
+      },
+      {
+        "label": "Serves",
+        "value": "4"
+      },
+      {
+        "label": "Time",
+        "value": "3 hours"
+      }
+    ],
+    "ingredients": [
+      "860g diced beef",
+      "2 tbsp plain flour",
+      "2 onions, sliced",
+      "3 carrots, in chunks",
+      "2 celery sticks, sliced",
+      "2 garlic cloves",
+      "1 tbsp tomato purée",
+      "330ml brown ale",
+      "400ml beef stock",
+      "2 bay leaves",
+      "Sprigs of thyme",
+      "Oil or beef dripping",
+      "Salt and pepper"
+    ],
+    "steps": [
+      "Take the beef out of the fridge 30 minutes ahead and heat the oven to 160°C. Pat it dry, season it well and toss it in the flour.",
+      "Brown the beef in a hot casserole in 2 or 3 batches, about 4 minutes each, until dark on all sides. Set it aside.",
+      "Turn the heat down and soften the onions, carrots and celery for about 8 minutes. Stir in the garlic and tomato purée for 1 minute.",
+      "Pour in the ale and scrape up the sticky bits from the bottom of the pan. Add the stock, bay, thyme and the beef with its juices, and bring it to a simmer.",
+      "Put the lid on and cook in the oven for 2½ hours, until the beef breaks apart under a spoon. Season it and rest it for 10 minutes."
+    ],
+    "tip": "I brown the beef in small batches. Crowd the pan and it stews instead of browning, and you lose the flavour."
+  },
+  {
+    "title": "Chicken Tray Bake",
+    "hand": "One tray, crisp skin and hardly any washing up.",
+    "stats": [
+      {
+        "label": "Oven",
+        "value": "200°C"
+      },
+      {
+        "label": "Done when",
+        "value": "Clear juices"
+      },
+      {
+        "label": "Serves",
+        "value": "4"
+      },
+      {
+        "label": "Time",
+        "value": "1 hour"
+      }
+    ],
+    "ingredients": [
+      "8 chicken thighs",
+      "750g new potatoes",
+      "2 red onions",
+      "1 lemon",
+      "6 garlic cloves",
+      "2 tbsp olive oil",
+      "1 tsp smoked paprika",
+      "Sprigs of rosemary",
+      "Cherry tomatoes",
+      "Salt and pepper"
+    ],
+    "steps": [
+      "Take the chicken out of the fridge 20 minutes ahead and heat the oven to 200°C. Pat the skin dry with kitchen paper.",
+      "Halve the potatoes, cut the onions and lemon into wedges, and tip them into a large roasting tray with the whole garlic cloves.",
+      "Add the chicken, oil, paprika and rosemary. Season well, toss it all together, then sit the thighs on top, skin side up.",
+      "Roast for 30 minutes. Add a couple of handfuls of tomatoes, spoon the juices over the potatoes and roast for another 15 minutes.",
+      "It's ready when the skin is crisp and the juices run clear at the bone. Rest it for 5 minutes, then squeeze over the roasted lemon."
+    ],
+    "tip": "I use a tray big enough to keep everything in one layer. Pile it up and it steams, and the skin won't crisp.",
+    "titleSize": 36
+  }
+]
