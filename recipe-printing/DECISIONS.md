@@ -21,3 +21,4 @@
 | 8 Dec 2026 | Target is live before Christmas dispatch, about 19 December. | Ben: chosen over going live in January. |
 | 8 Dec 2026 | Station field: Ben says it is "location id" in the webhook. Held as unconfirmed. | iPacky documents that field as a location, the store has one fulfilling Shopify location, so it may be the same for every station. A scan at two stations will settle it. |
 | 8 Dec 2026 | Full job parked. First get one recipe sheet to print on a station printer through PrintNode. | Ben: "park this... lets just get a recipe to print". The brief stays as written, unapproved, to come back to. |
+| 8 Dec 2026 | Test sheet sent to the Brother MFC-J6940DW through PrintNode as job 9649824183: A5, double-sided on the long edge, one copy. Accepted and queued; not yet printed because the EATTELFIT computer was disconnected. Expires 10 Dec 2026 19:36 UTC. | Ben chose the Brother. |
