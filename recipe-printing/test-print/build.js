@@ -133,37 +133,67 @@ ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div>
   const p = await browser.newPage({ viewport: { width: 559, height: 794 }, deviceScaleFactor: 2 });
   await p.setContent(html, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
-  // Draw the rough outlines to fit each box. The wobble is fixed per box, so every build looks the same.
+  // Draw the pen lines and nudge the handwriting so nothing sits perfectly straight.
+  // The variation is seeded from each card's title: a card always builds the same, but no two cards match.
   await p.evaluate(() => {
-    let seed = 7;
-    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; };
-    const line = (x1, y1, x2, y2, w) => {
-      const j = () => rnd() * w * 2;
-      const mx = (x1 + x2) / 2 + j(), my = (y1 + y2) / 2 + j();
-      return `M${(x1 + j()).toFixed(1)} ${(y1 + j()).toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${(x2 + j()).toFixed(1)} ${(y2 + j()).toFixed(1)}`;
-    };
-    const box = (el, { stroke, fill, wobble, over }) => {
-      const w = el.offsetWidth, h = el.offsetHeight;
-      const o = over;
-      let d = '';
-      for (let pass = 0; pass < (stroke ? 2 : 0); pass++) {
-        d += line(-o, 0, w + o, 0, wobble) + line(w, -o, w, h + o, wobble) + line(w + o, h, -o, h, wobble) + line(0, h + o, 0, -o, wobble);
-      }
-      let shape = '';
-      if (fill) {
+    document.querySelectorAll('.card').forEach((cardEl) => {
+      let seed = [...cardEl.querySelector('.title').textContent].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 2147483647, 7) || 7;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; };
+      const f = (v) => v.toFixed(1);
+      // One side of a box, drawn as a pen would: a few slightly off points joined by a smooth curve.
+      const side = (x1, y1, x2, y2, w) => {
+        const len = Math.hypot(x2 - x1, y2 - y1);
+        const n = Math.max(2, Math.round(len / 70));
+        let d = '';
+        let px = x1, py = y1;
+        for (let i = 1; i <= n; i++) {
+          const t = i / n;
+          const x = x1 + (x2 - x1) * t + (i < n ? rnd() * w * 2 : 0);
+          const y = y1 + (y2 - y1) * t + (i < n ? rnd() * w * 2 : 0);
+          d += ` Q${f((px + x) / 2 + rnd() * w * 1.6)} ${f((py + y) / 2 + rnd() * w * 1.6)} ${f(x)} ${f(y)}`;
+          px = x; py = y;
+        }
+        return d;
+      };
+      // A box in one go round, starting just short of a corner and running a little past it at the end.
+      const pen = (el, { stroke, wobble, over }) => {
+        const w = el.offsetWidth, h = el.offsetHeight;
+        const c = () => rnd() * wobble * 1.6;
+        const pts = [[c(), c()], [w + c(), c()], [w + c(), h + c()], [c(), h + c()]];
+        const start = Math.floor((rnd() + 0.5) * 4) % 4;
+        const o = pts.slice(start).concat(pts.slice(0, start));
+        const dx = o[1][0] - o[0][0], dy = o[1][1] - o[0][1], L = Math.hypot(dx, dy);
+        const tail = over * (0.6 + (rnd() + 0.5));
+        let d = `M${f(o[0][0] - dx / L * over * (rnd() + 0.5))} ${f(o[0][1] - dy / L * over * (rnd() + 0.5))}`;
+        for (let i = 0; i < 4; i++) { const a = i === 0 ? null : o[i], b2 = o[(i + 1) % 4]; const from = o[i]; d += side(from[0], from[1], b2[0], b2[1], wobble); }
+        d += ` L${f(o[0][0] + dx / L * tail)} ${f(o[0][1] + dy / L * tail + rnd() * 1.5)}`;
+        el.insertAdjacentHTML('afterbegin', `<svg class="rough" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#1A1714" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+      };
+      // The tip panel: a piece of paper with slightly uneven edges.
+      const paper = (el) => {
+        const w = el.offsetWidth, h = el.offsetHeight;
         const pts = [];
-        const n = 7;
-        for (let i = 0; i <= n; i++) pts.push([w * i / n, rnd() * 5]);
-        for (let i = 1; i <= 2; i++) pts.push([w + rnd() * 4, h * i / 2]);
-        for (let i = n - 1; i >= 0; i--) pts.push([w * i / n, h + rnd() * 5]);
-        pts.push([rnd() * 4, h / 2]);
-        shape = `<polygon points="${pts.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' ')}" fill="${fill}"/>`;
-      }
-      el.insertAdjacentHTML('afterbegin', `<svg class="rough" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${shape}${stroke ? `<path d="${d}" fill="none" stroke="#1A1714" stroke-width="${stroke}" stroke-linecap="round"/>` : ''}</svg>`);
-    };
-    document.querySelectorAll('.frame').forEach((el) => box(el, { stroke: 0.9, wobble: 1.6, over: 0 }));
-    document.querySelectorAll('.stat').forEach((el) => box(el, { stroke: 1.1, wobble: 1.1, over: 3 }));
-    document.querySelectorAll('.tip').forEach((el) => box(el, { fill: '#F1EBDC', wobble: 0, over: 0 }));
+        const n = 6;
+        for (let i = 0; i <= n; i++) pts.push([w * i / n, rnd() * 4]);
+        pts.push([w + rnd() * 3, h / 2]);
+        for (let i = n; i >= 0; i--) pts.push([w * i / n, h + rnd() * 4]);
+        pts.push([rnd() * 3, h / 2]);
+        el.insertAdjacentHTML('afterbegin', `<svg class="rough" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polygon points="${pts.map((q) => q.map(f).join(',')).join(' ')}" fill="#F1EBDC"/></svg>`);
+      };
+      const nudge = (el, deg, shift) => { el.style.transform = `translate(${f(rnd() * shift * 2)}px, ${f(rnd() * shift)}px) rotate(${(rnd() * deg * 2).toFixed(2)}deg)`; };
+
+      cardEl.querySelectorAll('.frame').forEach((el) => pen(el, { stroke: 1, wobble: 1.3, over: 4 }));
+      cardEl.querySelectorAll('.stat').forEach((el) => pen(el, { stroke: 1.2, wobble: 0.9, over: 4 }));
+      cardEl.querySelectorAll('.tip').forEach((el) => { paper(el); el.style.transform = `rotate(${(-0.8 + rnd() * 1.4).toFixed(2)}deg)`; });
+
+      // Handwriting never sits dead level: tilt and shift each piece a touch.
+      const title = cardEl.querySelector('.title'); title.style.transformOrigin = 'left center'; nudge(title, 0.7, 0);
+      const hand = cardEl.querySelector('.hand'); hand.style.transformOrigin = 'left center'; nudge(hand, 0.5, 0);
+      cardEl.querySelectorAll('.stat span').forEach((el) => { el.style.display = 'inline-block'; el.style.transformOrigin = 'left center'; nudge(el, 1.2, 0.8); });
+      cardEl.querySelectorAll('.ings li').forEach((el) => { el.style.transformOrigin = 'left center'; nudge(el, 0.9, 1); });
+      cardEl.querySelectorAll('.step > div').forEach((el) => { el.style.transformOrigin = 'left center'; nudge(el, 0.35, 1); });
+      cardEl.querySelectorAll('.step em').forEach((el) => { el.style.display = 'inline-block'; el.style.fontSize = `${(22 + rnd() * 3).toFixed(1)}px`; nudge(el, 5, 1); });
+    });
   });
   // Check every font the design uses actually loaded, so a fallback font is never printed by mistake.
   const fontsOk = await p.evaluate(() =>
