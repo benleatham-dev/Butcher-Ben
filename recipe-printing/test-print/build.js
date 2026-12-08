@@ -75,14 +75,11 @@ const card = (r) => {
   return `
 <div class="card">
 <div class="frame"></div>
-<div class="top">
-<img src="${logo}" alt="Butcher Ben, exceptional meat made easy" style="height:32px;width:auto">
-<span class="eyebrow">Butcher Ben recipe</span>
-</div>
-<div class="head">
+<div class="top" style="align-items:flex-start;gap:16px">
 <h1 class="title"${titleStyle}>${esc(r.title)}</h1>
-<p class="hand">${esc(r.hand)}</p>
+<img src="${logo}" alt="Butcher Ben, exceptional meat made easy" style="height:28px;width:auto;flex-shrink:0;margin-top:4px">
 </div>
+<p class="hand" style="margin-top:-4px">${esc(r.hand)}</p>
 <div class="stats" style="grid-template-columns:repeat(${r.stats.length},minmax(0,1fr))">
 ${r.stats.map((s) => `<div class="stat"><b>${esc(s.label)}</b><span>${esc(s.value)}</span></div>`).join('\n')}
 </div>
