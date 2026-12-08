@@ -8,16 +8,16 @@
         "value": "160°C"
       },
       {
-        "label": "Done when",
-        "value": "Fork-tender"
+        "label": "Prep time",
+        "value": "20 minutes"
+      },
+      {
+        "label": "Cook time",
+        "value": "3 hours"
       },
       {
         "label": "Serves",
         "value": "4"
-      },
-      {
-        "label": "Time",
-        "value": "3 hours"
       }
     ],
     "ingredients": [

@@ -87,6 +87,7 @@ const card = (r) => {
   if (r.steps.length > 5) throw new Error(`"${r.title}" has ${r.steps.length} steps; the design allows 5 at most`);
   if (!Array.isArray(r.ingredients)) throw new Error(`"${r.title}": ingredients must be a list, one short item each, so they print as bullet points`);
   if (!r.serveWith) throw new Error(`"${r.title}": add a "serveWith" note (a carb or side) so the card is a full meal`);
+  for (const need of ['Prep time', 'Cook time']) if (!r.stats.some((x) => x.label === need)) throw new Error(`"${r.title}": the boxes must include "${need}"`);
   const titleStyle = r.titleSize ? ` style="font-size:${Number(r.titleSize)}px"` : '';
   return `
 <div class="card">

@@ -8,16 +8,16 @@
         "value": "200°C"
       },
       {
-        "label": "Done when",
-        "value": "Golden on top"
+        "label": "Prep time",
+        "value": "20 minutes"
+      },
+      {
+        "label": "Cook time",
+        "value": "1½ hours"
       },
       {
         "label": "Serves",
         "value": "6"
-      },
-      {
-        "label": "Time",
-        "value": "2 hours"
       }
     ],
     "ingredients": [
@@ -55,15 +55,19 @@
     "stats": [
       {
         "label": "Oven",
-        "value": "160°C → 210°C"
+        "value": "160 → 210°C"
+      },
+      {
+        "label": "Prep time",
+        "value": "10 minutes"
+      },
+      {
+        "label": "Cook time",
+        "value": "1¼ hours"
       },
       {
         "label": "Serves",
         "value": "4"
-      },
-      {
-        "label": "Time",
-        "value": "1½ hours"
       }
     ],
     "ingredients": [

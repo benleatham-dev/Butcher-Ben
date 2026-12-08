@@ -8,16 +8,16 @@
         "value": "200°C"
       },
       {
-        "label": "Done when",
-        "value": "Clear juices"
+        "label": "Prep time",
+        "value": "15 minutes"
+      },
+      {
+        "label": "Cook time",
+        "value": "45 minutes"
       },
       {
         "label": "Serves",
         "value": "4"
-      },
-      {
-        "label": "Time",
-        "value": "1 hour"
       }
     ],
     "ingredients": [
