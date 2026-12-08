@@ -143,7 +143,7 @@ ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div>
       // One side of a box, drawn as a pen would: a few slightly off points joined by a smooth curve.
       const side = (x1, y1, x2, y2, w) => {
         const len = Math.hypot(x2 - x1, y2 - y1);
-        const n = Math.max(2, Math.round(len / 70));
+        const n = Math.max(2, Math.round(len / 45));
         let d = '';
         let px = x1, py = y1;
         for (let i = 1; i <= n; i++) {
@@ -182,8 +182,8 @@ ${r.steps.map((s, i) => `<div class="step"><em>${i + 1}</em><div>${esc(s)}</div>
       };
       const nudge = (el, deg, shift) => { el.style.transform = `translate(${f(rnd() * shift * 2)}px, ${f(rnd() * shift)}px) rotate(${(rnd() * deg * 2).toFixed(2)}deg)`; };
 
-      cardEl.querySelectorAll('.frame').forEach((el) => pen(el, { stroke: 1, wobble: 0.7, over: 3 }));
-      cardEl.querySelectorAll('.stat').forEach((el) => pen(el, { stroke: 1.2, wobble: 0.45, over: 2.5 }));
+      cardEl.querySelectorAll('.frame').forEach((el) => pen(el, { stroke: 1, wobble: 1.0, over: 3 }));
+      cardEl.querySelectorAll('.stat').forEach((el) => pen(el, { stroke: 1.2, wobble: 1.7, over: 3 }));
       cardEl.querySelectorAll('.tip').forEach((el) => { paper(el); el.style.transform = `rotate(${(-0.7 + rnd() * 0.8).toFixed(2)}deg)`; });
 
       // Handwriting never sits dead level: tilt and shift each piece a touch.
