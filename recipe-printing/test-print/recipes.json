@@ -1,0 +1,63 @@
+[
+  {
+    "cut": "Diced Beef",
+    "title": "Beef and ale stew",
+    "intro": "A long, slow cook turns diced beef soft enough to cut with a spoon. Make it a day ahead if you can; it is better the next day.",
+    "serves": "4",
+    "prep": "20 minutes",
+    "cook": "2 hours 30 minutes",
+    "ingredients": [
+      "2 packs diced beef (about 860g)",
+      "2 tbsp plain flour",
+      "2 tbsp vegetable oil or beef dripping",
+      "2 onions, sliced",
+      "3 carrots, cut into chunks",
+      "2 sticks celery, sliced",
+      "2 cloves garlic, crushed",
+      "1 tbsp tomato purée",
+      "330ml brown ale",
+      "400ml beef stock",
+      "2 bay leaves and a few sprigs of thyme",
+      "Salt and black pepper"
+    ],
+    "method": [
+      "Take the beef out of the fridge 30 minutes before cooking. Heat the oven to 160°C (140°C fan), gas mark 3.",
+      "Pat the beef dry, season well and toss it in the flour.",
+      "Heat half the oil in a large casserole over a high heat. Brown the beef in two or three batches, so the pan stays hot, and set it aside.",
+      "Turn the heat down and add the rest of the oil. Cook the onions, carrots and celery for 8 minutes until soft. Stir in the garlic and tomato purée for 1 minute.",
+      "Pour in the ale and scrape up the browned bits from the bottom of the pan. Add the stock, bay, thyme and the beef with its juices.",
+      "Bring to a simmer, put the lid on and cook in the oven for 2 hours 30 minutes, until the beef falls apart when pressed.",
+      "Taste, season and rest for 10 minutes before serving."
+    ],
+    "tip": "Serve with mash and buttered greens. Leftovers make a very good pie filling.",
+    "allergens": "Contains cereals containing gluten (wheat, barley) and celery. Check the label on your stock."
+  },
+  {
+    "cut": "Skinless Chicken Breasts",
+    "title": "Pan-roast chicken with lemon, garlic and thyme",
+    "intro": "Started in the pan and finished in the oven, so the outside is golden and the middle stays juicy.",
+    "serves": "2",
+    "prep": "10 minutes",
+    "cook": "20 minutes",
+    "ingredients": [
+      "2 skinless chicken breasts (about 180g each)",
+      "1 tbsp olive oil",
+      "25g butter",
+      "3 cloves garlic, lightly crushed, skin left on",
+      "4 sprigs of thyme",
+      "1 lemon, halved",
+      "100ml chicken stock",
+      "Salt and black pepper"
+    ],
+    "method": [
+      "Take the chicken out of the fridge 20 minutes before cooking. Heat the oven to 200°C (180°C fan), gas mark 6.",
+      "Pat the chicken dry and season both sides with salt and pepper.",
+      "Heat the oil in an ovenproof frying pan over a medium-high heat. Cook the chicken for 3 minutes without moving it, until golden underneath.",
+      "Turn the chicken over. Add the butter, garlic and thyme, and put the lemon halves in cut side down. Spoon the foaming butter over the chicken for 1 minute.",
+      "Move the pan to the oven for 10 to 12 minutes. The chicken is cooked when the thickest part reaches 75°C, the juices run clear and no pink meat is left.",
+      "Lift the chicken onto a warm plate to rest for 5 minutes. Put the pan back on the heat, add the stock and squeeze in the lemon. Simmer for 2 minutes and pour over the chicken."
+    ],
+    "tip": "The pan handle will be very hot when it comes out of the oven. Leave a cloth over it as a reminder.",
+    "allergens": "Contains milk. Check the label on your stock."
+  }
+]

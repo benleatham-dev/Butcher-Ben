@@ -1,6 +1,6 @@
 # Brief: recipe sheets printed at the packing station
 
-Status: brief written, waiting for Ben's approval. No plan or build yet.
+Status: parked by Ben on 8 Dec 2026, brief not approved. Current work: a single test print of a recipe sheet through PrintNode.
 
 Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [Suggested] builder's idea, not agreed. [Assumed] gap filled to keep going.
 
