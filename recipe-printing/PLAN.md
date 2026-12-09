@@ -68,3 +68,17 @@ Ben: "I really do want the recipes to be good... we do want them to be affordabl
 5. **Preferred sources** are a short list Ben can change, for example BBC Good Food, Delia Online, the Guardian's "How to cook the perfect..." series, Serious Eats. Other sites are allowed but weighed less. [Ben, 9 Dec 2026: list agreed]
 6. **Cost with research:** each web search costs 1 cent, and the pages read add to the input. With about five searches a recipe, the estimate rises to about 10p a recipe on Sonnet 5.5 and 15p on Opus 5.5, or roughly £9 to £14 for a 90-recipe library. To be measured in the side-by-side test. [Checked: Anthropic pricing page, web search $10 per 1,000 searches]
 7. **The first library is written through the Batch API**, which costs half and can take up to a day, as it is not urgent. [Suggested]
+
+## 8. When a recipe may be written
+
+Ben: generate recipes "only when we absolutely need them rather than just generating them willy nilly", and "recipes cannot be generated for the same product unless the previous one has been approved". [Ben, 9 Dec 2026]
+
+1. **The only automatic trigger:** a packed order could not be given two recipes the customer has not had, so the sheet had to use a repeat. A new draft is asked for only for the cut that caused the repeat. Nothing else writes a recipe on its own: no schedule, no topping up, no writing ahead. [Ben] [Suggested: "only when a repeat was printed"]
+2. **One waiting draft per cut.** If a cut already has a draft waiting for Ben, nothing more is written for it until that draft is approved or binned. [Ben]
+3. **Writing by hand** (the first library, or a cut Ben wants more for) is started by a person on the review page and obeys rule 2. [Suggested]
+4. **Hard stops in the worker, as well as Anthropic's limit:** [Suggested]
+   1. at most 3 attempts per draft, then it gives up and says why;
+   2. at most 10 drafts a day across the whole store;
+   3. the worker adds up what each draft cost and stops writing for the month at a set amount, below Anthropic's monthly limit, so the worker stops before Anthropic has to.
+5. **Every draft records why it was written** (which order and customer caused it, or who asked), what it cost, and the month's total. The morning email shows the month's spend against the limit. [Suggested]
+6. **Anthropic monthly spend limit:** higher than £20, amount for Ben to set. [Ben]
