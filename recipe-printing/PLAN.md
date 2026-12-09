@@ -62,6 +62,6 @@ Each slice stops for Ben's sign-off before the next. The review page gets a mock
 Ben: "I really do want the recipes to be good... we do want them to be affordable... a combination of really good prompts, filters and also just a good model." Each recipe is written once and printed for many customers.
 
 1. **Free filters in code, before Ben sees anything:** the card rules, the fit check, whole-pack quantities, no banned sales words, no dish already on that product (or binned). A recipe that fails goes back to the writer with the reasons. [Suggested]
-2. **A cheap second read:** a small model checks the timings against our pack weights and the food safety rules, and flags anything doubtful on the review page for Ben. [Suggested]
-3. **The writer model, chosen by a side-by-side test:** the same products written by Haiku 5.5, Sonnet 5.5 and Opus 5.5, shown to Ben without saying which is which, with the measured cost of each. [Suggested]
+2. **A second read:** Sonnet 5.5 checks the timings against our pack weights and the food safety rules, and flags anything doubtful on the review page for Ben. About 1p a recipe. [Suggested]
+3. **The writer is Sonnet 5.5 at least, possibly Opus 5.5.** Haiku is ruled out as the writer: bland recipes would hurt the brand. [Ben, 9 Dec 2026] Sonnet or Opus is settled by a side-by-side test: the same six products written by both, shown to Ben without saying which is which, with the measured cost of each. [Suggested]
 4. **The first library is written through the Batch API**, which costs half and can take up to a day, as it is not urgent. [Suggested]
