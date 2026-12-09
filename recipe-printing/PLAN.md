@@ -81,4 +81,4 @@ Ben: generate recipes "only when we absolutely need them rather than just genera
    2. at most 10 drafts a day across the whole store;
    3. the worker adds up what each draft cost and stops writing for the month at a set amount, below Anthropic's monthly limit, so the worker stops before Anthropic has to.
 5. **Every draft records why it was written** (which order and customer caused it, or who asked), what it cost, and the month's total. The morning email shows the month's spend against the limit. [Suggested]
-6. **Anthropic monthly spend limit:** higher than £20, amount for Ben to set. [Ben]
+6. **Anthropic monthly spend limit: £200.** [Ben, 9 Dec 2026] The worker's own monthly stop sits below it at £150, so the worker stops before Anthropic has to. [Suggested]
