@@ -1,6 +1,6 @@
 # Brief: recipe sheets printed at the packing station
 
-Status: parked by Ben on 8 Dec 2026, brief not approved. Current work: a single test print of a recipe sheet through PrintNode.
+Status: picked up again on 9 Dec 2026 with recipes now written by AI inside the worker. Brief not approved yet. The card design is final (see DECISIONS.md, 8 Dec 2026).
 
 Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [Suggested] builder's idea, not agreed. [Assumed] gap filled to keep going.
 
@@ -24,10 +24,14 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
 
 ## 4. Data
 
-1. Recipes come from a library. Claude drafts several recipes per product into the template, Ben approves each one once, and only approved recipes can print. [Ben, 8 Dec 2026]
-2. For each order the system only chooses two recipes; it does not write new ones. [Ben, 8 Dec 2026]
-3. No recipes exist today. Claude drafts the whole library from the product list. [Ben, 8 Dec 2026]
-4. The library is kept in Shopify, each recipe linked to its product, with a status of Draft or Approved. Ben approves in Shopify admin. [Ben, 8 Dec 2026]
+1. Recipes come from a library. Each product holds many recipes in Shopify, and only approved recipes can print. [Ben, 8 and 9 Dec 2026]
+2. The worker writes recipes itself: it sends the recipe prompt and the product to Claude, checks the reply against the card rules and the fit check, and saves it as a draft. A person approves every recipe before it can print. [Ben, 9 Dec 2026]
+3. Writing a recipe must be cheap: the cheapest suitable Claude model, and a recipe is written only when one is needed, never once per order. [Ben, 9 Dec 2026]
+4. When a customer has already had every approved recipe for a product, the worker writes a new draft for that product and asks for it to be approved. [Ben, 9 Dec 2026] The order in hand cannot wait for approval, so it gets the fallback in section 5, point 1. [Suggested]
+5. Each recipe is a Shopify metaobject with a status of Draft or Approved, and the product's metafield lists its recipes. To Ben it looks like recipes sitting on the product; each one can be edited, approved or removed on its own. [Suggested, 9 Dec 2026] Ben asked for recipes in product metafields; a metaobject per recipe is the way Shopify does that for a list of records.
+6. No recipes exist today apart from the six sample cards. The first library is written the same way, by the worker, and approved before launch. [Suggested]
+7. The worker needs an Anthropic API key, added as a secret in Cloudflare, never pasted in chat. To do. [Ben, 9 Dec 2026]
+8. The worker needs a Shopify custom app token that reads orders and reads and writes products, customers and metaobjects. Ben is happy to give it. To do. [Ben, 9 Dec 2026]
 
 5. How an order looks in Shopify (read from orders #BB01105 to #BB01110, 8 Dec 2026): [Checked]
    1. A subscription box is one "Butcher Ben Box" line, then each cut appears twice: the cut itself (for example "Diced Beef", type Beef, SKU BEE-DICED-U) and its pack ("Diced Beef - Pack", type Pack, SKU BEE-DICED-00430-FR-R).
@@ -39,6 +43,8 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
 9. An order metafield "Recipe Card" (`custom.recipe_card`, a file) already exists in Shopify. [Checked]
 
 ## 5. Rules
+
+0. Every sheet is one piece of A5 paper printed on both sides: two recipes per order. [Ben, 9 Dec 2026]
 
 1. If two new recipes for two different products are not available, fill the gap with the recipe this customer was sent longest ago, keeping two different products where possible. Every sheet is double-sided. Each time this happens it is logged, so cuts that need more recipes show up. [Ben, 8 Dec 2026]
 2. Every order with meat prints a sheet, subscription box or one-off, as long as at least one product has an approved recipe. Gift-card-only orders print nothing. [Ben, 8 Dec 2026]
@@ -66,7 +72,7 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
 
 3. Target: live before Christmas dispatch, about 19 December 2026. [Ben, 8 Dec 2026]
 4. Because of that date, the first library is counted from the orders due out in Christmas week, so it includes Christmas products such as the turkey, and may be smaller than 90 recipes at launch. [Suggested]
-5. Waits until later: recipes for the remaining cuts, a personal line per customer, an approval screen outside Shopify admin. [Suggested]
+5. Waits until later: recipes for the remaining cuts, a personal line per customer. [Suggested]
 
 ## Suggested points for Ben to accept or change
 
@@ -78,12 +84,21 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
 6. Failures go to the log until the alert method is chosen (section 9, point 8).
 7. First library counted from Christmas week orders (section 10, point 4).
 
+## Open questions (9 Dec 2026)
+
+1. Which two products in the order get a side. Ben: "that is just a decision to be made". Not yet decided.
+2. Where recipes are approved: Shopify admin, or a review page on the worker showing the printed card.
+3. How Ben hears that a new draft is waiting.
+4. Whether the "live before Christmas dispatch" target still stands.
+
 ## Needed from Ben
 
 1. Two real first-scan webhooks from two different stations, to prove the location id differs by station.
 2. Number of stations, printer make and model, and each printer's name in PrintNode.
-3. A PrintNode API key, added through the secure form when asked for, never pasted into chat.
+3. A PrintNode API key: done, saved in Cloudflare as `printnode` (8 Dec 2026).
 4. Cloudflare access: in place. Cloudflare's address is allowed for this environment and a saved API token is accepted; with it this session can see the account and its 7 workers (checked 8 Dec 2026). Permission to publish is proven only at the first deploy. [Checked]
 5. The iPacky webhook secret, added the same secure way.
 6. How failed prints should be reported, since Teams is not used.
-7. The look of the recipe sheet: any existing printed material or brand files to match.
+7. The look of the recipe sheet: done, the card design is final (8 Dec 2026).
+8. An Anthropic API key, added in Cloudflare.
+9. A Shopify custom app token, added in Cloudflare.
