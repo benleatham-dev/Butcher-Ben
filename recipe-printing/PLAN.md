@@ -18,7 +18,7 @@ That is the only page in the Christmas version. A recipe library page (each cut,
 ## 2. Tools
 
 1. **Recipe store in Shopify.** A metaobject type "Recipe" with the card fields (title, line under the title, the four boxes, ingredients, steps, serve with, tip), its product, status, who wrote it and who approved it. Each cut's product has a metafield listing its recipes. Each customer has a metafield recording which recipes they were sent, on which order and date. [Ben: stored on the product] [Suggested: field list]
-2. **Recipe writer.** The worker sends the recipe prompt, the product and the titles of that product's existing recipes (so it writes a different dish) to the cheapest suitable Claude model. It checks the reply against the card rules and the fit check. If it fails, it sends the problems back and tries again, twice at most. A recipe that passes is saved as Draft. [Ben: cheap, AI in the worker] [Suggested: two retries]
+2. **Recipe writer.** The worker sends the recipe prompt, the product and the titles of that product's existing recipes (so it writes a different dish) to Claude. Which model is settled by a side-by-side test on real products, judged by Ben for quality against the measured cost (see section 7). It checks the reply against the card rules and the fit check. If it fails, it sends the problems back and tries again, twice at most. A recipe that passes is saved as Draft. [Ben: cheap, AI in the worker] [Suggested: two retries]
 3. **Card drawn once, at approval.** When a recipe is approved, the worker draws its card as a one-page PDF and keeps it. At print time it puts two finished cards together into one double-sided sheet. Drawing nothing at scan time keeps printing quick and does not depend on Cloudflare's browser while packing. [Suggested]
 4. **Recipe picker.** For an order: take the cuts in it (not the packs), keep those with an approved recipe the customer has not had, pick the two they have had fewest recipes for, tie to the pricier cut, and for each take the approved recipe they have not had. Gap rules as in the brief. [Ben]
 5. **Print on first scan.** iPacky's first-scan webhook arrives; the worker replies at once, picks two recipes, joins the two cards, sends the sheet to the one printer through PrintNode, and records the recipes against the customer. A second scan of the same order prints nothing. [Ben]
@@ -53,6 +53,15 @@ Each slice stops for Ben's sign-off before the next. The review page gets a mock
 1. Time: 10 days, and slices 1 to 3 each wait on a key from Ben.
 2. The printer must be by the packing benches with its computer on. Not yet confirmed.
 3. Orders without a customer account (guest checkout) have no history to check; they get any two approved recipes.
-4. The cheapest model may write weaker recipes than the six samples. Ben approves every one, so a weak one is binned, not printed. The cost per recipe will be measured on the first batch and reported.
+4. A weaker model means more recipes binned and more of Ben's time. The side-by-side test in section 7 settles the balance.
 5. Cooking times still depend on facts not yet given: steak thickness, thighs and pork belly slices per pack.
 6. How the morning email is sent: Cloudflare can email addresses on Butcher Ben's own domain without another service. To check once the address is known.
+
+## 7. Quality against cost
+
+Ben: "I really do want the recipes to be good... we do want them to be affordable... a combination of really good prompts, filters and also just a good model." Each recipe is written once and printed for many customers.
+
+1. **Free filters in code, before Ben sees anything:** the card rules, the fit check, whole-pack quantities, no banned sales words, no dish already on that product (or binned). A recipe that fails goes back to the writer with the reasons. [Suggested]
+2. **A cheap second read:** a small model checks the timings against our pack weights and the food safety rules, and flags anything doubtful on the review page for Ben. [Suggested]
+3. **The writer model, chosen by a side-by-side test:** the same products written by Haiku 5.5, Sonnet 5.5 and Opus 5.5, shown to Ben without saying which is which, with the measured cost of each. [Suggested]
+4. **The first library is written through the Batch API**, which costs half and can take up to a day, as it is not urgent. [Suggested]
