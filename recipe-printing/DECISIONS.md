@@ -54,3 +54,4 @@
 | 9 Dec 2026 | New recipes are approved on a private review page on the worker: each draft shown as the printed card, with Approve, Edit and Bin. | Ben chose the suggested answer ("Review page"). |
 | 9 Dec 2026 | When drafts are waiting, one email goes out each morning saying how many, with a link to the review page. | Ben chose the suggested answer ("Daily email"). Address and sending method still to settle. |
 | 9 Dec 2026 | Live by about 19 December in a cut-down form: one printer, a small first library approved by Ben, automatic drafting when a product runs out after Christmas. | Ben chose "Christmas, cut down" over January or the full version. |
+| 9 Dec 2026 | For Christmas the sheet prints on first scan at the one printer, which must be near the packing benches. | Ben chose the suggested answer ("On first scan") over a morning batch. |

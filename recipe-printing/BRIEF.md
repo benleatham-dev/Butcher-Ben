@@ -69,7 +69,7 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
 ## 10. Scope
 
 0. Ben chose a cut-down Christmas version (9 Dec 2026). By about 19 December: [Ben]
-   1. Sheets print at one printer, not one per station.
+   1. Sheets print at one printer, not one per station, the moment the packer scans the first item (iPacky first-scan webhook). The printer must be near the packing benches. [Ben, 9 Dec 2026]
    2. A small first library, approved by Ben, covering the cuts in Christmas week orders.
    3. Automatic AI drafting when a product runs out waits until after Christmas. Until then the fallback in section 5, point 1 applies.
 
