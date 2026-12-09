@@ -45,6 +45,7 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
 ## 5. Rules
 
 0. Every sheet is one piece of A5 paper printed on both sides: two recipes per order. [Ben, 9 Dec 2026]
+0a. The two products are the two this customer has had the fewest recipes for, among products in the order that have an approved recipe they have not had. A tie goes to the more expensive cut. [Ben, 9 Dec 2026]
 
 1. If two new recipes for two different products are not available, fill the gap with the recipe this customer was sent longest ago, keeping two different products where possible. Every sheet is double-sided. Each time this happens it is logged, so cuts that need more recipes show up. [Ben, 8 Dec 2026]
 2. Every order with meat prints a sheet, subscription box or one-off, as long as at least one product has an approved recipe. Gift-card-only orders print nothing. [Ben, 8 Dec 2026]
@@ -67,6 +68,11 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
 
 ## 10. Scope
 
+0. Ben chose a cut-down Christmas version (9 Dec 2026). By about 19 December: [Ben]
+   1. Sheets print at one printer, not one per station.
+   2. A small first library, approved by Ben, covering the cuts in Christmas week orders.
+   3. Automatic AI drafting when a product runs out waits until after Christmas. Until then the fallback in section 5, point 1 applies.
+
 1. The whole thing is built and switched on across all stations together, not one station first. [Ben, 8 Dec 2026]
 2. The work is still built and checked one tool at a time before launch, as the Butcher Ben build process requires, and a real test print is made early because printing is the riskiest part. Nothing goes live to packers until all of it is ready. [Suggested]
 
@@ -86,10 +92,10 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
 
 ## Open questions (9 Dec 2026)
 
-1. Which two products in the order get a side. Ben: "that is just a decision to be made". Not yet decided.
-2. Where recipes are approved: Shopify admin, or a review page on the worker showing the printed card.
-3. How Ben hears that a new draft is waiting.
-4. Whether the "live before Christmas dispatch" target still stands.
+1. Which two products get a side: answered, see section 5, point 0a.
+2. Where recipes are approved: answered, a private review page on the worker. Each draft shows as the printed card with Approve, Edit and Bin. [Ben, 9 Dec 2026]
+3. How Ben hears a draft is waiting: answered, one email each morning on days when drafts are waiting, with a link to the review page. Address to send to: not yet given. [Ben, 9 Dec 2026]
+4. Deadline: answered, live by about 19 December with a cut-down first version (section 10). [Ben, 9 Dec 2026]
 
 ## Needed from Ben
 
