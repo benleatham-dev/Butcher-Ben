@@ -75,7 +75,7 @@ Ben: generate recipes "only when we absolutely need them rather than just genera
 
 1. **The only automatic trigger:** a packed order could not be given two recipes the customer has not had, so the sheet had to use a repeat. A new draft is asked for only for the cut that caused the repeat. Nothing else writes a recipe on its own: no schedule, no topping up, no writing ahead. [Ben] [Suggested: "only when a repeat was printed"]
 2. **One waiting draft per cut.** If a cut already has a draft waiting for Ben, nothing more is written for it until that draft is approved or binned. [Ben]
-3. **Writing by hand** (the first library, or a cut Ben wants more for) is started by a person on the review page and obeys rule 2. [Suggested]
+3. **Writing by hand** (the first library, or a cut Ben wants more for) is started by a person on the review page. It may write up to 3 drafts for a cut at the same time, to be approved together. Automatic drafts keep to rule 2. [Ben, 9 Dec 2026: "up to 3 at the same time is probably acceptable"]
 4. **Hard stops in the worker, as well as Anthropic's limit:** [Suggested]
    1. at most 3 attempts per draft, then it gives up and says why;
    2. at most 10 drafts a day across the whole store;
