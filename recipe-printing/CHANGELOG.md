@@ -1,6 +1,6 @@
 # Changelog
 
-## 9 Dec 2026: slice 1 of 5, the recipe store (waiting for Ben's sign-off)
+## 9 Dec 2026: slice 1 of 5, the recipe store (signed off by Ben)
 
 - New Cloudflare D1 database `bb-recipes` (Western Europe) with three tables: `recipes`, `sent` and `writing_log`. Schema in `worker/migrations/0001_recipe_store.sql`.
 - New Cloudflare KV namespace `bb-recipe-cards` for each approved card drawn once as a one-page PDF.
