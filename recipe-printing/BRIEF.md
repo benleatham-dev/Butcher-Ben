@@ -1,6 +1,6 @@
 # Brief: recipe sheets printed at the packing station
 
-Status: picked up again on 9 Dec 2026 with recipes now written by AI inside the worker. Brief not approved yet. The card design is final (see DECISIONS.md, 8 Dec 2026).
+Status: brief approved by Ben on 9 Dec 2026, with all six suggested points accepted. Recipes are written by AI inside the worker. The card design is final (see DECISIONS.md, 8 Dec 2026).
 
 Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [Suggested] builder's idea, not agreed. [Assumed] gap filled to keep going.
 
