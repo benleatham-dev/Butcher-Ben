@@ -13,6 +13,18 @@ rules = [
 # Cloudflare's browser, used to turn a recipe card into a PDF for the printer.
 browser = { binding = "BROWSER" }
 
+# The recipe store: recipes, who has been sent what, and every recipe written. See migrations/.
+[[d1_databases]]
+binding = "DB"
+database_name = "bb-recipes"
+database_id = "79323e5a-50b1-42fa-9c08-2e1e18443635"
+migrations_dir = "migrations"
+
+# Each approved card, drawn once as a one-page PDF, keyed by recipe.
+[[kv_namespaces]]
+binding = "CARDS"
+id = "906624b9017947f0a51f12e8e46378d9"
+
 [observability]
 enabled = true
 
