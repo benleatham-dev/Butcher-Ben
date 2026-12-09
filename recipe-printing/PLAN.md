@@ -17,7 +17,7 @@ That is the only page in the Christmas version. A recipe library page (each cut,
 
 ## 2. Tools
 
-1. **Recipe store in Shopify.** A metaobject type "Recipe" with the card fields (title, line under the title, the four boxes, ingredients, steps, serve with, tip), its product, status, who wrote it and who approved it. Each cut's product has a metafield listing its recipes. Each customer has a metafield recording which recipes they were sent, on which order and date. [Ben: stored on the product] [Suggested: field list]
+1. **Recipe store with the worker.** A small database on Cloudflare (D1) holding each recipe (the card fields, its Shopify product, status, who or what wrote it, its sources and cost, who approved it), each customer's sent recipes (customer, recipe, order, date) and a log of every draft written. Shopify is only read, never changed. [Ben: print only, not in Shopify, no extra app]
 2. **Recipe writer.** The worker sends the recipe prompt, the product and the titles of that product's existing recipes (so it writes a different dish) to Claude. Which model is settled by a side-by-side test on real products, judged by Ben for quality against the measured cost (see section 7). It checks the reply against the card rules and the fit check. If it fails, it sends the problems back and tries again, twice at most. A recipe that passes is saved as Draft. [Ben: cheap, AI in the worker] [Suggested: two retries]
 3. **Card drawn once, at approval.** When a recipe is approved, the worker draws its card as a one-page PDF and keeps it. At print time it puts two finished cards together into one double-sided sheet. Drawing nothing at scan time keeps printing quick and does not depend on Cloudflare's browser while packing. [Suggested]
 4. **Recipe picker.** For an order: take the cuts in it (not the packs), keep those with an approved recipe the customer has not had, pick the two they have had fewest recipes for, tie to the pricier cut, and for each take the approved recipe they have not had. Gap rules as in the brief. [Ben]
@@ -32,7 +32,7 @@ That is the only page in the Christmas version. A recipe library page (each cut,
 
 ## 4. Build order, smallest useful slice first
 
-1. Recipe store in Shopify, with the six sample cards saved as Approved. Needs the Shopify token.
+1. Recipe store on Cloudflare, with the six sample cards saved as Approved. Needs nothing from Ben: can start now.
 2. Recipe writer and the review page. Write the first library; Ben approves it. Needs the Anthropic key.
 3. Picker and print on first scan, tried on real orders with prints going to the test printer only. Needs the iPacky webhook secret.
 4. Morning email. Needs the email address.

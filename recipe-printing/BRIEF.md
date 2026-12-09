@@ -28,10 +28,10 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
 2. The worker writes recipes itself: it sends the recipe prompt and the product to Claude, checks the reply against the card rules and the fit check, and saves it as a draft. A person approves every recipe before it can print. [Ben, 9 Dec 2026]
 3. Writing a recipe must be cheap: the cheapest suitable Claude model, and a recipe is written only when one is needed, never once per order. [Ben, 9 Dec 2026]
 4. When a customer has already had every approved recipe for a product, the worker writes a new draft for that product and asks for it to be approved. [Ben, 9 Dec 2026] The order in hand cannot wait for approval, so it gets the fallback in section 5, point 1. [Suggested]
-5. Each recipe is a Shopify metaobject with a status of Draft or Approved, and the product's metafield lists its recipes. To Ben it looks like recipes sitting on the product; each one can be edited, approved or removed on its own. [Suggested, 9 Dec 2026] Ben asked for recipes in product metafields; a metaobject per recipe is the way Shopify does that for a list of records.
+5. Recipes, and the record of which recipes each customer has been sent, are kept in a small database with the worker on Cloudflare (D1), not in Shopify. Each recipe is linked to its cut by the Shopify product, with a status of Draft, Approved or Binned. Ben sees and approves them on the review page. Recipes are for print only, never shown on the website. [Ben, 9 Dec 2026: "We actually don't need these on the website just printed", and chose Cloudflare over Shopify]
 6. No recipes exist today apart from the six sample cards. The first library is written the same way, by the worker, and approved before launch. [Suggested]
 7. The worker needs an Anthropic API key, added as a secret in Cloudflare, never pasted in chat. To do. [Ben, 9 Dec 2026]
-8. The worker needs a Shopify custom app token that reads orders and reads and writes products, customers and metaobjects. Ben is happy to give it. To do. [Ben, 9 Dec 2026]
+8. The worker reads orders, products and customers from Shopify with the existing Shopify app used by the other workers. No new app, and nothing in Shopify is changed. Its ID and secret are added to this worker in Cloudflare. To do. [Ben, 9 Dec 2026: "We don't need to build an extra app"]
 
 5. How an order looks in Shopify (read from orders #BB01105 to #BB01110, 8 Dec 2026): [Checked]
    1. A subscription box is one "Butcher Ben Box" line, then each cut appears twice: the cut itself (for example "Diced Beef", type Beef, SKU BEE-DICED-U) and its pack ("Diced Beef - Pack", type Pack, SKU BEE-DICED-00430-FR-R).
@@ -61,7 +61,7 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
    3. Test that settles it: scan the first product of one order at two different stations and compare the location id in the two webhooks. Different values means it is the station. The same value means it is the warehouse.
    4. If it is the warehouse, the fallbacks are: one iPacky login per station and use `actionByUserId`, or ask iPacky to add the workstation to the webhook.
 4. iPacky allows 5 seconds for a reply, retries failures at 1m, 5m, 30m, 2h, 12h, and switches the webhook off after 6 failures in a row. Each delivery has an ID for spotting duplicates and a signature to prove it came from iPacky. [Checked]
-5. The recipe PDF is prepared before packing and linked to the order in a Shopify metafield; the worker only fetches and prints. [Ben]
+5. Each approved card is drawn once and kept with the worker; at first scan the worker puts the two cards together and prints. Replaces the earlier idea of a PDF attached to the order in Shopify. [Ben approved the plan, 9 Dec 2026]
 6. Printing goes through PrintNode, one printer per numbered station. [Ben]
 7. The worker runs on Cloudflare Workers, with the code in this repository. It answers the webhook, runs the evening job and keeps the log. [Ben, 8 Dec 2026]
 8. How people are told about a failed print: to be confirmed. Butcher Ben does not use Microsoft Teams. [Ben, 8 Dec 2026] Until it is decided, every failure is written to the log so none is lost. [Suggested]
@@ -107,4 +107,4 @@ Tags: [Ben] Ben said so. [Checked] read from the supplier's own documentation. [
 6. How failed prints should be reported, since Teams is not used.
 7. The look of the recipe sheet: done, the card design is final (8 Dec 2026).
 8. An Anthropic API key, added in Cloudflare.
-9. A Shopify custom app token, added in Cloudflare.
+9. The existing Shopify app's ID and secret, added to this worker in Cloudflare.
