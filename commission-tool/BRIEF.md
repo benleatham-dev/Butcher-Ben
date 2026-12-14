@@ -25,7 +25,9 @@ Tags: [Ben] Ben said so. [Site] read from Shopify, Recharge, Cloudflare or Xero.
 - Door-to-door promoters: the tool tracks their sales and commission the same way as the others. How they are paid (supplier bill or payroll) is set per promoter, and waits on the accountant. [Suggested]
 - Numbers: could be a lot in the medium term. [Ben, 14 Dec] Today's number not given; taken as a handful. [Assumed]
   - Built for 100 or more promoters from the start: promoters apply through a form and Butcher Ben approves them, their link, code and QR are made automatically, and the monthly run handles everyone in one go. [Suggested]
-- Who runs the tool, who approves payments, devices: not yet asked.
+- Two office roles, kept apart. One person runs it day to day: approves new promoters, answers their questions, prepares the monthly run. A different person approves the payments. [Ben, 14 Dec]
+  - Names for each role: not yet given.
+- Devices and sign-in: not yet asked.
 
 ## 3. How it is done today
 
