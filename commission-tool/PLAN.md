@@ -96,7 +96,7 @@ One at a time, in the numbered order above. Each is mocked up, signed off, built
 
 Decisions needed from Ben before building:
 
-1. The Hub's rule says it never writes to Shopify except to add D2D codes (owner, 8 Dec 2026). This tool needs two more writes: the promoter tag on customers, and promoter codes on one new shared discount.
+1. Decided 14 Dec [Ben]: the Hub's Shopify rule is widened. The Hub writes to Shopify only to add D2D codes, add promoter codes to one shared discount, and set the promoter tag on customers. Nothing else. To be recorded on the Hub's Help page and in `CLAUDE.md` when the first of these is built.
 2. Door-to-door reps use D2D codes at 20% off. That may not match the single discount for every promoter's code.
 3. Tagging customers needs a new permission on the Hub's Shopify app, added by an owner in Shopify.
 4. Own-order check: Shopify does not let the Hub compare payment cards. Email and address can be compared at the moment the order is read, without being stored.

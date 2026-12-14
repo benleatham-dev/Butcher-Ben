@@ -26,3 +26,4 @@
 | 14 Dec 2026 | Timing: all three stages as soon as possible, in order. Stage 1 live before any promoter is promised commission | Ben: "1. But all asap really" |
 | 14 Dec 2026 | Brief approved, including all seven suggestions. Rates, the code discount, role names, existing partner codes and the real examples stay open until the first page is designed; the bank and the accountant's answers until stage 2 | Ben: "1" |
 | 14 Dec 2026 | Plan written from the approved brief and the Admin Hub's code and rules; shown to Ben, not yet agreed | Brief approved; five decisions listed in the plan need Ben's answer before building |
+| 14 Dec 2026 | The Admin Hub's Shopify rule is widened: besides adding D2D codes, the Hub may add promoter codes to one shared discount and set the promoter tag on customers. Nothing else | Ben: "1". The tag was asked for in the first message; codes by hand do not work at 100 promoters. Changes the owner's rule of 8 Dec 2026 |
