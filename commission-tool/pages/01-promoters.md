@@ -1,6 +1,6 @@
 # Page 1 of 18: Promoters
 
-Status: sketch agreed by Ben, 14 December 2026 ("1"). Mock-up made 14 December 2026 and waiting for Ben's sign-off. No build.
+Status: sketch agreed by Ben, 14 December 2026 ("1"). Mock-up made 14 December 2026 and signed off for now by Ben the same day ("yes for now"), with four points still open (see QUESTIONS.md). The page is now also part of the clickable prototype (see PROTOTYPE.md). No build.
 
 Template: T1 List with side panel, drawn as a Table. [Rule 0, 12; agreed with the plan]
 
