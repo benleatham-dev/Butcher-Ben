@@ -112,9 +112,10 @@ How commission is worked out: [Ben, 14 Dec]
   - The amount of the discount: not yet given.
   - What happens to the codes partners already have at other amounts (RADIOHP15, ABCFAIR20 and others): not yet asked.
 
-Points still to settle:
-
-- A promoter buying through their own link.
+- Own orders: a promoter earns nothing on their own order or one from their own household. Where the customer's email, address or card matches the promoter's, the tool flags it for the office to check and does not reject it on its own. [Ben, 14 Dec]
+- Small amounts: if a promoter is owed less than £10 in a month, it carries over to the next month. [Ben, 14 Dec]
+- What a promoter sees for each sale: the date, first box or later box, the box value, their commission and whether it has been paid. No customer names, emails or addresses. [Ben, 14 Dec]
+- When a promoter leaves: their link and code stop working for new customers. They keep earning on customers already brought in until each one's 12 months runs out. If they are ended for breaking the terms, earning stops that day. [Ben, 14 Dec]
 
 ## 9. Connections
 
