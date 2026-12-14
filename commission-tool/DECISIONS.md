@@ -34,3 +34,4 @@
 | 14 Dec 2026 | Plan agreed | Ben: "ok", read back to him as agreeing the plan and not corrected |
 | 14 Dec 2026 | No changes to working code or live systems (the Hub, the shop theme, the QR doorway, Shopify, Cloudflare, Xero) until Ben says to build. The records and the mock-ups carry on | Ben: "dont make any actual changes to the codebase", then "1" when asked what that covers |
 | 14 Dec 2026 | Page 1: no commission start date on a promoter. Commission starts the day they are added; nothing before counts, except a one-off count of earlier sales the office can ask for | Ben: "date the commission starts is not relevant", then "1". Changes the start date accepted with the brief |
+| 14 Dec 2026 | Page 1: the list shows four figures, eight columns, four saved views (Active, No sales yet, Paused, Ended), a date choice set to This month, and a side panel on click | Ben: "1" |
