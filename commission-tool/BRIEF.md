@@ -132,9 +132,21 @@ How commission is worked out: [Ben, 14 Dec]
 - Which bank suppliers are paid from: not yet given. It decides how step 5 works.
 - Emails to promoters, sent by the tool itself from `promoters@butcherben.co.uk`, not through Klaviyo: application received; approved, with their link, code and QR; sign-in link; monthly statement. [Ben, 14 Dec]
 
-## 10. Scope, 11. Testing
+## 10. Scope
 
-Not yet asked.
+Three stages, in this order: [Ben, 14 Dec]
+
+1. Tracking. The promoter list, each promoter's link, code and QR, picking up orders from Shopify, linking customers to promoters, working out commission, and an office screen showing sales and commission per promoter. Promoters are added by the office at this stage.
+2. Paying. The monthly run, the approval step, the Xero bills and the promoter statements. Bank details go into Xero by hand while promoter numbers are small.
+3. The promoter side. The application form, the promoter login, and promoters entering their own bank details.
+
+Left out of all three stages: commission on one-off orders, bonus tiers for top promoters, payments sent to the bank without a person approving them, customer refer-a-friend. [Ben, 14 Dec]
+
+Timing: not yet asked.
+
+## 11. Testing
+
+The test of success is in section 1. Who tests and with what data is asked page by page.
 
 ## Points raised by Claude, not yet decided
 
