@@ -1,6 +1,6 @@
 # Page 1 of 18: Promoters
 
-Status: guidance questions in progress, 14 December 2026. No sketch, mock-up or build yet.
+Status: sketch agreed by Ben, 14 December 2026 ("1"). Mock-up being made. No build.
 
 Template: T1 List with side panel, drawn as a Table. [Rule 0, 12; agreed with the plan]
 
@@ -42,7 +42,7 @@ What the list shows: [Ben, 14 Dec]
 - A varied discount is chosen from a short list of discount levels. Each level is a Shopify discount set up once by hand (20% as the standard; others such as 15% or 25% added when needed). The runner picks a level when adding a promoter, and the Hub adds the promoter's code to that level's discount. [Ben, 14 Dec]
 - Codes partners already have (RADIOHP15, ABCFAIR20 and others) stay as they are and are recognised as that promoter's older code. [Ben, 14 Dec: offered the chance to replace them and did not]
 
-## Intent note, sent to Ben 14 Dec for a yes before the mock-up
+## Intent note, agreed by Ben 14 Dec ("1")
 
 1. What it is: the list of everyone who promotes Butcher Ben for commission, where the office adds a promoter and sees what each has brought in and is owed.
 
