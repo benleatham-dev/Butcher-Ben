@@ -36,7 +36,7 @@ Tags: [Ben] from the brief. [Hub] an existing Admin Hub rule or part. [Rule] the
 | 5 | Tool: order reader and crediting | Every 10 minutes: reads new and changed orders, decides which promoter (if any) gets the credit, links new customers, works out commission, handles refunds | Shopify, Doorstep's orders | Feeds pages 1, 4 and 6 |
 | 6 | Page: Sales | Every credited box with its commission. Where flagged orders are checked and a customer is moved to another promoter | T1 List with side panel, Table [Rule 0] | Runner, computer |
 | 7 | Tool: customer tag keeper | Writes `promoter:name` on the Shopify customer and puts it back if removed | Shopify | Runs with tool 5 |
-| 8 | Tool: history count | Counts sales made before go-live, from each promoter's start date, using their existing code | Shopify | Run once per promoter |
+| 8 | Tool: history count | For the rare promoter promised commission before they were added: a one-off count of earlier sales, from a date the office gives, using the promoter's old code | Shopify | Run only when asked |
 
 ### Stage 2: paying
 
@@ -71,7 +71,7 @@ Phone screens for people outside the business. No office template fits, so each 
 
 ## 3. The data
 
-- Promoter: reference, kind, name, email, phone, address, status, start date, rates, months, link name, the Doorstep rep they are (door-to-door only), Xero contact, last four digits of bank account.
+- Promoter: reference, kind, name, email, phone, address, status, date added, rates, months, link name, the Doorstep rep they are (door-to-door only), Xero contact, last four digits of bank account.
 - Promoter code: a code and the promoter it belongs to. A promoter can have more than one, so an older code such as RADIOHP15 can be recognised without changing it.
 - Customer link: Shopify customer number → promoter, how they were linked (link, code, Doorstep, office), when, first box date, the date earning stops.
 - Sale: one per order. Order number, customer link, first box or later box or one-off, amount paid, rate used, commission, status, any flag.

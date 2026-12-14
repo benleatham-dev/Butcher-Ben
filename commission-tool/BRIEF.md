@@ -33,7 +33,7 @@ Tags: [Ben] Ben said so. [Site] read from Shopify, Recharge, Cloudflare or Xero.
 ## 3. How it is done today
 
 - No commission has been firmly promised yet, but it may be promised to some promoters, possibly before the tool is live. [Ben, 14 Dec; Claude's reading of "we may promise commission", to be confirmed]
-  - So each promoter needs a start date for commission, and the tool must be able to count sales made before it went live. [Suggested]
+  - Changed 14 Dec with page 1 [Ben]: a promoter has no start date. Commission starts the day they are added, and nothing before counts. For the rare promoter who was promised commission earlier, the office can ask for a one-off count of earlier sales, giving a date and the promoter's old code.
   - Past sales can only be credited where the order carries that promoter's own code or link. Anyone promised commission early needs their own code or link from that day. [Suggested]
 - Confirmed by Ben, 14 Dec: when a partner or promoter comes on board, someone makes a discount code for them by hand in Shopify. The code gives the customer money off their first box. Nobody is paid commission, nothing records what a promoter has brought in beyond the code's use count, and there is no list of promoters. [Ben]
 
@@ -61,7 +61,7 @@ How a sale is linked to a promoter: [Ben, 14 Dec]
 
 What is held about each promoter: [Ben, 14 Dec]
 
-- Name, email, phone, address (for the own-order check), kind of promoter, start date, commission rate, their link, code and QR, and whether they are active, paused or ended.
+- Name, email, phone, address (for the own-order check), kind of promoter, the date they were added, commission rate, their link, code and QR, and whether they are active, paused or ended.
 - Bank details: the promoter enters them in their login. The tool passes them straight to Xero and keeps only the last four digits. Any later change waits for the payment approver to say yes before it is used.
 
 How long a link lasts: [Ben, 14 Dec]
