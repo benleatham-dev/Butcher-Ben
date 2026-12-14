@@ -28,6 +28,12 @@ What the list shows: [Ben, 14 Dec]
 - A date choice, set to This month, which changes the "this month" columns and figures to any period.
 - Clicking a row opens a side panel with the promoter's details and their link, code and QR, with a button through to their full record.
 
+## Rates
+
+- Standard rate for all three kinds of promoter to begin with: £20 on the first box, 5% of each later box. [Ben, 14 Dec]
+- A different deal can still be agreed on any one promoter's record. A change to the standard rate in Settings only affects promoters added afterwards. [Suggested]
+- Worked example: a Medium box (£139) every four weeks for a year is 1 first box and 12 later boxes, £1,807 of sales. Commission is £20 + 12 × £6.95 = £103.40, or 5.7% of those sales.
+
 ## Still to ask
 
-Standard rates, the single code discount, existing partner codes, testing and sign-off.
+The single code discount, existing partner codes, testing and sign-off.

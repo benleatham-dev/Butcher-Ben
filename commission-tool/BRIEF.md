@@ -87,7 +87,7 @@ How commission is worked out: [Ben, 14 Dec]
 
 - The first box and later boxes each have their own rate, which can be a fixed amount or a percentage.
 - Rates are set per promoter. Each kind of promoter has a standard rate, which a new promoter gets unless it is changed.
-- The actual rates: not yet given.
+- The standard rate, for all three kinds of promoter to begin with: £20 on the first box and 5% of each later box. [Ben, 14 Dec, with page 1]
 - Later-box commission runs for 12 months from that customer's first box, then stops. The length is a setting per promoter, so a different term can be agreed with a particular partner. [Ben, 14 Dec]
 
 - Only people who have never ordered from Butcher Ben before can be linked to a promoter. If an existing customer uses a promoter's link or code, the promoter earns nothing and the customer is not linked. [Ben, 14 Dec]
@@ -163,7 +163,7 @@ Marked [Suggested] or [Assumed] where they appear above; all now agreed.
 Before the first page is designed:
 
 1. Names: who runs the tool day to day, and who approves payments.
-2. The standard rates for each kind of promoter: first box and later boxes.
+2. Answered 14 Dec: £20 on the first box, 5% of each later box, for all three kinds.
 3. The single first-box discount on every promoter's code.
 4. Existing partner codes at other amounts (RADIOHP15, ABCFAIR20 and others): moved to the single discount, or left as they are.
 5. A real influencer and a real door-to-door promoter for the worked examples, or confirm LOUISBOX and the door-to-door code.
