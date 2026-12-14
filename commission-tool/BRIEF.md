@@ -77,7 +77,11 @@ Where the customer's link to a promoter is kept: [Ben, 14 Dec]
 - If the tag is removed or changed in Shopify, the tool puts it back and notes that it happened.
 - Only the office can move a customer to a different promoter, with a reason recorded.
 
-Still to ask: three real examples.
+Real examples to test the design against: [Ben, 14 Dec]
+
+- Partner: Radio HP, code RADIOHP15, 12 orders so far.
+- Influencer and door-to-door promoter: Ben to name. Until he does, LOUISBOX stands in as the influencer and the "Welcome – Door-to-door 20%" code as the door-to-door promoter. [Assumed]
+- Their real orders are pulled from Shopify and the commission worked through by hand before anything is built.
 
 ## 5. Rules
 
