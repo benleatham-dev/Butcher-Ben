@@ -98,9 +98,16 @@ How commission is worked out: [Ben, 14 Dec]
 
 - A percentage rate is taken of what the customer actually paid for the box and anything added to it, after discounts, leaving out any delivery charge. [Ben, 14 Dec]
 
+- When commission is payable, and refunds: [Ben, 14 Dec]
+  - Commission is counted when a box is paid for, and paid out in the following month's run.
+  - A box that is cancelled or fully refunded earns nothing.
+  - A part refund reduces a percentage commission in proportion. A fixed amount is not touched.
+  - A cut replaced in the next box changes nothing, because no money went back.
+  - A refund that comes after the commission was paid shows as a deduction on the promoter's next month, with the order it relates to.
+  - A failed card payment creates no order, so it earns nothing until the payment goes through.
+
 Points still to settle:
 
-- Refunds, cancelled boxes and replaced cuts.
 - A promoter buying through their own link.
 
 ## 9. Connections

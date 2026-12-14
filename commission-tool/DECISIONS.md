@@ -17,3 +17,4 @@
 | 14 Dec 2026 | Promoters earn only on customers who have never ordered before | Ben: "1". Commission is for bringing someone new, not for reaching existing customers |
 | 14 Dec 2026 | Commission on boxes only; a one-off first order still links the new customer to the promoter; the 12 months count from the first box | Ben: "1". The programme exists to grow the subscription |
 | 14 Dec 2026 | A percentage rate is taken of what the customer paid for the box and extras, after discounts, without delivery | Ben: "1". No commission on money not received |
+| 14 Dec 2026 | Commission counted when a box is paid for and paid the following month; refunds reduce it, and a late refund is deducted from the next payment | Ben: "1". Promoters are not kept waiting, and no commission is paid on money given back |
