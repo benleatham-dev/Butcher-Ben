@@ -6,7 +6,7 @@ Questions waiting for an answer. When one is answered it moves to DECISIONS.md.
 
 1. Answered 14 Dec: signed off for now. See DECISIONS.md.
 2. Answered 14 Dec: the Hub removes the code when a promoter is ended, not when paused. See DECISIONS.md.
-3. Is "Paused" right as suggested: new customers not credited, later boxes from existing customers still earn, can be started again?
+3. Answered 14 Dec: Paused is as suggested. See DECISIONS.md.
 4. Should a door-to-door rep also get a link and a QR code, or only keep their D2D codes?
 5. When a promoter is ended for breaking the terms, is commission already owed still paid?
 
