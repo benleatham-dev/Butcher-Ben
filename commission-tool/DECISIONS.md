@@ -13,3 +13,4 @@
 | 14 Dec 2026 | A promoter's link or QR earns credit for 30 days after the click; the most recent promoter's link wins | Ben: "1". A box is a considered purchase; 30 days is what promoters expect |
 | 14 Dec 2026 | The tool's database is the master record of which promoter a customer belongs to; the Shopify customer tag is a copy the tool keeps in step. Set at the first order, moved only by the office with a reason | Ben: "1". A tag alone can be wiped by one mistaken edit |
 | 14 Dec 2026 | First box and later boxes each have their own rate, fixed amount or percentage, set per promoter with a standard rate for each kind of promoter | Ben: "1". Deals will differ between a radio station and a small creator |
+| 14 Dec 2026 | Later-box commission runs for 12 months from the customer's first box, then stops; the length is a setting per promoter | Ben: "1". Changed from "every ongoing box": an open-ended promise is a cost that cannot be switched off |
