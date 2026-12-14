@@ -66,7 +66,11 @@ What is held about each promoter: [Ben, 14 Dec]
 - Name, email, phone, kind of promoter, start date, commission rate, their link, code and QR, and whether they are active, paused or ended.
 - Bank details: the promoter enters them in their login. The tool passes them straight to Xero and keeps only the last four digits. Any later change waits for the payment approver to say yes before it is used.
 
-Still to ask: how long a link lasts, what counts as the master copy, three real examples.
+How long a link lasts: [Ben, 14 Dec]
+
+- 30 days from the click or scan. If the person clicked more than one promoter's link in that time, the most recent one gets the credit. Today's QR links last 7 days, so the doorway changes for promoter links.
+
+Still to ask: what counts as the master copy, three real examples.
 
 ## 5. Rules
 
