@@ -92,11 +92,12 @@ How commission is worked out: [Ben, 14 Dec]
 - The actual rates: not yet given.
 - Later-box commission runs for 12 months from that customer's first box, then stops. The length is a setting per promoter, so a different term can be agreed with a particular partner. [Ben, 14 Dec]
 
+- Only people who have never ordered from Butcher Ben before can be linked to a promoter. If an existing customer uses a promoter's link or code, the promoter earns nothing and the customer is not linked. [Ben, 14 Dec]
+
 Points still to settle:
 
 - What a percentage is taken of (before or after discount, with or without delivery).
 - Refunds, cancelled boxes and replaced cuts.
-- A customer who arrives through two promoters.
 - One-off orders (Christmas shop) as well as boxes, or boxes only.
 - A promoter buying through their own link.
 
