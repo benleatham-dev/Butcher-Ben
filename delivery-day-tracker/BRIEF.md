@@ -113,3 +113,12 @@ Tags: [Ben] Ben said so. [Shopify] read from the live store on 14 Dec 2026. [Rec
 
 - Ben asked for bars by day. [Ben, 14 Dec] The design rules open date-planned records as a Calendar with a Table as the other layout (T3 Calendar), and keep charts on dashboards (T5). [Rule: presentation rules, sections 0 and 12] Which template fits, and how the bars and the day's detail sit together, is decided in the plan and shown in the mock-up.
 - The switch between sending day and arrival day is a two-part switch at the top of the page. [Suggested]
+
+## Item 2: Delivery days page (guidance, 14 Dec 2026)
+
+1. When the page opens, the day picked in the section under the chart is the next day to send: today if it still has orders to send, otherwise the next day that does. [Ben]
+2. The bar chart starts at today. Days already gone are not shown; late unsent orders show in "Needs attention", marked Overdue. [Ben]
+3. The picked day's section has three tabs: Orders, Products to pack, Parcels. Orders opens first. [Ben]
+4. In the day's order list, each row shows packs, weight and frozen / chilled. Clicking an order opens a side panel listing every pack. [Ben]
+5. Products to pack is grouped frozen first, then chilled, each sorted by product name. [Ben]
+6. On screen only. No print or file before the Admin Hub version in January; iPacky already gives the pickers their lists. [Ben]
