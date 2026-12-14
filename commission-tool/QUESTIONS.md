@@ -5,7 +5,7 @@ Questions waiting for an answer. When one is answered it moves to DECISIONS.md.
 ## Page 1, Promoters
 
 1. Answered 14 Dec: signed off for now. See DECISIONS.md.
-2. When a promoter is paused or ended, may the Hub remove their code from the Shopify discount, or is that done by hand? Today's rule only lets the Hub add codes.
+2. Answered 14 Dec: the Hub removes the code when a promoter is ended, not when paused. See DECISIONS.md.
 3. Is "Paused" right as suggested: new customers not credited, later boxes from existing customers still earn, can be started again?
 4. Should a door-to-door rep also get a link and a QR code, or only keep their D2D codes?
 5. When a promoter is ended for breaking the terms, is commission already owed still paid?
