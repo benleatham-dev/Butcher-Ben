@@ -41,3 +41,10 @@ Checked
 
 Known limit
 - Below about 1440 px wide, the order lists scroll sideways to reach the Notes column.
+
+## 14 Dec 2026: item 2 live
+
+- Published the Delivery days page to the private page Ben already uses (renamed "Delivery days"). Delivery days opens first; Order read check is the second item in the sidebar.
+- The page's permission to read Shopify carried over unchanged (one tool: `graphql_query`).
+- The published files were checked against the repository by fingerprint: all match.
+- Not yet checked: the page reading Shopify for real through Ben's connection. Only Ben can run this.
