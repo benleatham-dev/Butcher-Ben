@@ -11,6 +11,9 @@ Tags: [Ben] Ben said so. [Site] read from Shopify, Recharge, Cloudflare or Xero.
 - Mark the customer as belonging to that promoter for good, so later boxes are credited without the customer using the link again. [Ben]
 - Hold the figures somewhere like Cloudflare, read from Shopify through a custom app. [Ben]
 - Once a month someone processes what is owed, ideally through the bank or Xero. [Ben]
+- Built as our own tool on Cloudflare, not a ready-made affiliate app. [Ben, 14 Dec]
+- Promoters get their own login to see their sales and what they are owed. [Ben, 14 Dec]
+  - This makes it a tool with two sides: the office side for Butcher Ben staff, and a promoter side open to people outside the business. The promoter side must only ever show a promoter their own figures, and never customer names, emails or addresses. [Suggested]
 - How Ben will know it works: not yet asked.
 
 ## 2. People
@@ -64,5 +67,5 @@ Not yet asked.
 1. Xero Payroll is for employees paid through PAYE. Self-employed promoters are paid as suppliers: a bill in Xero for each promoter each month, paid in one batch. Putting them through payroll would treat them as staff for tax. Door-to-door promoters may be different if they work set hours for Butcher Ben. To confirm with the accountant. [Suggested]
 2. Xero cannot send money from the bank on its own. It can hold the monthly bills and produce one batch payment for someone to approve at the bank. A person approving the payment each month is a sensible check on any tool that pays people. [Suggested]
 3. A custom app is made in the store's own admin, not installed from the Shopify App Store. [Suggested]
-4. Ready-made affiliate apps (UpPromote, Refersion and others) already pay commission on Recharge renewals. Building our own is reasonable given what is already in place, but it should be a choice, not a default. [Suggested]
+4. Decided 14 Dec: build our own, with a promoter login. See section 1.
 5. Paid promotion has to be labelled as an ad by the influencer (ASA and CMA rules). Worth putting in the promoter terms. [Suggested]
