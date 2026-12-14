@@ -106,6 +106,12 @@ How commission is worked out: [Ben, 14 Dec]
   - A refund that comes after the commission was paid shows as a deduction on the promoter's next month, with the order it relates to.
   - A failed card payment creates no order, so it earns nothing until the payment goes through.
 
+- The promoter's code: [Ben, 14 Dec]
+  - Every promoter's code gives the same discount, off the first box only, with no exceptions.
+  - The tool makes the code in Shopify when the promoter is approved. Promoters cannot change it.
+  - The amount of the discount: not yet given.
+  - What happens to the codes partners already have at other amounts (RADIOHP15, ABCFAIR20 and others): not yet asked.
+
 Points still to settle:
 
 - A promoter buying through their own link.

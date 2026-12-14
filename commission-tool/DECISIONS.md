@@ -18,3 +18,4 @@
 | 14 Dec 2026 | Commission on boxes only; a one-off first order still links the new customer to the promoter; the 12 months count from the first box | Ben: "1". The programme exists to grow the subscription |
 | 14 Dec 2026 | A percentage rate is taken of what the customer paid for the box and extras, after discounts, without delivery | Ben: "1". No commission on money not received |
 | 14 Dec 2026 | Commission counted when a box is paid for and paid the following month; refunds reduce it, and a late refund is deducted from the next payment | Ben: "1". Promoters are not kept waiting, and no commission is paid on money given back |
+| 14 Dec 2026 | Every promoter's code gives the same first-box discount, with no exceptions; the tool makes the code when the promoter is approved | Ben: "2", chosen over a standard discount that could be changed per promoter |
