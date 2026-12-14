@@ -1,6 +1,6 @@
 # Brief: Delivery day tracker
 
-Status: questions answered, waiting for Ben's approval. Not approved.
+Status: approved by Ben, 14 December 2026. Points marked [Suggested] were accepted with the brief.
 
 Tags: [Ben] Ben said so. [Shopify] read from the live store on 14 Dec 2026. [Records] read from the Admin Hub notes or the food safety procedures in Notion. [Rule] the internal design system says so. [Suggested] Claude's idea, not agreed. [Assumed] gap filled to keep going.
 

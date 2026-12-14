@@ -12,3 +12,4 @@
 | 14 Dec 2026 | Quick standalone page first (private to Ben, reads Shopify live), Admin Hub version in January | Ben answered "B" to where it lives; confirmed by his next answer on the first version's contents |
 | 14 Dec 2026 | First version includes everything Shopify can give; expected renewals, tablet page, wall screen and team sign-in wait for the Hub version | Ben; the Recharge connection in Claude has no upcoming charges |
 | 14 Dec 2026 | Needed before Thu 17 Dec 2026 | Ben; first busy sending day of Christmas week |
+| 14 Dec 2026 | Brief approved, including its [Suggested] points: the done check on 17, 21 and 22 Dec, the words "Sending day" and "Arrival day", Ben testing on his own computer | Ben answered "1" (Yes) |
