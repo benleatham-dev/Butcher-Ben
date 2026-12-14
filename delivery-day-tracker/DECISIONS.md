@@ -13,3 +13,4 @@
 | 14 Dec 2026 | First version includes everything Shopify can give; expected renewals, tablet page, wall screen and team sign-in wait for the Hub version | Ben; the Recharge connection in Claude has no upcoming charges |
 | 14 Dec 2026 | Needed before Thu 17 Dec 2026 | Ben; first busy sending day of Christmas week |
 | 14 Dec 2026 | Brief approved, including its [Suggested] points: the done check on 17, 21 and 22 Dec, the words "Sending day" and "Arrival day", Ben testing on his own computer | Ben answered "1" (Yes) |
+| 14 Dec 2026 | Plan agreed, including its [Suggested] points: T5 Dashboard with a chosen-day section, opening on Sending day, the four figures, SKU weight over Shopify's weight, nothing stored, build order | Ben: "ok no problem" |

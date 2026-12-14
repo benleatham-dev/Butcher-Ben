@@ -1,6 +1,6 @@
 # Plan: Delivery day tracker, first version
 
-Status: waiting for Ben's agreement. Built from the brief approved on 14 Dec 2026.
+Status: agreed by Ben, 14 December 2026, including its [Suggested] points. Built from the brief approved the same day.
 
 Tags: [Ben] Ben said so. [Shopify] read from the live store. [Records] read from the theme repo, Admin Hub notes or Notion. [Rule] the internal design system says so. [Suggested] Claude's idea, not agreed.
 
