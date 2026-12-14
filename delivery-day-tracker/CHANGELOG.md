@@ -16,3 +16,7 @@ Checked
 
 Not yet checked
 - The page reading Shopify for real through Ben's own connection. Only Ben can run this: it needs him to open the page and allow it.
+
+## 14 Dec 2026: slice 1 signed off
+
+- Ben opened the published page, allowed it to read Shopify, and confirmed the numbers. The real read through Ben's connection is now checked.

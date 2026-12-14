@@ -20,3 +20,4 @@
 | 14 Dec 2026 | Where an older order line has no product code, the product's current code is used, then Shopify's product weight | 123 of 478 order lines to send (in 46 orders, read 14 Dec) have no code saved on the order. Without this they would show no weight and no frozen / chilled |
 | 14 Dec 2026 | If Shopify does not answer on Refresh, the page keeps showing the last read with a warning and its time. If nothing has been read, it shows the reason and no counts | A count of 0 must never stand in for "could not read" |
 | 14 Dec 2026 | The order count is right: Shopify shows 132 unfulfilled orders and the tracker shows the same 132 (128 with a sending day, 4 without) | Ben asked whether the count was too low; after the check against Shopify he said "No its good!" |
+| 14 Dec 2026 | Item 1 (Order read) signed off. Ben opened the page, it read Shopify through his connection, and the numbers looked right | Ben chose "Yes, sign off" |
