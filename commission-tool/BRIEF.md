@@ -96,9 +96,10 @@ How commission is worked out: [Ben, 14 Dec]
 
 - Commission is earned on boxes only. A one-off order through a promoter's link or code still links that new customer to the promoter, so the promoter earns if the customer starts a box later. The 12 months count from the first box, not the one-off order. [Ben, 14 Dec]
 
+- A percentage rate is taken of what the customer actually paid for the box and anything added to it, after discounts, leaving out any delivery charge. [Ben, 14 Dec]
+
 Points still to settle:
 
-- What a percentage is taken of (before or after discount, with or without delivery).
 - Refunds, cancelled boxes and replaced cuts.
 - A promoter buying through their own link.
 
