@@ -56,7 +56,12 @@ What already exists and can be reused: [Site]
 - Cloudflare already runs `admin-hub` with its own databases, and `bb-recharge-automations`.
 - Xero organisation: Eat Telfit.
 
-Still to ask: what is recorded about each promoter, what counts as the master copy, three real examples.
+How a sale is linked to a promoter: [Ben, 14 Dec]
+
+- Each promoter has a personal link or QR, and a personal code. Either one counts.
+- If an order has a link from one promoter and a code from another, the code wins, because the customer typed it on purpose.
+
+Still to ask: what is recorded about each promoter, how long a link lasts, what counts as the master copy, three real examples.
 
 ## 5. Rules
 
