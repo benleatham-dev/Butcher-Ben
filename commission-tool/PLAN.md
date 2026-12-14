@@ -20,7 +20,7 @@ Tags: [Ben] from the brief. [Hub] an existing Admin Hub rule or part. [Rule] the
 1. Doorstep already tracks door-to-door: 7 reps, single-use D2D codes at 20% off, 562 visits, and orders matched to reps. A door-to-door promoter is an existing rep, and their first sales are read from Doorstep's orders, not from a new link or code. [Hub] [Suggested]
 2. Orders are read from Shopify every 10 minutes. The same schedule is used here, so a sale shows within about 10 minutes, not instantly. [Hub]
 3. Later boxes are picked up as Shopify orders that Recharge has tagged `Subscription Recurring Order`. Recharge's own customer and charge records are not read, which keeps to the Hub's rule. [Hub]
-4. Codes: one Shopify discount holds every promoter's personal code, the way one discount holds every D2D code. This fits "the same discount for every code". [Hub] [Ben]
+4. Codes: each discount level (20% as standard, others when needed) is one Shopify discount set up once by hand, holding the personal codes of every promoter on that level, the way one discount holds every D2D code. The Hub only adds codes to discounts that already exist. [Hub] [Ben, changed 14 Dec with page 1]
 5. The Hub has no email sending and no Xero connection yet. Both are new and belong to stage 2. [Hub]
 
 ## 1. Pages and tools, in build order
@@ -30,7 +30,7 @@ Tags: [Ben] from the brief. [Hub] an existing Admin Hub rule or part. [Rule] the
 | No. | Page or tool | What it is for | Template and layout | Who, device |
 |---|---|---|---|---|
 | 1 | Page: Promoters | The list of promoters. Add one, pause or end one, see each one's new customers and commission | T1 List with side panel, Table. Records looked up, compared and acted on in bulk [Rule 0] | Runner, computer |
-| 2 | Page: Settings | Standard rates for each kind of promoter, months of later-box commission, the £10 minimum, days a link lasts | T11 Form or settings page [Rule 12] | Runner, computer |
+| 2 | Page: Settings | Standard rates for each kind of promoter, the discount levels, months of later-box commission, the £10 minimum, days a link lasts | T11 Form or settings page [Rule 12] | Runner, computer |
 | 3 | Tool: links, codes and QR | Gives each promoter a link (`go.butcherben.co.uk/p/name`), a personal code on the shared discount, and a QR to download. The site remembers the link for 30 days | Shopify, the QR doorway, the theme | Used by pages 1 and 4 |
 | 4 | Page: Promoter record | One promoter in detail: details, rates, link, code and QR, their customers, their sales, their payments, history | T9 Record page. One thing in detail [Rule 0] | Runner, computer |
 | 5 | Tool: order reader and crediting | Every 10 minutes: reads new and changed orders, decides which promoter (if any) gets the credit, links new customers, works out commission, handles refunds | Shopify, Doorstep's orders | Feeds pages 1, 4 and 6 |
@@ -76,7 +76,7 @@ Phone screens for people outside the business. No office template fits, so each 
 - Customer link: Shopify customer number → promoter, how they were linked (link, code, Doorstep, office), when, first box date, the date earning stops.
 - Sale: one per order. Order number, customer link, first box or later box or one-off, amount paid, rate used, commission, status, any flag.
 - Payment run and run lines (stage 2): the month, its stage, and one line per promoter with the Xero bill.
-- Settings: standard rates per kind, months, minimum, link days.
+- Settings: standard rates per kind, discount levels (each with its Shopify discount), months, minimum, link days.
 
 Promoter → codes. Promoter → customer links → sales. Sales → run lines → payment run.
 
@@ -99,7 +99,7 @@ One at a time, in the numbered order above. Each is mocked up, signed off, built
 Decisions made by Ben, 14 Dec:
 
 1. Decided 14 Dec [Ben]: the Hub's Shopify rule is widened. The Hub writes to Shopify only to add D2D codes, add promoter codes to one shared discount, and set the promoter tag on customers. Nothing else. To be recorded on the Hub's Help page and in `CLAUDE.md` when the first of these is built.
-2. Decided 14 Dec [Ben]: door-to-door keeps its D2D codes at 20% off as the one exception. Influencers and partners share the single discount. This changes "no exceptions" in the brief to "one exception".
+2. Decided 14 Dec [Ben]: door-to-door keeps its D2D codes at 20% off as the one exception. Influencers and partners share the single discount. This changes "no exceptions" in the brief to "one exception". Overtaken the same day: the standard became 20% and can vary by level, so door-to-door now matches the standard.
 3. Decided 14 Dec [Ben]: Ben adds the "change customers" permission to the Hub's Shopify app when tool 7 is reached, with step-by-step instructions from Claude at the time. Not needed for pages and tools 1 to 6.
 4. Decided 14 Dec [Ben]: the own-order check compares email and delivery address only, at the moment the order is read. The Hub keeps only the flag, not the customer's details. Payment cards cannot be compared (Shopify does not allow it). Each promoter's own address is held in the Hub for this.
 5. Decided 14 Dec [Ben]: stage 1 goes to the live Hub one page at a time, each built on a separate branch and published only after Ben signs it off. Stages 2 and 3 are tried on the test Hub (`admin.butcherben.dev`) first, stage 2 with Xero's demo company. The test Hub may need setting up; to be checked at the start of stage 2.

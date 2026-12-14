@@ -39,6 +39,54 @@ What the list shows: [Ben, 14 Dec]
 - A promoter's code gives 20% off the first box as standard. It can vary by promoter. [Ben, 14 Dec]
 - This replaces the earlier rule of one discount for every code with no exceptions.
 
-## Still to ask
+- A varied discount is chosen from a short list of discount levels. Each level is a Shopify discount set up once by hand (20% as the standard; others such as 15% or 25% added when needed). The runner picks a level when adding a promoter, and the Hub adds the promoter's code to that level's discount. [Ben, 14 Dec]
+- Codes partners already have (RADIOHP15, ABCFAIR20 and others) stay as they are and are recognised as that promoter's older code. [Ben, 14 Dec: offered the chance to replace them and did not]
 
-How a varied discount is set up, existing partner codes, testing and sign-off.
+## Intent note, sent to Ben 14 Dec for a yes before the mock-up
+
+1. What it is: the list of everyone who promotes Butcher Ben for commission, where the office adds a promoter and sees what each has brought in and is owed.
+
+2. The layout, top to bottom:
+
+```
+Promoters                                              [ Add promoter ]
+The people and businesses who bring us customers.
+
+[ Active promoters ] [ New customers ] [ Commission ] [ Owed, not yet paid ]
+
+[ Active ] [ No sales yet ] [ Paused ] [ Ended ]              saved views
+[ Search ] [ Kind ] [ This month ]                             filter row
+
+Promoter | Kind | Status | Code | New customers | Boxes | Commission | Owed
+Radio HP  P001 | Partner | Active | RADIOHP | 3 | 5 | £46.95 | £46.95   ...
+...                                             +-- side panel ----------+
+                                                | Radio HP  P001  Active |
+                                                | Details                |
+                                                | Link, code and QR      |
+                                                | This month             |
+                                                | [ Open full record ]   |
+                                                +------------------------+
+```
+
+The Add promoter form opens in the same side panel: Kind; Name; Email; Phone; Address; Code and link name (suggested from the name); Customer's discount (20% standard, or another level); First box rate and Later box rate (filled from the standard); Older codes to recognise. Door-to-door: pick the rep from Doorstep, and name, email and phone are filled in.
+
+3. What it does:
+   1. Add promoter opens the form in the side panel. Save gives the promoter a reference and shows their link, code and QR.
+   2. Clicking a row opens the side panel with that promoter's details, link, code and QR, and this period's figures.
+   3. The saved view tabs switch between Active, No sales yet, Paused and Ended, each with its count.
+   4. Search, Kind and the date choice narrow the list; the date choice also changes the four figures.
+   5. The menu on a row: Copy link, Pause, End. Pause and End ask first and need a reason, because they stop the code earning.
+   6. Open full record goes to the Promoter record (page 4, not designed yet).
+
+4. Why it is built this way:
+   - T1 List with side panel, as a Table: promoters are looked up, compared and acted on. [Rule 0, 12]
+   - Four figures above the list: they answer what the runner is asked most. [Ben] [Rule 11]
+   - Adding in a side panel, not a separate page: a short form, and the list stays in view. [Rule 12, entering data] [Suggested]
+   - Pause and End ask first with a reason: they affect what someone is paid. [Rule 12, checking before a risky action] [Suggested]
+   - One green main button, Add promoter. [Rule 2]
+
+5. What it leaves out and what else it touches:
+   - Left out: the Applications view (stage 3), ticking many rows to change them together, exporting the list. [Suggested]
+   - Touches: Settings (standard rates and discount levels, page 2), the links, codes and QR tool (tool 3), Doorstep's list of reps, the Promoter record (page 4).
+   - New words to agree for the words list: Promoter; kinds Influencer, Partner, Door-to-door; statuses Active, Paused, Ended; First box, Later box. [Suggested]
+   - Sign-off: Ben signs off the mock-up. [Suggested]
