@@ -98,7 +98,7 @@ Decisions needed from Ben before building:
 
 1. Decided 14 Dec [Ben]: the Hub's Shopify rule is widened. The Hub writes to Shopify only to add D2D codes, add promoter codes to one shared discount, and set the promoter tag on customers. Nothing else. To be recorded on the Hub's Help page and in `CLAUDE.md` when the first of these is built.
 2. Decided 14 Dec [Ben]: door-to-door keeps its D2D codes at 20% off as the one exception. Influencers and partners share the single discount. This changes "no exceptions" in the brief to "one exception".
-3. Tagging customers needs a new permission on the Hub's Shopify app, added by an owner in Shopify.
+3. Decided 14 Dec [Ben]: Ben adds the "change customers" permission to the Hub's Shopify app when tool 7 is reached, with step-by-step instructions from Claude at the time. Not needed for pages and tools 1 to 6.
 4. Own-order check: Shopify does not let the Hub compare payment cards. Email and address can be compared at the moment the order is read, without being stored.
 5. The Hub's pre-launch rule sends every change straight to the live Hub with no test copy. Acceptable for tracking; stage 2 moves money and should be tried on the test copy first.
 
