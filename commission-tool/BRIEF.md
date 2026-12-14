@@ -130,6 +130,7 @@ How commission is worked out: [Ben, 14 Dec]
   6. When Xero shows a bill as paid, the tool marks that commission as paid and the promoter sees it in their login.
 - Promoters do not send invoices; the tool produces their statement. A VAT-registered promoter needs a short written agreement for this. For the accountant. [Suggested]
 - Which bank suppliers are paid from: not yet given. It decides how step 5 works.
+- Emails to promoters, sent by the tool itself from `promoters@butcherben.co.uk`, not through Klaviyo: application received; approved, with their link, code and QR; sign-in link; monthly statement. [Ben, 14 Dec]
 
 ## 10. Scope, 11. Testing
 
