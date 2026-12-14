@@ -79,4 +79,4 @@ Checked in the artifact viewer run inside this session, from the same files that
 1. My sales now shows two estimates in place of "New customers" and "Customers still earning": "Each month, about" and "Next 12 months, about", with a line under them saying they are estimates and what moves them. For the sample promoter (6 customers) they come to £44 and £479, checked by hand.
 2. Bank details now show on the office side: a line in the promoter's details, a warning on a payment run when someone due a payment has none (Fell Runner Fuel in the sample), and a note on the Add promoter form saying where bank details come from.
 3. All eight journeys were clicked through again afterwards, with no errors.
-
+4. Later the same day, at Ben's request: the two estimates on My sales became "Monthly spend, about" (what the promoter's customers spend with us each month, £873 for the sample promoter) and "Your monthly share, about" (their 5%, £44). The 12-month figure was removed. Both sample figures checked by hand; all eight journeys clicked through again with no errors before the final wording change, and the screen looked at after it.
