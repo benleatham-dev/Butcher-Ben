@@ -1,6 +1,6 @@
 # Plan: promoter commission tool
 
-Status: shown to Ben for agreement, 14 December 2026. Not yet agreed.
+Status: shown to Ben, 14 December 2026. The five decisions in section 7 are made. The plan as a whole is not yet agreed.
 
 Built from the approved brief (`BRIEF.md`) and from reading the Admin Hub's code and rules.
 
@@ -94,13 +94,13 @@ One at a time, in the numbered order above. Each is mocked up, signed off, built
 
 ## 7. Risks and open questions
 
-Decisions needed from Ben before building:
+Decisions made by Ben, 14 Dec:
 
 1. Decided 14 Dec [Ben]: the Hub's Shopify rule is widened. The Hub writes to Shopify only to add D2D codes, add promoter codes to one shared discount, and set the promoter tag on customers. Nothing else. To be recorded on the Hub's Help page and in `CLAUDE.md` when the first of these is built.
 2. Decided 14 Dec [Ben]: door-to-door keeps its D2D codes at 20% off as the one exception. Influencers and partners share the single discount. This changes "no exceptions" in the brief to "one exception".
 3. Decided 14 Dec [Ben]: Ben adds the "change customers" permission to the Hub's Shopify app when tool 7 is reached, with step-by-step instructions from Claude at the time. Not needed for pages and tools 1 to 6.
 4. Decided 14 Dec [Ben]: the own-order check compares email and delivery address only, at the moment the order is read. The Hub keeps only the flag, not the customer's details. Payment cards cannot be compared (Shopify does not allow it). Each promoter's own address is held in the Hub for this.
-5. The Hub's pre-launch rule sends every change straight to the live Hub with no test copy. Acceptable for tracking; stage 2 moves money and should be tried on the test copy first.
+5. Decided 14 Dec [Ben]: stage 1 goes to the live Hub one page at a time, each built on a separate branch and published only after Ben signs it off. Stages 2 and 3 are tried on the test Hub (`admin.butcherben.dev`) first, stage 2 with Xero's demo company. The test Hub may need setting up; to be checked at the start of stage 2.
 
 Things to know:
 
