@@ -34,6 +34,11 @@ What the list shows: [Ben, 14 Dec]
 - A different deal can still be agreed on any one promoter's record. A change to the standard rate in Settings only affects promoters added afterwards. [Suggested]
 - Worked example: a Medium box (£139) every four weeks for a year is 1 first box and 12 later boxes, £1,807 of sales. Commission is £20 + 12 × £6.95 = £103.40, or 5.7% of those sales.
 
+## The customer's discount
+
+- A promoter's code gives 20% off the first box as standard. It can vary by promoter. [Ben, 14 Dec]
+- This replaces the earlier rule of one discount for every code with no exceptions.
+
 ## Still to ask
 
-The single code discount, existing partner codes, testing and sign-off.
+How a varied discount is set up, existing partner codes, testing and sign-off.

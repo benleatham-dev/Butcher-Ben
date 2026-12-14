@@ -105,9 +105,9 @@ How commission is worked out: [Ben, 14 Dec]
   - A failed card payment creates no order, so it earns nothing until the payment goes through.
 
 - The promoter's code: [Ben, 14 Dec]
-  - Every promoter's code gives the same discount, off the first box only. One exception, agreed 14 Dec with the plan: door-to-door reps keep their single-use D2D codes at 20% off, as Doorstep works today.
+  - Changed 14 Dec with page 1 [Ben]: a promoter's code gives 20% off the first box as standard, and the discount can vary by promoter. This replaces "the same discount for every code, no exceptions". Door-to-door's D2D codes are also 20%, so they now match the standard.
   - The tool makes the code in Shopify when the promoter is approved. Promoters cannot change it.
-  - The amount of the discount: not yet given.
+  - How a varied discount is set up: being asked.
   - What happens to the codes partners already have at other amounts (RADIOHP15, ABCFAIR20 and others): not yet asked.
 
 - Own orders: a promoter earns nothing on their own order or one from their own household. Where the customer's email or delivery address matches the promoter's, the tool flags it for the office to check and does not reject it on its own. The check is made when the order is read and only the flag is kept. Cards cannot be compared: Shopify does not allow it. [Ben, 14 Dec; changed with the plan]
@@ -164,7 +164,7 @@ Before the first page is designed:
 
 1. Names: who runs the tool day to day, and who approves payments.
 2. Answered 14 Dec: £20 on the first box, 5% of each later box, for all three kinds.
-3. The single first-box discount on every promoter's code.
+3. Answered 14 Dec: 20% off the first box as standard; it can vary by promoter.
 4. Existing partner codes at other amounts (RADIOHP15, ABCFAIR20 and others): moved to the single discount, or left as they are.
 5. A real influencer and a real door-to-door promoter for the worked examples, or confirm LOUISBOX and the door-to-door code.
 
