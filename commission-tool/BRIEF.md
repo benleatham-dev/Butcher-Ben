@@ -27,7 +27,8 @@ Tags: [Ben] Ben said so. [Site] read from Shopify, Recharge, Cloudflare or Xero.
   - Built for 100 or more promoters from the start: promoters apply through a form and Butcher Ben approves them, their link, code and QR are made automatically, and the monthly run handles everyone in one go. [Suggested]
 - Two office roles, kept apart. One person runs it day to day: approves new promoters, answers their questions, prepares the monthly run. A different person approves the payments. [Ben, 14 Dec]
   - Names for each role: not yet given.
-- Devices and sign-in: not yet asked.
+- Promoters use their phone and sign in with a link sent to their email, with no password. [Ben, 14 Dec]
+- Office staff use a computer, inside admin-hub, with the sign-in they already have. [Ben, 14 Dec]
 
 ## 3. How it is done today
 

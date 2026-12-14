@@ -7,3 +7,4 @@
 | 14 Dec 2026 | The tool is judged to work when the figures match a hand check and the Xero bills for two months running, promoters stop asking what they are owed, and the monthly run takes under an hour | Ben: "1 and 2" |
 | 14 Dec 2026 | First version covers influencers, partners and events, and door-to-door promoters. Customer refer-a-friend stays separate | Ben: "1,2,3" |
 | 14 Dec 2026 | Two office roles kept apart: one prepares the monthly run, a different person approves the payments | Ben: "1". With many promoters, the person preparing the run should not release the money |
+| 14 Dec 2026 | Promoters sign in on their phone with an emailed link, no password. Office side sits inside admin-hub | Ben: "1". No passwords to reset or have stolen with 100 or more outside logins |
