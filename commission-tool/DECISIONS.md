@@ -31,3 +31,5 @@
 | 14 Dec 2026 | Ben adds the "change customers" permission to the Hub's Shopify app when tool 7 (customer tag) is reached, with instructions from Claude | Ben: "1". Widening the app's access stays with the store's owner |
 | 14 Dec 2026 | Own-order check uses email and delivery address only, at the moment the order is read; only the flag is kept; each promoter's address is held | Ben: "1". Corrects the brief: Shopify does not let cards be compared, and the Hub keeps no customer details |
 | 14 Dec 2026 | Stage 1 goes to the live Hub one page at a time, each published only after Ben's sign-off. Stages 2 and 3 are tried on the test Hub first, stage 2 with Xero's demo company | Ben: "1". Tracking cannot pay anyone; bills and outside logins should not be tested on the real thing |
+| 14 Dec 2026 | Plan agreed | Ben: "ok", read back to him as agreeing the plan and not corrected |
+| 14 Dec 2026 | No changes to working code or live systems (the Hub, the shop theme, the QR doorway, Shopify, Cloudflare, Xero) until Ben says to build. The records and the mock-ups carry on | Ben: "dont make any actual changes to the codebase", then "1" when asked what that covers |

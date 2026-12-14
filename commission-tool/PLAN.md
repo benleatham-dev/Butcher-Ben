@@ -1,6 +1,8 @@
 # Plan: promoter commission tool
 
-Status: shown to Ben, 14 December 2026. The five decisions in section 7 are made. The plan as a whole is not yet agreed.
+Status: agreed by Ben, 14 December 2026, with the five decisions in section 7.
+
+Standing instruction from Ben, 14 Dec: no changes to working code or live systems (the Hub, the shop theme, the QR doorway, Shopify, Cloudflare, Xero) until he says to build. Records and mock-ups carry on.
 
 Built from the approved brief (`BRIEF.md`) and from reading the Admin Hub's code and rules.
 
