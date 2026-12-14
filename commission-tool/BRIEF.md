@@ -1,0 +1,68 @@
+# Brief: promoter commission tool
+
+Status: draft, not approved. Started 14 December 2026.
+
+Tags: [Ben] Ben said so. [Site] read from Shopify, Recharge, Cloudflare or Xero. [Suggested] Claude's idea, not agreed. [Assumed] gap filled to keep going.
+
+## 1. Purpose
+
+- Track the sales each influencer or promoter brings in through their own link or QR code. [Ben]
+- Pay commission on the first box, and then on every later box the same customer buys, because Butcher Ben is a subscription business. [Ben]
+- Mark the customer as belonging to that promoter for good, so later boxes are credited without the customer using the link again. [Ben]
+- Hold the figures somewhere like Cloudflare, read from Shopify through a custom app. [Ben]
+- Once a month someone processes what is owed, ideally through the bank or Xero. [Ben]
+- How Ben will know it works: not yet asked.
+
+## 2. People
+
+Not yet asked.
+
+## 3. How it is done today
+
+Not yet asked. What the store shows: [Site]
+
+- Discount codes that look like they belong to promoters or partners already exist: RADIOHP15 (12 uses), SCRATCH15 (15), ABCFAIR20 (2), LOUISBOX (1), XEINADIN15 (1), MYFOODY15 (0). All are set to apply to the first box only.
+- No affiliate app is installed as far as can be seen, and nothing records commission owed.
+
+## 4. Data
+
+What already exists and can be reused: [Site]
+
+- `go.butcherben.co.uk`: QR and short link doorway (Cloudflare worker `bb-qr-leaflets`). It redirects to the site, adds tracking tags and sets a 7 day cookie.
+- `bb-track.js` in the theme saves those tags onto the basket and the order.
+- Orders are tagged with source (`src:qr`, `src:social`, `src:referral`, `src:doorstep` and others) and campaign (`cmp:polaroid`, `cmp:radio-hp-co-uk` and others).
+- Customers are tagged with how they were first won (`acq:qr`, `acq:social`, `acq:referral` and others).
+- Recharge tags orders `Subscription First Order` and `Subscription Recurring Order`, and each order carries the Recharge charge and subscription numbers.
+- Cloudflare already runs `admin-hub` with its own databases, and `bb-recharge-automations`.
+- Xero organisation: Eat Telfit.
+
+Still to ask: what is recorded about each promoter, what counts as the master copy, three real examples.
+
+## 5. Rules
+
+Not yet asked. Points to settle:
+
+- Commission on the first box and on later boxes: fixed amount or percentage, and of what (before or after discount, with or without delivery).
+- Whether later-box commission runs for ever or stops after a set number of boxes or months.
+- Refunds, cancelled boxes and replaced cuts.
+- A customer who arrives through two promoters.
+- One-off orders (Christmas shop) as well as boxes, or boxes only.
+- A promoter buying through their own link.
+
+## 9. Connections
+
+- Shopify: read orders and customers, write the promoter tag on the customer. [Ben]
+- Recharge: later boxes are raised by Recharge, not through the promoter's link. [Site]
+- Xero: see the two points raised below.
+
+## 10. Scope, 11. Testing
+
+Not yet asked.
+
+## Points raised by Claude, not yet decided
+
+1. Xero Payroll is for employees paid through PAYE. Self-employed promoters are paid as suppliers: a bill in Xero for each promoter each month, paid in one batch. Putting them through payroll would treat them as staff for tax. Door-to-door promoters may be different if they work set hours for Butcher Ben. To confirm with the accountant. [Suggested]
+2. Xero cannot send money from the bank on its own. It can hold the monthly bills and produce one batch payment for someone to approve at the bank. A person approving the payment each month is a sensible check on any tool that pays people. [Suggested]
+3. A custom app is made in the store's own admin, not installed from the Shopify App Store. [Suggested]
+4. Ready-made affiliate apps (UpPromote, Refersion and others) already pay commission on Recharge renewals. Building our own is reasonable given what is already in place, but it should be a choice, not a default. [Suggested]
+5. Paid promotion has to be labelled as an ad by the influencer (ASA and CMA rules). Worth putting in the promoter terms. [Suggested]
