@@ -37,6 +37,8 @@ Tags: [Ben] Ben said so. [Site] read from Shopify, Recharge, Cloudflare or Xero.
   - Past sales can only be credited where the order carries that promoter's own code or link. Anyone promised commission early needs their own code or link from that day. [Suggested]
 - How many promoters now, and expected in six months: not yet answered.
 
+- Confirmed by Ben, 14 Dec: when a partner or promoter comes on board, someone makes a discount code for them by hand in Shopify. The code gives the customer money off their first box. Nobody is paid commission, nothing records what a promoter has brought in beyond the code's use count, and there is no list of promoters. [Ben]
+
 What the store shows: [Site]
 
 - Discount codes that look like they belong to promoters or partners already exist: RADIOHP15 (12 uses), SCRATCH15 (15), ABCFAIR20 (2), LOUISBOX (1), XEINADIN15 (1), MYFOODY15 (0). All are set to apply to the first box only.
