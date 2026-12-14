@@ -1,6 +1,6 @@
 # Page 1 of 18: Promoters
 
-Status: sketch agreed by Ben, 14 December 2026 ("1"). Mock-up being made. No build.
+Status: sketch agreed by Ben, 14 December 2026 ("1"). Mock-up made 14 December 2026 and waiting for Ben's sign-off. No build.
 
 Template: T1 List with side panel, drawn as a Table. [Rule 0, 12; agreed with the plan]
 
@@ -90,3 +90,34 @@ The Add promoter form opens in the same side panel: Kind; Name; Email; Phone; Ad
    - Touches: Settings (standard rates and discount levels, page 2), the links, codes and QR tool (tool 3), Doorstep's list of reps, the Promoter record (page 4).
    - New words to agree for the words list: Promoter; kinds Influencer, Partner, Door-to-door; statuses Active, Paused, Ended; First box, Later box. [Suggested]
    - Sign-off: Ben signs off the mock-up. [Suggested]
+
+## Mock-up, made 14 Dec, not yet signed off
+
+Where: https://claude.ai/artifact/NDGoUNyBqYkjegX48ZxNTg (Design canvas "Promoter commission tool: mock-ups", version 1797265415-ed4b). Drawn with the real Butcher Ben Internal UI components.
+
+Six screens, each with a note beside it saying what it shows and what each button does:
+
+1. 1a The list.
+2. 1b A promoter opened from the list (side panel).
+3. 1c Add promoter (influencer or partner).
+4. 1d Add promoter: door-to-door.
+5. 1e End a promoter (the question the Hub asks first).
+6. 1f The first day, with no promoters yet.
+
+Sample data: every name and figure is made up. Radio HP and ABC Fair are real partners with real older codes (RADIOHP15, ABCFAIR20), but their figures are made up too.
+
+Checked: each of the six screens was drawn in the artifact viewer at 1440 wide and looked at. All eight columns fit with no sideways scrolling, and no errors were reported. Not checked: any real data, because nothing is connected.
+
+Different from the agreed sketch:
+
+- Status is the last column, not the third. [Rule: status sits in its own column, last]
+- A first tab, All promoters, is added before Active, and the list opens on it. [Rule: the first saved view is "All <things>"]
+- The date button reads "Month to date", not "This month". [Rule: the design system's own wording]
+- The row menu also has Open, and a paused promoter shows Start again in place of Pause. [Suggested]
+
+Assumed or suggested in the mock-up, for Ben to confirm:
+
+- A door-to-door promoter gets no new code or link. They keep the single-use D2D codes they hold in Doorstep. [Assumed]
+- Paused means: new customers are not credited, later boxes from customers already brought in still earn, and it can be reversed with Start again. [Suggested]
+- Ending offers two choices: leaving (keeps earning until each customer's 12 months are up) or broke the terms (all commission stops today). [Ben, from the brief] The mock-up does not say whether commission already owed is still paid when someone is ended for breaking the terms. [Open]
+- The Hub cannot remove a code from Shopify under the rule agreed on 14 Dec, so a paused or ended promoter's code still gives the discount until it is removed by hand. [Open]
