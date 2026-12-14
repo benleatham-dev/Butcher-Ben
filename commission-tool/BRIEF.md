@@ -121,7 +121,15 @@ How commission is worked out: [Ben, 14 Dec]
 
 - Shopify: read orders and customers, write the promoter tag on the customer. [Ben]
 - Recharge: later boxes are raised by Recharge, not through the promoter's link. [Site]
-- Xero: see the two points raised below.
+- Xero and the monthly payment: [Ben, 14 Dec]
+  1. On the 1st of each month the tool works out what every promoter is owed for the month before.
+  2. The person who runs the tool checks the list, deals with any flagged orders and submits it.
+  3. The approver reviews it in the tool and approves it.
+  4. The tool creates one bill per promoter in Xero, with a statement of their sales attached.
+  5. The approver pays those bills from Xero as one batch, through the bank.
+  6. When Xero shows a bill as paid, the tool marks that commission as paid and the promoter sees it in their login.
+- Promoters do not send invoices; the tool produces their statement. A VAT-registered promoter needs a short written agreement for this. For the accountant. [Suggested]
+- Which bank suppliers are paid from: not yet given. It decides how step 5 works.
 
 ## 10. Scope, 11. Testing
 
