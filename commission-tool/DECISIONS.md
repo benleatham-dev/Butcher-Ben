@@ -9,3 +9,4 @@
 | 14 Dec 2026 | Two office roles kept apart: one prepares the monthly run, a different person approves the payments | Ben: "1". With many promoters, the person preparing the run should not release the money |
 | 14 Dec 2026 | Promoters sign in on their phone with an emailed link, no password. Office side sits inside admin-hub | Ben: "1". No passwords to reset or have stolen with 100 or more outside logins |
 | 14 Dec 2026 | A sale is linked to a promoter by their personal link or QR, or their personal code. Either counts; the code wins if they differ | Ben: "1". Links are often lost between devices and browsers; a typed code is deliberate |
+| 14 Dec 2026 | Promoters enter their own bank details; the tool passes them to Xero and keeps only the last four digits; changes need the payment approver's yes | Ben: "1". No typing of sort codes at 100 or more promoters, and the tool's database never holds full bank details |

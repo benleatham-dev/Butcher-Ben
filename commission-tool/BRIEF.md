@@ -61,7 +61,12 @@ How a sale is linked to a promoter: [Ben, 14 Dec]
 - Each promoter has a personal link or QR, and a personal code. Either one counts.
 - If an order has a link from one promoter and a code from another, the code wins, because the customer typed it on purpose.
 
-Still to ask: what is recorded about each promoter, how long a link lasts, what counts as the master copy, three real examples.
+What is held about each promoter: [Ben, 14 Dec]
+
+- Name, email, phone, kind of promoter, start date, commission rate, their link, code and QR, and whether they are active, paused or ended.
+- Bank details: the promoter enters them in their login. The tool passes them straight to Xero and keeps only the last four digits. Any later change waits for the payment approver to say yes before it is used.
+
+Still to ask: how long a link lasts, what counts as the master copy, three real examples.
 
 ## 5. Rules
 
