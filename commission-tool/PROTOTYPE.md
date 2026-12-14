@@ -73,3 +73,10 @@ Checked in the artifact viewer run inside this session, from the same files that
 - On a payment run, stages completed in the prototype showed no date. They now show today's date.
 - The Applications tab said "2 of 10 promoters". It now says "2 applications waiting".
 - The promoter's link wrapped in the middle of a word on My link, code and QR. The card is now wider.
+
+## Changes after Ben's first look, 14 December
+
+1. My sales now shows two estimates in place of "New customers" and "Customers still earning": "Each month, about" and "Next 12 months, about", with a line under them saying they are estimates and what moves them. For the sample promoter (6 customers) they come to £44 and £479, checked by hand.
+2. Bank details now show on the office side: a line in the promoter's details, a warning on a payment run when someone due a payment has none (Fell Runner Fuel in the sample), and a note on the Add promoter form saying where bank details come from.
+3. All eight journeys were clicked through again afterwards, with no errors.
+
