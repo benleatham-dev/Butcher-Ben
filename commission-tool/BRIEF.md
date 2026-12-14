@@ -151,7 +151,7 @@ The test of success is in section 1. Who tests and with what data is asked page 
 Marked [Suggested] or [Assumed] where they appear above; all now agreed.
 
 1. The promoter side only ever shows a promoter their own figures. (Section 1)
-2. "We may promise commission" read as: nothing is firmly promised yet. Each promoter has a commission start date, and sales before the tool went live can be counted where the order carries that promoter's own code or link. (Section 3)
+2. "We may promise commission" read as: nothing is firmly promised yet. Each promoter has a commission start date, and sales before the tool went live can be counted where the order carries that promoter's own code or link. (Section 3) Changed 14 Dec with page 1: no start date; earlier sales are counted only by a one-off count the office asks for.
 3. Built for 100 or more promoters from the start: an application form, automatic link, code and QR, and one monthly run for everyone. Today's number taken as a handful. (Section 2)
 4. Door-to-door promoters are tracked like the others, with how they are paid (supplier bill or payroll) set per promoter. (Section 2)
 5. Promoters agree to written terms when they join. The terms say paid promotion must be labelled as an ad (ASA and CMA rules). Butcher Ben supplies the wording; the tool records who agreed and when.
