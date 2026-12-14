@@ -25,3 +25,4 @@
 | 14 Dec 2026 | Built in three stages: tracking, then paying, then the promoter side (application form and login) | Ben: "1". A sale not recorded when it happens cannot be credited later; the outside-facing part needs the most care |
 | 14 Dec 2026 | Timing: all three stages as soon as possible, in order. Stage 1 live before any promoter is promised commission | Ben: "1. But all asap really" |
 | 14 Dec 2026 | Brief approved, including all seven suggestions. Rates, the code discount, role names, existing partner codes and the real examples stay open until the first page is designed; the bank and the accountant's answers until stage 2 | Ben: "1" |
+| 14 Dec 2026 | Plan written from the approved brief and the Admin Hub's code and rules; shown to Ben, not yet agreed | Brief approved; five decisions listed in the plan need Ben's answer before building |
