@@ -20,3 +20,24 @@ Not yet checked
 ## 14 Dec 2026: slice 1 signed off
 
 - Ben opened the published page, allowed it to read Shopify, and confirmed the numbers. The real read through Ben's connection is now checked.
+
+## 14 Dec 2026: item 2 mock-up (Delivery days page)
+
+Added
+- `app/days-model.js`: the figures for the page from one Order read: bars for today and the next 20 days, still to send, busiest day, needs attention, no day set, products to pack, parcel totals.
+- `app/days-page.js`: the Delivery days page (T5 Dashboard with a section for the picked day, as agreed in the intent note).
+- `app/shared.js` and `app/app.js`: one read of Shopify shared by both pages, the sidebar, and the problem messages.
+
+Changed
+- `app/check-page.js`: no change to what it shows. It now uses the shared read, so both pages read Shopify once between them.
+- `app/index.html`: loads the new files. The live published page has not been changed; it still shows only the Order read check until the mock-up is signed off.
+
+Published
+- Private page "Delivery days: mock-up", using orders saved from Shopify at 13:40 on 14 Dec. It does not read Shopify.
+
+Checked
+- Figures against the signed-off check page: 132 still to send; Thu 17 Dec 17 orders, 82 packs, 85.1 kg; busiest sending day Tue 22 Dec with 58, busiest arrival day Wed 23 Dec with 57.
+- In a browser: the switch, clicking figures, the side panel, the three tabs, a 400 px screen, and with a stand-in for Shopify: Shopify down on first open, down on Refresh (last read kept), permission declined. The check page's earlier tests, run again: all pass.
+
+Known limit
+- Below about 1440 px wide, the order lists scroll sideways to reach the Notes column.

@@ -1,66 +1,14 @@
 /* Order read check
    A plain screen for checking what the Order read gets from Shopify.
-   The Delivery days page will replace it. */
+   Signed off by Ben on 14 Dec 2026 as item 1. Kept as the second page in the sidebar. */
 (function () {
   "use strict";
 
   var React = window.React;
-  var ReactDOM = window.ReactDOM;
   var BB = window.BBInternal;
   var OR = window.BBOrderRead;
+  var D = window.BBDelivery;
   var h = React.createElement;
-
-  var SHOPIFY_ORDER_URL = "https://admin.shopify.com/store/xnvvpu-qe/orders/";
-
-  /* ---------- Words ---------- */
-
-  function clock(ms) {
-    return new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hour12: false })
-      .format(new Date(ms));
-  }
-
-  // "14:02", or "14:02 on Mon 14 Dec" when it was not today.
-  function when(ms, today) {
-    var day = OR.londonDay(new Date(ms));
-    return clock(ms) + (day === today ? "" : " on " + OR.dayLabel(day, today));
-  }
-
-  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
-
-  var NOT_CONNECTED = ["server_not_connected", "selection_required", "server_not_found"];
-  var NOT_ALLOWED = ["not_in_manifest", "blocked_by_policy", "approval_required", "consent_required",
-    "not_granted", "capability_disabled", "capability_removed", "held_export"];
-  var NO_ANSWER = ["server_unavailable", "upstream_error", "rate_limited", "cancelled"];
-  // After these, orders already on screen are cleared: this page may no longer be allowed to show them.
-  var CLEAR_AFTER = ["needs_reauth"].concat(NOT_CONNECTED, NOT_ALLOWED, ["no_connection", "user_changed"]);
-
-  function explain(error) {
-    var code = error.code;
-    if (code === "no_connection") {
-      return { title: "This page can't read Shopify from here",
-        body: "Open it in Claude, signed in as someone who has the Shopify connector." };
-    }
-    if (code === "needs_reauth") {
-      return { title: "Shopify needs reconnecting",
-        body: "In Claude, open Settings, then Connectors, and reconnect Shopify. Then press Try again." };
-    }
-    if (NOT_CONNECTED.indexOf(code) >= 0) {
-      return { title: "Shopify is not connected",
-        body: "In Claude, open Settings, then Connectors, and connect Shopify. If more than one Shopify is listed, choose the Butcher Ben store. Then press Try again." };
-    }
-    if (NOT_ALLOWED.indexOf(code) >= 0) {
-      return { title: "This page is not allowed to read Shopify",
-        body: (code === "held_export" && error.message) ? error.message :
-          "Claude asks for permission the first time the page reads Shopify. Press Try again and choose Allow." };
-    }
-    if (NO_ANSWER.indexOf(code) >= 0) {
-      return { title: "Shopify did not answer", body: "Press Try again in a minute." };
-    }
-    return { title: "Shopify refused the read",
-      body: (error.message ? "Shopify said: “" + error.message + "”. " : "") + "Pass this message to Claude so the page can be fixed." };
-  }
-
-  /* ---------- Small pieces ---------- */
 
   function OrderLinks(props) {
     var items = props.items; // [{order, note}]
@@ -68,10 +16,7 @@
     var parts = [];
     items.forEach(function (item, i) {
       if (i) parts.push(", ");
-      var o = item.order;
-      parts.push(o.id
-        ? h("a", { key: o.number, className: "bb-link", href: SHOPIFY_ORDER_URL + o.id, target: "_blank", rel: "noopener" }, o.number)
-        : h("span", { key: o.number }, o.number));
+      parts.push(h(D.OrderLink, { key: item.order.number, order: item.order }));
       if (item.note) parts.push(" (" + item.note + ")");
     });
     return h("span", null, parts);
@@ -87,46 +32,10 @@
     return notes.join(", ");
   }
 
-  /* ---------- The page ---------- */
-
-  var mcpPromise = null;
-  function getMcp() {
-    if (!mcpPromise) {
-      mcpPromise = (window.claude && typeof window.claude.use === "function")
-        ? Promise.resolve(window.claude.use("mcp")).catch(function () { return null; })
-        : Promise.resolve(null);
-    }
-    return mcpPromise;
-  }
-
-  function App() {
+  function CheckPage(props) {
+    var state = props.state, load = props.load;
     var modeState = React.useState("send");
     var mode = modeState[0], setMode = modeState[1];
-    var st = React.useState({ reading: true, read: null, readAt: null, error: null, failedAt: null });
-    var state = st[0], setState = st[1];
-    var busy = React.useRef(false);
-
-    var load = React.useCallback(function (refresh) {
-      if (busy.current) return;
-      busy.current = true;
-      setState(function (s) { return Object.assign({}, s, { reading: true }); });
-      getMcp()
-        .then(function (mcp) { return OR.read(mcp, { refresh: refresh }); })
-        .catch(function (e) { return { ok: false, error: { code: "upstream_error", message: (e && e.message) || "" }, read: null, readAt: null }; })
-        .then(function (result) {
-          busy.current = false;
-          setState(function (prev) {
-            if (result.ok) return { reading: false, read: result.read, readAt: result.readAt, error: null, failedAt: null };
-            if (result.error.code === "user_changed") return { reading: false, read: null, readAt: null, error: null, failedAt: null };
-            var keepOld = CLEAR_AFTER.indexOf(result.error.code) < 0;
-            var read = result.read || (keepOld ? prev.read : null);
-            var readAt = result.read ? result.readAt : (keepOld ? prev.readAt : null);
-            return { reading: false, read: read, readAt: readAt, error: result.error, failedAt: Date.now() };
-          });
-        });
-    }, []);
-
-    React.useEffect(function () { load(false); }, [load]);
 
     var read = state.read;
     var today = read ? read.today : OR.londonDay(new Date());
@@ -134,34 +43,11 @@
     var dayWord = mode === "arrive" ? "Arrival day" : "Sending day";
     var dayWordLower = mode === "arrive" ? "arrival day" : "sending day";
 
-    /* Header */
-    var description;
-    if (state.reading && !read) description = "Reading orders from Shopify…";
-    else if (read) {
-      description = "Read from Shopify at " + when(state.readAt, today) + " · " + plural(view.shown.length, "order", "orders") +
-        (state.reading ? " · reading again…" : "");
-    } else description = "No orders read";
-
     var header = h(BB.PageHeader, {
       title: "Order read check",
-      description: description,
-      secondaryActions: [{
-        label: "Refresh", icon: "refresh",
-        onClick: function () { load(true); },
-        disabled: state.reading, disabledReason: "Reading from Shopify now"
-      }]
+      description: D.headerDescription(state, view ? D.plural(view.shown.length, "order", "orders") : null),
+      secondaryActions: [D.refreshAction(state, load)]
     });
-
-    /* Problem message */
-    var alert = null;
-    if (state.error) {
-      var words = explain(state.error);
-      var tryAgain = h(BB.Button, { variant: "secondary", size: "sm", loading: state.reading, onClick: function () { load(true); } }, "Try again");
-      alert = read
-        ? h(BB.Alert, { tone: "warning", title: words.title + " at " + clock(state.failedAt), action: tryAgain },
-            "Showing the last read, from " + when(state.readAt, today) + ". Orders placed or sent since then are not included. " + words.body)
-        : h(BB.Alert, { tone: "danger", title: words.title, action: tryAgain }, words.body);
-    }
 
     var body = null;
     if (read || state.reading) {
@@ -274,7 +160,7 @@
 
       var leftOut = read
         ? h("p", { className: "bb-tone-text-neutral", style: { margin: 0 } },
-            plural(read.ordersRead, "order", "orders") + " read from Shopify. Left out: " +
+            D.plural(read.ordersRead, "order", "orders") + " read from Shopify. Left out: " +
             read.leftOut.cancelled + " cancelled, " + read.leftOut.test + " test, " +
             read.leftOut.nothingToSend + " with nothing to send, " +
             view.sentEarlier + " sent with " + (mode === "arrive" ? "an arrival day" : "a sending day") + " before " +
@@ -291,11 +177,9 @@
         ordersCard, lookCard, packCard, leftOut);
     }
 
-    return h(BB.AppShell, {
-      appName: "Delivery days",
-      nav: [{ label: "Order read check", icon: "truck", active: true }]
-    }, header, h("div", { className: "bb-stack-sm" }, alert, body));
+    return h(React.Fragment, null, header,
+      h("div", { className: "bb-stack-sm" }, h(D.MockNote), h(D.ProblemAlert, { state: state, load: load }), body));
   }
 
-  ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+  window.BBCheckPage = CheckPage;
 })();
