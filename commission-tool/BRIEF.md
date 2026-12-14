@@ -85,9 +85,15 @@ Real examples to test the design against: [Ben, 14 Dec]
 
 ## 5. Rules
 
-Not yet asked. Points to settle:
+How commission is worked out: [Ben, 14 Dec]
 
-- Commission on the first box and on later boxes: fixed amount or percentage, and of what (before or after discount, with or without delivery).
+- The first box and later boxes each have their own rate, which can be a fixed amount or a percentage.
+- Rates are set per promoter. Each kind of promoter has a standard rate, which a new promoter gets unless it is changed.
+- The actual rates: not yet given.
+
+Points still to settle:
+
+- What a percentage is taken of (before or after discount, with or without delivery).
 - Whether later-box commission runs for ever or stops after a set number of boxes or months.
 - Refunds, cancelled boxes and replaced cuts.
 - A customer who arrives through two promoters.
