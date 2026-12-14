@@ -22,7 +22,12 @@ Not yet asked.
 
 ## 3. How it is done today
 
-Not yet asked. What the store shows: [Site]
+- No commission has been firmly promised yet, but it may be promised to some promoters, possibly before the tool is live. [Ben, 14 Dec; Claude's reading of "we may promise commission", to be confirmed]
+  - So each promoter needs a start date for commission, and the tool must be able to count sales made before it went live. [Suggested]
+  - Past sales can only be credited where the order carries that promoter's own code or link. Anyone promised commission early needs their own code or link from that day. [Suggested]
+- How many promoters now, and expected in six months: not yet answered.
+
+What the store shows: [Site]
 
 - Discount codes that look like they belong to promoters or partners already exist: RADIOHP15 (12 uses), SCRATCH15 (15), ABCFAIR20 (2), LOUISBOX (1), XEINADIN15 (1), MYFOODY15 (0). All are set to apply to the first box only.
 - No affiliate app is installed as far as can be seen, and nothing records commission owed.
