@@ -14,7 +14,9 @@ Tags: [Ben] Ben said so. [Site] read from Shopify, Recharge, Cloudflare or Xero.
 - Built as our own tool on Cloudflare, not a ready-made affiliate app. [Ben, 14 Dec]
 - Promoters get their own login to see their sales and what they are owed. [Ben, 14 Dec]
   - This makes it a tool with two sides: the office side for Butcher Ben staff, and a promoter side open to people outside the business. The promoter side must only ever show a promoter their own figures, and never customer names, emails or addresses. [Suggested]
-- How Ben will know it works: not yet asked.
+- How Ben will know it works: [Ben, 14 Dec]
+  1. For two months running, a hand check of each promoter's orders in Shopify matches the tool's total, the Xero bill matches to the penny, and the promoter sees the same figure in their login.
+  2. Promoters stop asking what they are owed, and the monthly payment run takes under an hour.
 
 ## 2. People
 
