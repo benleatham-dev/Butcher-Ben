@@ -23,3 +23,4 @@
 | 14 Dec 2026 | Monthly payment: tool works out what is owed on the 1st, the runner submits, the approver approves in the tool, the tool creates one Xero bill per promoter, the approver pays them as a batch, and the tool marks them paid when Xero does | Ben: "1". Approval happens where the sales behind each figure can be seen |
 | 14 Dec 2026 | Four promoter emails sent by the tool from promoters@butcherben.co.uk, kept out of Klaviyo | Ben: "1", no other address named. Promoters are suppliers, not customers on a marketing list |
 | 14 Dec 2026 | Built in three stages: tracking, then paying, then the promoter side (application form and login) | Ben: "1". A sale not recorded when it happens cannot be credited later; the outside-facing part needs the most care |
+| 14 Dec 2026 | Timing: all three stages as soon as possible, in order. Stage 1 live before any promoter is promised commission | Ben: "1. But all asap really" |

@@ -1,6 +1,6 @@
 # Brief: promoter commission tool
 
-Status: draft, not approved. Started 14 December 2026.
+Status: complete and shown to Ben for approval, 14 December 2026. Not yet approved.
 
 Tags: [Ben] Ben said so. [Site] read from Shopify, Recharge, Cloudflare or Xero. [Suggested] Claude's idea, not agreed. [Assumed] gap filled to keep going.
 
@@ -35,8 +35,6 @@ Tags: [Ben] Ben said so. [Site] read from Shopify, Recharge, Cloudflare or Xero.
 - No commission has been firmly promised yet, but it may be promised to some promoters, possibly before the tool is live. [Ben, 14 Dec; Claude's reading of "we may promise commission", to be confirmed]
   - So each promoter needs a start date for commission, and the tool must be able to count sales made before it went live. [Suggested]
   - Past sales can only be credited where the order carries that promoter's own code or link. Anyone promised commission early needs their own code or link from that day. [Suggested]
-- How many promoters now, and expected in six months: not yet answered.
-
 - Confirmed by Ben, 14 Dec: when a partner or promoter comes on board, someone makes a discount code for them by hand in Shopify. The code gives the customer money off their first box. Nobody is paid commission, nothing records what a promoter has brought in beyond the code's use count, and there is no list of promoters. [Ben]
 
 What the store shows: [Site]
@@ -142,16 +140,35 @@ Three stages, in this order: [Ben, 14 Dec]
 
 Left out of all three stages: commission on one-off orders, bonus tiers for top promoters, payments sent to the bank without a person approving them, customer refer-a-friend. [Ben, 14 Dec]
 
-Timing: not yet asked.
+Timing: all of it as soon as possible. Stage 1 goes live as soon as it is signed off, and before any promoter is promised commission. Stage 2 is ready before the first month end after that. Stage 3 follows. [Ben, 14 Dec]
 
 ## 11. Testing
 
 The test of success is in section 1. Who tests and with what data is asked page by page.
 
-## Points raised by Claude, not yet decided
+## Suggestions for Ben to accept or change
 
-1. Xero Payroll is for employees paid through PAYE. Self-employed promoters are paid as suppliers: a bill in Xero for each promoter each month, paid in one batch. Putting them through payroll would treat them as staff for tax. Door-to-door promoters may be different if they work set hours for Butcher Ben. To confirm with the accountant. [Suggested]
-2. Xero cannot send money from the bank on its own. It can hold the monthly bills and produce one batch payment for someone to approve at the bank. A person approving the payment each month is a sensible check on any tool that pays people. [Suggested]
-3. A custom app is made in the store's own admin, not installed from the Shopify App Store. [Suggested]
-4. Decided 14 Dec: build our own, with a promoter login. See section 1.
-5. Paid promotion has to be labelled as an ad by the influencer (ASA and CMA rules). Worth putting in the promoter terms. [Suggested]
+None of these has been agreed yet. Each is also marked [Suggested] or [Assumed] where it appears above.
+
+1. The promoter side only ever shows a promoter their own figures. (Section 1)
+2. "We may promise commission" read as: nothing is firmly promised yet. Each promoter has a commission start date, and sales before the tool went live can be counted where the order carries that promoter's own code or link. (Section 3)
+3. Built for 100 or more promoters from the start: an application form, automatic link, code and QR, and one monthly run for everyone. Today's number taken as a handful. (Section 2)
+4. Door-to-door promoters are tracked like the others, with how they are paid (supplier bill or payroll) set per promoter. (Section 2)
+5. Promoters agree to written terms when they join. The terms say paid promotion must be labelled as an ad (ASA and CMA rules). Butcher Ben supplies the wording; the tool records who agreed and when.
+6. The tool connects to Shopify through a new custom app made in the store's own admin, with only the permissions it needs: read orders, read and tag customers, create discount codes.
+7. Xero holds the bills and the batch payment; a person approves the payment at the bank. Xero Payroll is not used for self-employed promoters.
+
+## Answers still needed
+
+Before the first page is designed:
+
+1. Names: who runs the tool day to day, and who approves payments.
+2. The standard rates for each kind of promoter: first box and later boxes.
+3. The single first-box discount on every promoter's code.
+4. Existing partner codes at other amounts (RADIOHP15, ABCFAIR20 and others): moved to the single discount, or left as they are.
+5. A real influencer and a real door-to-door promoter for the worked examples, or confirm LOUISBOX and the door-to-door code.
+
+Before stage 2 (paying):
+
+6. Which bank suppliers are paid from.
+7. From the accountant: how door-to-door promoters are paid; the agreement for VAT-registered promoters; which Xero account the commission bills go to.
