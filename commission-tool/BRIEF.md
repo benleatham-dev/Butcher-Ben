@@ -20,7 +20,10 @@ Tags: [Ben] Ben said so. [Site] read from Shopify, Recharge, Cloudflare or Xero.
 
 ## 2. People
 
-Not yet asked.
+- Three kinds of promoter in the first version: influencers and content creators; partners and events (a radio station, a fair, a farm shop); door-to-door promoters. [Ben, 14 Dec]
+- Existing customers recommending a friend stay outside this tool, on the £25 refer-a-friend offer. [Suggested, accepted by Ben not choosing it]
+- Door-to-door promoters: the tool tracks their sales and commission the same way as the others. How they are paid (supplier bill or payroll) is set per promoter, and waits on the accountant. [Suggested]
+- How many promoters, who runs the tool, who approves payments, devices: not yet asked.
 
 ## 3. How it is done today
 
