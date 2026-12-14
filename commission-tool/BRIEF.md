@@ -94,11 +94,12 @@ How commission is worked out: [Ben, 14 Dec]
 
 - Only people who have never ordered from Butcher Ben before can be linked to a promoter. If an existing customer uses a promoter's link or code, the promoter earns nothing and the customer is not linked. [Ben, 14 Dec]
 
+- Commission is earned on boxes only. A one-off order through a promoter's link or code still links that new customer to the promoter, so the promoter earns if the customer starts a box later. The 12 months count from the first box, not the one-off order. [Ben, 14 Dec]
+
 Points still to settle:
 
 - What a percentage is taken of (before or after discount, with or without delivery).
 - Refunds, cancelled boxes and replaced cuts.
-- One-off orders (Christmas shop) as well as boxes, or boxes only.
 - A promoter buying through their own link.
 
 ## 9. Connections
