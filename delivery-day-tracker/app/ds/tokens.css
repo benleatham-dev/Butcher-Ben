@@ -1,0 +1,259 @@
+/* Butcher Ben Internal UI — generated from tokens.json */
+:root, [data-theme="light"] {
+  --bg: #fcfaf5; /* Page background. Off-white in light, so white cards stand out with their soft shadow. */
+  --surface: #ffffff; /* Cards, tables, dialogs, form fields. The main reading surface. */
+  --surface-hover: #f6f8f4; /* Row and card hover tint. */
+  --surface-sunken: #f4f4f3; /* Total rows and inset areas only. */
+  --ink: #1c1d1f; /* Body text and headings on bg, surface, surface-hover and surface-sunken. */
+  --ink-muted: #5f636a; /* Labels, captions and table meta on bg, surface and surface-sunken. */
+  --line: #dcdee2; /* Dividers between rows and sections, and card borders. Decorative only; never the only edge of a control. */
+  --line-strong: #8a8e96; /* Borders of inputs, checkboxes and outline buttons: at least 3:1 on bg and surface. */
+  --primary: #4a7c2a; /* Pasture Green. Primary button fill, checked controls, active tab underline. One primary action per view. */
+  --primary-hover: #3d6622; /* Primary button hover and pressed fill. */
+  --on-primary: #ffffff; /* Text and icons on primary and primary-hover. */
+  --primary-soft: #e6eedd; /* Selected row tint, active nav background in light content areas. */
+  --link: #3d6622; /* Links and text buttons on bg, surface, surface-hover and surface-sunken. */
+  --accent: #a0714f; /* Copper. Non-text marks only: the active sidebar indicator, small rules. Fails as small text in light. */
+  --accent-ink: #8a5f40; /* Copper text, sparingly: an eyebrow above a page title, on bg and surface. */
+  --success: #1f4d0e; /* Success text and icons on surface and success-soft. Always paired with a word. */
+  --success-soft: #cde5ba; /* Success pill and banner background. */
+  --warning: #6a4100; /* Warning text and icons on surface and warning-soft. Darker than the brand's #B07C2A so it reads as text. */
+  --warning-soft: #f7dba0; /* Warning pill and banner background. */
+  --danger: #8c1d0e; /* Danger text, icons and the destructive button fill, on surface and danger-soft. */
+  --on-danger: #ffffff; /* Text on a danger fill. */
+  --danger-soft: #f7c7be; /* Danger pill, error banner and invalid-field background. */
+  --bin-good: #5cc93f; /* Bin map: room to put stock (Empty) or plenty of time (6 months or more). Text: on-bin. */
+  --bin-good-soft: #c4efb1; /* Bin map: under 50% full. Text: ink. */
+  --bin-warn-soft: #ffe486; /* Bin map: 50 to 89% full, or 3 to 6 months left. Text: ink. */
+  --bin-warn: #ffb020; /* Bin map: 90 to 99% full, or 1 to 3 months left. Text: on-bin. */
+  --bin-bad: #ff7a66; /* Bin map: full. Text: on-bin. */
+  --bin-bad-strong: #d6311d; /* Bin map: over-full, or under 30 days left. Text: on-bin-strong. */
+  --on-bin: #1c1d1f; /* Text on the bright bin map fills (bin-good, bin-warn, bin-bad). */
+  --on-bin-strong: #ffffff; /* Text on bin-bad-strong. */
+  --info: #1b4673; /* Informational text and icons on surface and info-soft. Added for internal apps; the brand has no blue. */
+  --info-soft: #cadcf0; /* Info pill and banner background. */
+  --neutral-ink: #45484e; /* Text in neutral pills and tags, on neutral-soft. */
+  --neutral-soft: #eeeff1; /* Neutral pill, tag and inactive chip background. */
+  --focus: #4a7c2a; /* The 2px solid focus ring on every interactive element; 4.5:1 or more on bg and surface. */
+  --scrim: rgba(26,23,20,0.45); /* Behind dialogs. */
+  --sidebar-bg: #ffffff; /* App shell sidebar: white, separated from the page by a hairline. */
+  --sidebar-active: #f4efe3; /* Active nav item background. Neutral grey: green is kept for meaning. */
+  --sidebar-ink: #1c1d1f; /* Nav labels and app name on sidebar-bg and sidebar-active. */
+  --sidebar-muted: #5f636a; /* Nav section headings, counts and inactive icons on sidebar-bg. */
+  --sidebar-accent: #1c1d1f; /* Bar marking the active nav item. A mark, never text. */
+  --skeleton: #eeeff1; /* Loading skeleton base. */
+  --skeleton-shine: #f7f7f8; /* The highlight that sweeps across a loading skeleton. */
+  --chart-1: #4a7ec2; /* Chart series 1 (soft blue). Always the first series, and the only colour for a single-series chart. Charts never use green: green means on target. */
+  --chart-2: #b26745; /* Chart series 2 (copper). */
+  --chart-3: #139a9a; /* Chart series 3 (teal). */
+  --chart-4: #ad8638; /* Chart series 4 (ochre). */
+  --chart-5: #7d68b5; /* Chart series 5 (purple). The last named colour: past five series, fold the rest into Other. */
+  --chart-6: #a2a6ad; /* Series 6 and on: Other, in grey (the same as chart-other). Fold them together or split the chart. */
+  --chart-other: #a2a6ad; /* De-emphasis: 'Other', the previous-period comparison line, sparklines. */
+  --chart-grid: #f1f1f2; /* Chart gridlines: 1px solid hairlines, never dashed. */
+  --chart-axis: #c6c9ce; /* Chart baseline and axis rule. */
+  --heat-1: #e7f3df; /* Heatmap step 1, the lowest values. Label text in a cell: ink on steps 1-5 in light; cream on steps 1-3 in dark. */
+  --heat-2: #c9e0b8; /* Heatmap step 2. */
+  --heat-3: #a8ca8e; /* Heatmap step 3. */
+  --heat-4: #88b066; /* Heatmap step 4. */
+  --heat-5: #6b9544; /* Heatmap step 5. */
+  --heat-6: #517a28; /* Heatmap step 6. Cream label text in light. */
+  --heat-7: #3d5e1d; /* Heatmap step 7, the highest values. Cream label text in light. */
+  --shadow-card: 0 1px 2px rgba(26,23,20,0.06); /* Cards and tables resting on bg. Barely there. */
+  --shadow-raised: 0 8px 24px rgba(26,23,20,0.14); /* Dialogs, toasts, menus: anything floating. */
+}
+[data-theme="dark"] {
+  --bg: #131416;
+  --surface: #1c1d20;
+  --surface-hover: #24262a;
+  --surface-sunken: #101113;
+  --ink: #f1f2f3;
+  --ink-muted: #a3a7ae;
+  --line: #33363b;
+  --line-strong: #71757d;
+  --primary: #8dbb6a;
+  --primary-hover: #a3ca85;
+  --on-primary: #1a1714;
+  --primary-soft: #2e3a24;
+  --link: #9cc77a;
+  --accent: #c99a76;
+  --accent-ink: #c99a76;
+  --success: #b7e59a;
+  --success-soft: #28421d;
+  --warning: #f3cf7a;
+  --warning-soft: #4a3714;
+  --danger: #ffb4a8;
+  --on-danger: #1a1714;
+  --danger-soft: #502620;
+  --bin-good: #55c23a;
+  --bin-good-soft: #2d5a1f;
+  --bin-warn-soft: #5c4a12;
+  --bin-warn: #f5a623;
+  --bin-bad: #ff9d8c;
+  --bin-bad-strong: #f0533d;
+  --on-bin: #1a1714;
+  --on-bin-strong: #1a1714;
+  --info: #a9cdf2;
+  --info-soft: #1f3a56;
+  --neutral-ink: #d4d6da;
+  --neutral-soft: #2c2e32;
+  --focus: #8dbb6a;
+  --scrim: rgba(0,0,0,0.6);
+  --sidebar-bg: #17181a;
+  --sidebar-active: #2a2c30;
+  --sidebar-ink: #f1f2f3;
+  --sidebar-muted: #a3a7ae;
+  --sidebar-accent: #f1f2f3;
+  --skeleton: #26282c;
+  --skeleton-shine: #303237;
+  --chart-1: #5a92d6;
+  --chart-2: #d07a52;
+  --chart-3: #17a0a0;
+  --chart-4: #ad8a3a;
+  --chart-5: #9580d0;
+  --chart-6: #6f737b;
+  --chart-other: #6f737b;
+  --chart-grid: #26282b;
+  --chart-axis: #4d5056;
+  --heat-1: #2e3a24;
+  --heat-2: #3c5229;
+  --heat-3: #506e35;
+  --heat-4: #648b42;
+  --heat-5: #7ca857;
+  --heat-6: #9ac379;
+  --heat-7: #bedda6;
+  --shadow-card: 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-raised: 0 8px 24px rgba(0,0,0,0.5);
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gap. */
+  --space-2: 8px; /* Gap between related controls; pill padding. */
+  --space-3: 12px; /* Table cell padding; field label to input. */
+  --space-4: 16px; /* Card padding on scanners; form row gap. */
+  --space-5: 24px; /* Card padding on desktop; gap between cards. */
+  --space-6: 32px; /* Page padding on desktop. */
+  --space-7: 48px; /* Gap between page sections; empty-state padding. */
+  --space-8: 64px; /* Rare: large empty states. */
+  --radius-none: 0; /* Page chrome and the sidebar. */
+  --radius-sm: 2px; /* Checkboxes, tags, tooltips. */
+  --radius-md: 9px; /* Buttons, inputs, chips. */
+  --radius-lg: 16px; /* Cards, tables, dialogs, side panels, menus. */
+  --radius-pill: 999px; /* Status pills and switches only. */
+  --control-sm: 32px; /* Dense desktop tables and toolbars. */
+  --control-md: 40px; /* Default on desktop. */
+  --control-lg: 48px; /* Scanners and tablets; minimum touch target. */
+  --duration-fast: 120ms; /* Hover and press colour changes. */
+  --duration-base: 180ms; /* Dialogs, toasts and tooltips fading in; tab underline sliding. */
+  --duration-slow: 1400ms; /* One sweep of the loading skeleton shine. */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1); /* Everything entering or changing. */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1); /* Things leaving: a toast or dialog closing. */
+  --font-ui: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "IM Fell English", Georgia, serif;
+  --text-app-name: 400 36px/42px var(--font-display); /* The app's name in the sidebar, the same size as the page title and on the same line. */
+  --text-page-title: 400 36px/42px var(--font-display); /* One per screen, top left of the page header. IM Fell English, as the app name. */
+  --text-section-title: 600 17px/24px var(--font-ui); /* Card and section headings. Montserrat semi-bold, never bold. */
+  --text-heading-sm: 600 15px/22px var(--font-ui); /* Sub-headings inside cards and dialogs. */
+  --text-body: 400 15px/24px var(--font-ui); /* Default text on desktop and tablet. */
+  --text-body-lg: 400 17px/26px var(--font-ui); /* Default text on Zebra scanners and floor tablets. */
+  --text-label: 600 13px/18px var(--font-ui); /* Field labels, table column headings, buttons at size sm. */
+  --text-caption: 500 12px/16px var(--font-ui); /* Hints, timestamps, helper text. Never below 12px. */
+  --text-stat: 600 32px/40px var(--font-ui); /* The number in a stat tile or key figure. Semi-bold, tabular figures. */
+}
+.app-name {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 42px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 42px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.section-title {
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.heading-sm {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.stat {
+  font-family: var(--font-ui);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+@font-face {
+  font-family: "IM Fell English";
+  src: url("fonts/IMFellEnglish-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("fonts/Montserrat-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("fonts/Montserrat-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("fonts/Montserrat-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("fonts/Montserrat-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

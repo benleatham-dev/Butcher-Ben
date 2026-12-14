@@ -14,3 +14,8 @@
 | 14 Dec 2026 | Needed before Thu 17 Dec 2026 | Ben; first busy sending day of Christmas week |
 | 14 Dec 2026 | Brief approved, including its [Suggested] points: the done check on 17, 21 and 22 Dec, the words "Sending day" and "Arrival day", Ben testing on his own computer | Ben answered "1" (Yes) |
 | 14 Dec 2026 | Plan agreed, including its [Suggested] points: T5 Dashboard with a chosen-day section, opening on Sending day, the four figures, SKU weight over Shopify's weight, nothing stored, build order | Ben: "ok no problem" |
+| 14 Dec 2026 | Intent note for item 1 (Order read) approved, including its [Suggested] points: sent orders stay in view for 7 days, a new "Overdue" mark, type worked out from tags, days read from tags rather than order attributes | Ben answered "1" (Yes) |
+| 14 Dec 2026 | Built as a plain page using the Butcher Ben internal design system, not Claude's ready-made data page type | The ready-made type cannot run the design system's components, and the build rules require them |
+| 14 Dec 2026 | Orders are read 50 at a time, not 100 as the plan said | 100 orders with their lines came back too large in testing. The page halves the size again by itself if Shopify says a reply is too big |
+| 14 Dec 2026 | Where an older order line has no product code, the product's current code is used, then Shopify's product weight | 123 of 478 order lines to send (in 46 orders, read 14 Dec) have no code saved on the order. Without this they would show no weight and no frozen / chilled |
+| 14 Dec 2026 | If Shopify does not answer on Refresh, the page keeps showing the last read with a warning and its time. If nothing has been read, it shows the reason and no counts | A count of 0 must never stand in for "could not read" |
