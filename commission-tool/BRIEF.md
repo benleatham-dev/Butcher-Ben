@@ -70,7 +70,14 @@ How long a link lasts: [Ben, 14 Dec]
 
 - 30 days from the click or scan. If the person clicked more than one promoter's link in that time, the most recent one gets the credit. Today's QR links last 7 days, so the doorway changes for promoter links.
 
-Still to ask: what counts as the master copy, three real examples.
+Where the customer's link to a promoter is kept: [Ben, 14 Dec]
+
+- The tool's database holds the master record. Shopify shows a copy as a tag on the customer, such as `promoter:radiohp`.
+- The link is set at the customer's first order and stays with that promoter.
+- If the tag is removed or changed in Shopify, the tool puts it back and notes that it happened.
+- Only the office can move a customer to a different promoter, with a reason recorded.
+
+Still to ask: three real examples.
 
 ## 5. Rules
 
