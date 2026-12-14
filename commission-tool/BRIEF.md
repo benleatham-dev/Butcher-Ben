@@ -1,6 +1,6 @@
 # Brief: promoter commission tool
 
-Status: complete and shown to Ben for approval, 14 December 2026. Not yet approved.
+Status: approved by Ben, 14 December 2026, including all seven suggestions listed near the end. The answers still needed are accepted as open, each with the point by which it is needed.
 
 Tags: [Ben] Ben said so. [Site] read from Shopify, Recharge, Cloudflare or Xero. [Suggested] Claude's idea, not agreed. [Assumed] gap filled to keep going.
 
@@ -146,9 +146,9 @@ Timing: all of it as soon as possible. Stage 1 goes live as soon as it is signed
 
 The test of success is in section 1. Who tests and with what data is asked page by page.
 
-## Suggestions for Ben to accept or change
+## Suggestions accepted by Ben with the brief, 14 Dec
 
-None of these has been agreed yet. Each is also marked [Suggested] or [Assumed] where it appears above.
+Marked [Suggested] or [Assumed] where they appear above; all now agreed.
 
 1. The promoter side only ever shows a promoter their own figures. (Section 1)
 2. "We may promise commission" read as: nothing is firmly promised yet. Each promoter has a commission start date, and sales before the tool went live can be counted where the order carries that promoter's own code or link. (Section 3)
