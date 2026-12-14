@@ -7,7 +7,7 @@ Questions waiting for an answer. When one is answered it moves to DECISIONS.md.
 1. Answered 14 Dec: signed off for now. See DECISIONS.md.
 2. Answered 14 Dec: the Hub removes the code when a promoter is ended, not when paused. See DECISIONS.md.
 3. Answered 14 Dec: Paused is as suggested. See DECISIONS.md.
-4. Should a door-to-door rep also get a link and a QR code, or only keep their D2D codes?
+4. Answered 14 Dec: no link or QR code for door-to-door reps. See DECISIONS.md.
 5. When a promoter is ended for breaking the terms, is commission already owed still paid?
 
 ## From the brief and plan, still open
