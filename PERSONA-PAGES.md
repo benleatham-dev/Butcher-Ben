@@ -62,7 +62,7 @@ For every "photo 1" we need two versions from the same shoot, because the words 
 - **Wide version** for computers: at least 2400 pixels wide, with the subject in the right-hand half. The headline sits over the left half.
 - **Upright version** for phones: about 1100 by 1500 pixels, with the subject in the top half. The headline sits over the bottom.
 
-"Photo 2" sits beside the list of worries or questions. Upright, about 1200 by 1500 pixels.
+"Photo 2" sits beside the list of worries or questions. Upright, about 1200 by 1500 pixels, with the subject in the middle: phones show a shorter slice from the centre of it.
 
 ### Page 1, busy parents
 
