@@ -44,13 +44,16 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
   5. Lift the pack off, stick the label on, put the next pack on. Repeat.
   - Staff wear gloves. [Ben]
   - Main complaint: it takes too long to print. [Ben]
+  - Time from weight settling to label out: about 1 to 2 seconds. [Ben, 20 Dec]
+  - A local labeller with the design stored on the printer should get this to roughly half a second, saving about 1 second a pack. [Suggested; to be measured]
+  - Lifting, peeling and sticking take longer than printing, so the bigger saving may come from the routine: put the next pack on, then stick the last label while it settles; and peel-and-present on the printer. [Suggested]
   - So Centric already works like Mode B (lock the product, auto-print on stable weight). The new labeller must do the same, but faster. [Suggested]
 - So the new labeller must be: fast (fewest taps, quick print), easy to change label designs, fed from the admin hub, simple screens, reliable, and not carry a costly licence. [Suggested, from the list above]
 - The station's trade approval may cover Centric as the program that works out and prints weight and price. Replacing it needs WOMAG's written answer on what keeps the approval. [Suggested; Check with WOMAG]
 
 ## Still to ask
 
-1. Where the delay is: time from weight settling to label out, and packs per run.
+1. Packs labelled a day, and on the busiest day.
 2. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
 3. Is the cutting room an approved establishment (health mark) or retail-exempt.
 4. Packs a day and the busiest hour.
