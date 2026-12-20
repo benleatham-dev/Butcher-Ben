@@ -30,6 +30,13 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
   5. The last label printed (weight and time).
 - **Find any label by its unique label ID**, by scanning its barcode. [Ben, 20 Dec]
   - The QR code on every pack already carries the label ID (pack story link), so scanning the pack's QR finds it; a separate barcode isn't needed unless Ben wants one. [Suggested; Code: batches.ts]
+- **What can be done with a found label** (all, Ben, 20 Dec):
+  1. Reprint it exactly as it was (logged as a reprint).
+  2. Void it: kept in the records marked Void, out of stock and out of its box.
+  3. Move it to another box.
+  4. Correct its product or batch, with a reason, logged.
+  5. Re-weigh it: back on the scale, new label with the new weight, old one voided.
+  - A correction (4) or re-weigh (5) changes what is printed, so the old label is voided and a new label with a new label ID is printed and linked to the old one. [Suggested]
 
 ## People
 
