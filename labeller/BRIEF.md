@@ -15,6 +15,14 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
 - Fixed-weight packs come under the average system: average at least the stated weight, no more than 1 in 40 short by more than the tolerance, none short by more than twice it, and records kept. [Rule: Packaged Goods Regulations 2006]
   - The station checks each fixed-weight pack against its target, refuses packs that are too short, and keeps the average-system records from every weighing. [Suggested]
 
+## Screens
+
+- **Start either way round** [Ben, 20 Dec]:
+  - Batch first: choose the batch, then the products that can come from it.
+  - Product first: choose the product, then the batches it can come from.
+  - "Can come from" = same class (a beef batch shows beef products, a beef product shows beef batches); manual batches show the products linked to them. [Suggested]
+  - Products show as large buttons, most-used first; batches show newest first. [Suggested]
+
 ## People
 
 - Two or three trained butchers or packers use the station. Any of them can do everything: label, box, pallet, open and edit boxes, reprint. [Ben, 20 Dec]
