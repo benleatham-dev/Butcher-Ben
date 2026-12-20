@@ -27,11 +27,19 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
 ## Software today
 
 - The OCM-PRO came with Centric. Ben's view: "it's rubbish". [Ben, 20 Dec]
+- What is wrong with it, all confirmed by Ben [Ben, 20 Dec]:
+  1. Too slow to label with: too many taps per pack, slow to print.
+  2. Label designs are hard to make or change.
+  3. It doesn't talk to the admin hub, so products and batches are typed in twice.
+  4. The screens are confusing for staff.
+  5. It's unreliable: crashes, freezes, printing errors.
+  6. It costs too much for what it does.
+- So the new labeller must be: fast (fewest taps, quick print), easy to change label designs, fed from the admin hub, simple screens, reliable, and not carry a costly licence. [Suggested, from the list above]
 - The station's trade approval may cover Centric as the program that works out and prints weight and price. Replacing it needs WOMAG's written answer on what keeps the approval. [Suggested; Check with WOMAG]
 
 ## Still to ask
 
-1. What is wrong with Centric, in Ben's words.
+1. How labelling is done today (Centric, another way, or not yet).
 2. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
 3. Is the cutting room an approved establishment (health mark) or retail-exempt.
 4. Packs a day and the busiest hour.
