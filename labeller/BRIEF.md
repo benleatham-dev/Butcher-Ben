@@ -76,7 +76,8 @@ What this changes [Suggested]:
   1. **Single-product cases:** most boxes.
   2. **Put-away boxes:** mixed cases whose packs are moved into the single-product cases in the picking freezer.
   - Starting a box: single-product case by default, put-away box as the other choice. If a different product is labelled while a single-product case is open, the station warns and won't add it without a tap to confirm. [Suggested]
-  - Open point: when a put-away box's packs go into single-product cases in the freezer, is that move recorded (scanned) so the hub knows which case each pack is in? [Suggested; to ask later]
+  - Put-away is recorded: packs from a put-away box are scanned into their single-product case in the picking freezer, in Centric today, and this must carry on in the new system. [Ben, 20 Dec]
+  - So the new system needs a put-away scan as well: scan the case, scan each pack into it; the hub moves the pack from the put-away box to that case. [Suggested]
 - Hardware: the station has a second printer for loop tickets. [Ben, 20 Dec]
 
 ## Software today
@@ -117,7 +118,7 @@ What this changes [Suggested]:
 ## Still to ask
 
 1. What a loop ticket shows (photo), and whether a pallet gets a label.
-2. Is moving packs from a put-away box into freezer cases recorded?
+2. Where the put-away scan happens and on what device (at the station, or at the freezer on a handheld).
 3. Is problem 3 (no link to the hub) still true now the link is built?
 4. Busiest day's pack count.
 5. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
