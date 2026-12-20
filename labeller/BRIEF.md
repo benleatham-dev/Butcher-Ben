@@ -36,12 +36,21 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
   6. It costs too much for what it does.
 - Labelling is done on the OCM-PRO with Centric today, every day, despite these problems. [Ben, 20 Dec]
   - So the new labeller replaces Centric on a working line: changeover must not stop packing (run both side by side until the new one is trusted). [Suggested]
+- A run today, in Ben's words [Ben, 20 Dec]:
+  1. A batch of product is brought out to the scale.
+  2. Choose the batch it belongs to (or choose the product, then the batch).
+  3. Select the product being labelled.
+  4. Put a pack on the scale. As soon as the weight settles, the label prints.
+  5. Lift the pack off, stick the label on, put the next pack on. Repeat.
+  - Staff wear gloves. [Ben]
+  - Main complaint: it takes too long to print. [Ben]
+  - So Centric already works like Mode B (lock the product, auto-print on stable weight). The new labeller must do the same, but faster. [Suggested]
 - So the new labeller must be: fast (fewest taps, quick print), easy to change label designs, fed from the admin hub, simple screens, reliable, and not carry a costly licence. [Suggested, from the list above]
 - The station's trade approval may cover Centric as the program that works out and prints weight and price. Replacing it needs WOMAG's written answer on what keeps the approval. [Suggested; Check with WOMAG]
 
 ## Still to ask
 
-1. Step by step, how a run is labelled in Centric today (Ben's words, with a real example).
+1. Where the delay is: time from weight settling to label out, and packs per run.
 2. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
 3. Is the cutting room an approved establishment (health mark) or retail-exempt.
 4. Packs a day and the busiest hour.
