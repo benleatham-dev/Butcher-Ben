@@ -56,6 +56,8 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
   5. Labels, boxes and pallets written straight into the hub.
   6. Put-away scanning in the picking freezer (handheld scanner or phone).
 - Built and signed off one page or tool at a time, put-away scanning last. [Rule: build process]
+- Timing: as soon as possible; no fixed date. [Ben, 20 Dec]
+  - The first thing that can hold it up is WOMAG's written answer on keeping the station's trade approval, and how our software can read the Dini Argeo indicator and drive the printers. Ask now, in parallel with the brief. [Suggested]
 
 ## People
 
