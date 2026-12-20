@@ -30,6 +30,12 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
 - Busiest day (e.g. Christmas): not yet given.
 - At this volume, saving 1 to 1.5 seconds a pack is roughly 10 to 25 minutes of labelling a day. [Suggested, worked out from Ben's figures]
 
+## When things fail
+
+- Internet drops: the labeller carries on as normal with the products and batches it already holds, and sends the label records to the admin hub once the internet is back. Nothing is lost. [Ben, 20 Dec]
+  - So the station keeps its own copy of products, batches and label designs, and its own record of every label until the hub confirms it has it. [Suggested]
+- Scale or printer fails: not yet asked.
+
 ## Software today
 
 - The OCM-PRO came with Centric. Ben's view: "it's rubbish". [Ben, 20 Dec]
