@@ -15,6 +15,7 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
 - **Label designs** [Ben, 20 Dec]: a few fixed designs (pack label, loop ticket, pallet label), each with set spaces that fill from the hub. Each product is given a design in the hub. Layout changes are asked for and built in; wording and data are changed in the hub.
   - Each design is checked once against the legal list (name, weight, dates, storage, business name and address, batch, health mark, origin, allergens) and sizes (weight figures 4 to 6 mm, other text at least 1.2 mm). [Rule; Suggested]
   - The designs are stored on the printer, so each label sends only the changing fields. [Suggested]
+  - At least 4 or 5 pack-label designs are needed. [Ben, 20 Dec] Which ones: to ask.
 - Fixed-weight packs come under the average system: average at least the stated weight, no more than 1 in 40 short by more than the tolerance, none short by more than twice it, and records kept. [Rule: Packaged Goods Regulations 2006]
   - The station checks each fixed-weight pack against its target, refuses packs that are too short, and keeps the average-system records from every weighing. [Suggested]
 
@@ -166,7 +167,8 @@ What this changes [Suggested]:
 
 ## Still to ask
 
-1. Our approval number (as printed in the oval mark).
-2. What a loop ticket shows (photo), and whether a pallet gets a label.
-3. Busiest day's pack count.
-4. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
+1. The 4 or 5 pack-label designs: name each and what's different about it.
+2. Our approval number (as printed in the oval mark).
+3. What a loop ticket shows (photo), and whether a pallet gets a label.
+4. Busiest day's pack count.
+5. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
