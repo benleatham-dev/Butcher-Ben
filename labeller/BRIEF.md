@@ -9,8 +9,9 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
 - Two kinds of pack, both labelled from the same station [Ben, 20 Dec]:
   1. **Variable-weight packs** (most cuts for the Box): label shows the actual net weight, no price, because packs go into fixed-price boxes.
   2. **Fixed-weight packs** (e.g. "500 g mince"): label shows the stated weight, no price.
-- **Lines sold by the kilo** (e.g. turkeys, whole cockerels): label shows weight, price per kg and the price to pay. [Ben]
-  - Price per kg must be shown whenever a variable-weight pack carries a price. [Rule: Price Marking Order 2004]
+- **No prices on any label.** Nothing is priced per kilo: everything is sold per pack, and turkeys and geese by size band ("4-5kg"), as in the hub. [Ben, 20 Dec; replaces his earlier choice of price-per-kg lines]
+  - So the labeller never works out a price. It is a weight labeller, not a weigh-price labeller. [Suggested]
+  - This makes the legal question smaller but doesn't remove it: the weight printed on a pack is still a legal measurement, made on an approved scale. [Rule: NAWI Regulations 2016; Check with WOMAG]
 - Fixed-weight packs come under the average system: average at least the stated weight, no more than 1 in 40 short by more than the tolerance, none short by more than twice it, and records kept. [Rule: Packaged Goods Regulations 2006]
   - The station checks each fixed-weight pack against its target, refuses packs that are too short, and keeps the average-system records from every weighing. [Suggested]
 
@@ -53,7 +54,7 @@ What this changes [Suggested]:
 1. The hub and Centric do now talk both ways, so problem 3 ("typed in twice") may be partly out of date, or may now be about how clunky the link is. To confirm with Ben.
 2. Replacing Centric means the new labeller must give the hub everything Centric now sends: a unique label ID, product, batch, weight, dates, and box and pallet numbers if Centric's boxing is in use. Stock counts and Shopify stock adjustments depend on it.
 3. Our own labeller could write labels straight into the hub, with no feed in between, and keep the same Labels, boxes and pack story QR.
-4. "Lines sold by the kilo" (turkeys, cockerels) needs confirming: the hub sells them by size band, not per kilo.
+4. "Lines sold by the kilo": confirmed none; no prices on labels. [Ben, 20 Dec]
 
 - **Boxing and pallets:** packs are scanned into boxes, and boxes onto pallets, in Centric. Not despatch. [Ben, 20 Dec]
   - So replacing Centric's labelling also means replacing its boxing and pallets: if the new labeller prints the labels, Centric no longer knows the packs and can't box them. Boxing and pallets move into the new system, or the changeover waits until they can. [Suggested]
@@ -96,11 +97,9 @@ What this changes [Suggested]:
 
 ## Still to ask
 
-1. Is anything actually priced per kilo, given the hub sells turkeys by size band?
-2. How boxing and pallets work today, step by step (where, when, which scanner, box and pallet labels).
-3. Is problem 3 (no link to the hub) still true now the link is built?
-4. Busiest day's pack count.
-5. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
-6. Is the cutting room an approved establishment (health mark) or retail-exempt.
-7. Chilled, frozen or both at labelling time.
-8. How lines sold by the kilo are charged online (estimate then adjust, or weighed before payment).
+1. How boxing and pallets work today, step by step (where, when, which scanner, box and pallet labels).
+2. Is problem 3 (no link to the hub) still true now the link is built?
+3. Busiest day's pack count.
+4. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
+5. Is the cutting room an approved establishment (health mark) or retail-exempt.
+6. Chilled, frozen or both at labelling time.
