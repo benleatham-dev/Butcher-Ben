@@ -36,6 +36,25 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
   - So the station keeps its own copy of products, batches and label designs, and its own record of every label until the hub confirms it has it. [Suggested]
 - Scale or printer fails: not yet asked.
 
+## Data: what the admin hub already holds
+
+Read from the admin hub's code (`Butcher-Ben/admin-hub`, commit be69d7c, 20 Dec 2026). The hub is a custom app on Cloudflare, built with Claude Code, and is the master for products and batches. [Ben; code]
+
+- **Products and packs:** every variant is one labelled pack, with Item SKU (weight in grams inside the SKU, 00000 = variable weight), Scale PLU, Scale Name, Label Name, ingredients, trace scheme, barcode, and Min / Max / Target weights. Min = the nominal weight minus the legal tolerance (T1) by default; Max = SKU weight + 20%. [Code: scales.ts, weights.ts]
+- **Batches:** classes (BEE, POR, LAM…), master batches (CLS-YY-NNNN) and sub-batches (CLS-YY-NNNN-SSS) from kill sheets, with farm, breed, ear tag, age, plant, kill and delivery dates, weight. Manual batches too (e.g. `PigsInBlankets`, max 20 characters, the scales' limit). [Code: batches.ts, killSheetImport.ts]
+- **Hub → Centric (built 8 to 17 Dec):** sends sub-batches as lots and creates new products on the scales, through a Cloudflare tunnel to the labeller PC, with a dry run and an owner's tick each time. [Code: scaleSend.ts, scaleNewProducts.ts]
+- **Centric → Hub (built 8 Dec):** every label printed is pushed to the hub within about 5 seconds: serial / label ID, product, batch, weight, use-by, box number, pallet number, and every later change (re-boxed, despatched, deleted). The hub turns these into Labels, Warehouse Boxes and Pallets, counts stock from them, and prepares Shopify stock adjustments. [Code: centricFeed.ts, centricLabels.ts, stock.ts]
+- **QR code on each pack** points to `butcherben.co.uk/packstory?label=<label ID>`. [Code: batches.ts]
+- **Internet at the site is Starlink.** [Code comment in centric.ts] This supports the decision that the labeller works offline.
+- **No price per kg anywhere in the hub catalogue.** Turkeys and geese are named by size band ("4-5kg") and declare the lower end. [Code: catalogue.ts, weights.ts]
+
+What this changes [Suggested]:
+
+1. The hub and Centric do now talk both ways, so problem 3 ("typed in twice") may be partly out of date, or may now be about how clunky the link is. To confirm with Ben.
+2. Replacing Centric means the new labeller must give the hub everything Centric now sends: a unique label ID, product, batch, weight, dates, and box and pallet numbers if Centric's boxing is in use. Stock counts and Shopify stock adjustments depend on it.
+3. Our own labeller could write labels straight into the hub, with no feed in between, and keep the same Labels, boxes and pack story QR.
+4. "Lines sold by the kilo" (turkeys, cockerels) needs confirming: the hub sells them by size band, not per kilo.
+
 ## Software today
 
 - The OCM-PRO came with Centric. Ben's view: "it's rubbish". [Ben, 20 Dec]
@@ -73,9 +92,11 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
 
 ## Still to ask
 
-1. Busiest day's pack count.
-2. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
-3. Is the cutting room an approved establishment (health mark) or retail-exempt.
-4. Where product data lives today.
-5. Chilled, frozen or both at labelling time.
-6. How lines sold by the kilo are charged online (estimate then adjust, or weighed before payment).
+1. Is Centric also used for boxing, pallets or despatch (box and pallet numbers)?
+2. Is anything actually priced per kilo, given the hub sells turkeys by size band?
+3. Is problem 3 (no link to the hub) still true now the link is built?
+4. Busiest day's pack count.
+5. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
+6. Is the cutting room an approved establishment (health mark) or retail-exempt.
+7. Chilled, frozen or both at labelling time.
+8. How lines sold by the kilo are charged online (estimate then adjust, or weighed before payment).
