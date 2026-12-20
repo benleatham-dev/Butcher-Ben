@@ -22,6 +22,14 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
   - Product first: choose the product, then the batches it can come from.
   - "Can come from" = same class (a beef batch shows beef products, a beef product shows beef batches); manual batches show the products linked to them. [Suggested]
   - Products show as large buttons, most-used first; batches show newest first. [Suggested]
+- **At a glance during a run** [Ben, 20 Dec]:
+  1. The live weight, very large; green when the label prints, red if a pack is outside its weight limits.
+  2. The product and batch being labelled.
+  3. Packs labelled in this run, and the total weight.
+  4. The open box and pallet: box number, packs in it, Box and Pallet buttons.
+  5. The last label printed (weight and time).
+- **Find any label by its unique label ID**, by scanning its barcode. [Ben, 20 Dec]
+  - The QR code on every pack already carries the label ID (pack story link), so scanning the pack's QR finds it; a separate barcode isn't needed unless Ben wants one. [Suggested; Code: batches.ts]
 
 ## People
 
