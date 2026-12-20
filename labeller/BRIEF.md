@@ -63,6 +63,13 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
 
 - Test on dummy packs first, then switch over from Centric completely in one go. [Ben, 20 Dec]
   - Keep Centric installed, unused, for the first few weeks after the switch, so there is a way back if something goes wrong on a busy day. [Suggested]
+- **Before switching over, Ben signs off this checklist at the station** [Ben, 20 Dec]:
+  1. Labels come out within half a second of the weight settling.
+  2. Every label design checked against the legal list.
+  3. 200 dummy packs printed with no wrong labels (product, batch, weight, dates).
+  4. Box and pallet counts match what's physically in them.
+  5. Internet pulled mid-run: packing carries on, and every label reaches the hub afterwards.
+  6. Every label shows correctly in the hub, in stock and on its pack story page.
 
 ## People
 
