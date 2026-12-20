@@ -53,16 +53,17 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
     - The printer will not print the next label while one is still sitting in its mouth. [Ben, 20 Dec]
     - So the printer itself stops labels piling up. Our software sends each label to the printer as soon as the weight is locked, so it prints the instant the previous label is taken. Labels always print in the order packs were weighed, and the screen shows the last weight printed. [Suggested]
   - Benchmark: the previous Avery system was much faster than Centric. The new labeller must be at least as fast as the Avery was. [Ben, 20 Dec]
+    - What made the Avery faster: the label came out almost the moment the weight settled. [Ben, 20 Dec]
+    - Target for the new labeller: label out within about half a second of the weight settling (to be measured against a stopwatch on the OCM-PRO). [Suggested]
   - So Centric already works like Mode B (lock the product, auto-print on stable weight). The new labeller must do the same, but faster. [Suggested]
 - So the new labeller must be: fast (fewest taps, quick print), easy to change label designs, fed from the admin hub, simple screens, reliable, and not carry a costly licence. [Suggested, from the list above]
 - The station's trade approval may cover Centric as the program that works out and prints weight and price. Replacing it needs WOMAG's written answer on what keeps the approval. [Suggested; Check with WOMAG]
 
 ## Still to ask
 
-1. What the Avery system was (model) and what made it faster.
-2. Packs labelled a day, on the busiest day, and in the busiest hour.
-3. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
-4. Is the cutting room an approved establishment (health mark) or retail-exempt.
-5. Where product data lives today.
-6. Chilled, frozen or both at labelling time.
-7. How lines sold by the kilo are charged online (estimate then adjust, or weighed before payment).
+1. Packs labelled a day, on the busiest day, and in the busiest hour.
+2. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
+3. Is the cutting room an approved establishment (health mark) or retail-exempt.
+4. Where product data lives today.
+5. Chilled, frozen or both at labelling time.
+6. How lines sold by the kilo are charged online (estimate then adjust, or weighed before payment).
