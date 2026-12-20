@@ -56,10 +56,9 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
 ## Still to ask
 
 1. What the Avery system was (model) and what made it faster.
-2. Packs labelled a day, and on the busiest day.
+2. Packs labelled a day, on the busiest day, and in the busiest hour.
 3. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
 4. Is the cutting room an approved establishment (health mark) or retail-exempt.
-5. Packs a day and the busiest hour.
-6. Where product data lives today.
-7. Chilled, frozen or both at labelling time.
-8. How lines sold by the kilo are charged online (estimate then adjust, or weighed before payment).
+5. Where product data lives today.
+6. Chilled, frozen or both at labelling time.
+7. How lines sold by the kilo are charged online (estimate then adjust, or weighed before payment).
