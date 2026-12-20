@@ -70,6 +70,8 @@ What this changes [Suggested]:
   - Every change to a box is recorded in the hub (who, when, what), and the loop ticket can be reprinted. [Suggested]
 - **Pallets work the same way** [Ben, 20 Dec]: tick "pallet"; every box finished while it's ticked goes onto that pallet; untick it and the pallet is done. Packs count into a box, boxes count onto a pallet.
   - The Box button also opens pallets: see, add or remove boxes, close a pallet. [Suggested]
+- **Put-away boxes** [Ben, 20 Dec]: mixed cases. Their packs are taken to the picking freezer and each pack is put into the case that holds the rest of that product. So a box can hold mixed products, and the loop ticket lists what's in it.
+  - The loop ticket for a put-away box lists each product and its count, in the order of the picking freezer, so the put-away walk is quick. [Suggested]
 - Hardware: the station has a second printer for loop tickets. [Ben, 20 Dec]
 
 ## Software today
@@ -109,7 +111,7 @@ What this changes [Suggested]:
 
 ## Still to ask
 
-1. Can a box hold mixed products? What a loop ticket shows (photo), and whether a pallet gets a label.
+1. Are all boxes put-away boxes, or are some single-product stock cases? What a loop ticket shows (photo), and whether a pallet gets a label.
 2. Is problem 3 (no link to the hub) still true now the link is built?
 3. Busiest day's pack count.
 4. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
