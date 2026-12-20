@@ -59,6 +59,16 @@ What this changes [Suggested]:
 - **Boxing and pallets:** packs are scanned into boxes, and boxes onto pallets, in Centric. Not despatch. [Ben, 20 Dec]
   - So replacing Centric's labelling also means replacing its boxing and pallets: if the new labeller prints the labels, Centric no longer knows the packs and can't box them. Boxing and pallets move into the new system, or the changeover waits until they can. [Suggested]
   - The hub already keeps Warehouse Boxes and Pallets from Centric's numbers, so they have a home. [Code: centricLabels.ts]
+- **Boxing today, in Ben's words** [Ben, 20 Dec]:
+  1. Tick "labelling a box". Every pack labelled while it's ticked is added to that box.
+  2. Untick it, then press "Print box label".
+  3. A loop ticket (a label that wraps around the case) prints on a second printer and goes around the case.
+  4. To change an earlier box (add or remove packs) you go into a different app. Clunky.
+- **Wanted:** a Box button on the same labelling screen. Press it to pull up any box, see what's in it, add or remove packs, and reprint its loop ticket. "A fairly simple function." [Ben, 20 Dec]
+  - The box being filled shows on screen all the time: box number, packs in it, total weight. [Suggested]
+  - Packs are added to or removed from an earlier box by scanning their QR code or picking them from the box's list. [Suggested]
+  - Every change to a box is recorded in the hub (who, when, what), and the loop ticket can be reprinted. [Suggested]
+- Hardware: the station has a second printer for loop tickets. [Ben, 20 Dec]
 
 ## Software today
 
@@ -97,9 +107,10 @@ What this changes [Suggested]:
 
 ## Still to ask
 
-1. How boxing and pallets work today, step by step (where, when, which scanner, box and pallet labels).
-2. Is problem 3 (no link to the hub) still true now the link is built?
-3. Busiest day's pack count.
-4. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
-5. Is the cutting room an approved establishment (health mark) or retail-exempt.
-6. Chilled, frozen or both at labelling time.
+1. Pallets: how boxes go onto pallets today, and whether that should be on the same screen.
+2. What a loop ticket shows (photo), and whether a box can hold mixed products.
+3. Is problem 3 (no link to the hub) still true now the link is built?
+4. Busiest day's pack count.
+5. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
+6. Is the cutting room an approved establishment (health mark) or retail-exempt.
+7. Chilled, frozen or both at labelling time.
