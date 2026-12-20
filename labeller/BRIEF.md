@@ -132,6 +132,20 @@ What this changes [Suggested]:
   - Beef labels also carry "Cut in: UK, [our approval number]" and "Slaughtered in: UK, [abattoir's plant number]" (the abattoir's number comes from the batch). [Rule: Regulation 1760/2000]
   - Our approval number is needed. [To ask]
 
+## Scope
+
+- **First version** [Ben, 20 Dec]: everything needed to switch Centric off at the station:
+  1. Labelling, both ways of starting (batch first or product first), auto-print on stable weight.
+  2. Boxes and pallets, with the Box button (open, edit, reprint loop tickets).
+  3. Finding labels by scan: reprint, void, move, correct, re-weigh.
+  4. Working offline, catching up with the hub afterwards.
+  5. Labels written straight into the hub (Labels, Warehouse Boxes, Pallets, stock).
+- **Later:** the put-away scanner in the picking freezer. [Ben, 20 Dec]
+- **Before anything is built** [Suggested]:
+  1. WOMAG's written answer that our software reading the approved indicator keeps the station legal for trade.
+  2. How our software reads the Dini Argeo indicator (connection and message format) and drives the Honeywell PM45 (printer language). [Check with WOMAG]
+  3. Whether our software runs on the OCM-PRO's own PC beside Centric, or on its own PC or tablet.
+
 ## Software today
 
 - The OCM-PRO came with Centric. Ben's view: "it's rubbish". [Ben, 20 Dec]
