@@ -1,6 +1,6 @@
 # Brief: Butcher Ben labeller (weight labels, boxes and pallets)
 
-Status: questions finished, waiting for Ben's approval. Research in `RESEARCH.md`. Answers given on 20 December 2026.
+Status: approved by Ben, 20 December 2026, including every [Suggested] point (section 11). Research in `RESEARCH.md`. Answers given on 20 December 2026.
 
 Tags: [Ben] Ben said so. [Rule] the law or the build process says so. [Code] read from the admin hub's code (`Butcher-Ben/admin-hub`, commit be69d7c). [Suggested] Claude's idea, not yet agreed. [Assumed] gap filled to keep going. [Check] to confirm with WOMAG or by looking.
 
