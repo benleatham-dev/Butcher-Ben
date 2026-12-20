@@ -72,6 +72,11 @@ What this changes [Suggested]:
   - The Box button also opens pallets: see, add or remove boxes, close a pallet. [Suggested]
 - **Put-away boxes** [Ben, 20 Dec]: mixed cases. Their packs are taken to the picking freezer and each pack is put into the case that holds the rest of that product. So a box can hold mixed products, and the loop ticket lists what's in it.
   - The loop ticket for a put-away box lists each product and its count, in the order of the picking freezer, so the put-away walk is quick. [Suggested]
+- **Two kinds of box** [Ben, 20 Dec]:
+  1. **Single-product cases:** most boxes.
+  2. **Put-away boxes:** mixed cases whose packs are moved into the single-product cases in the picking freezer.
+  - Starting a box: single-product case by default, put-away box as the other choice. If a different product is labelled while a single-product case is open, the station warns and won't add it without a tap to confirm. [Suggested]
+  - Open point: when a put-away box's packs go into single-product cases in the freezer, is that move recorded (scanned) so the hub knows which case each pack is in? [Suggested; to ask later]
 - Hardware: the station has a second printer for loop tickets. [Ben, 20 Dec]
 
 ## Software today
@@ -111,9 +116,10 @@ What this changes [Suggested]:
 
 ## Still to ask
 
-1. Are all boxes put-away boxes, or are some single-product stock cases? What a loop ticket shows (photo), and whether a pallet gets a label.
-2. Is problem 3 (no link to the hub) still true now the link is built?
-3. Busiest day's pack count.
-4. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
-5. Is the cutting room an approved establishment (health mark) or retail-exempt.
-6. Chilled, frozen or both at labelling time.
+1. What a loop ticket shows (photo), and whether a pallet gets a label.
+2. Is moving packs from a put-away box into freezer cases recorded?
+3. Is problem 3 (no link to the hub) still true now the link is built?
+4. Busiest day's pack count.
+5. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
+6. Is the cutting room an approved establishment (health mark) or retail-exempt.
+7. Chilled, frozen or both at labelling time.
