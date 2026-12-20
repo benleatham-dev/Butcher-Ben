@@ -12,6 +12,9 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
 - **No prices on any label.** Nothing is priced per kilo: everything is sold per pack, and turkeys and geese by size band ("4-5kg"), as in the hub. [Ben, 20 Dec; replaces his earlier choice of price-per-kg lines]
   - So the labeller never works out a price. It is a weight labeller, not a weigh-price labeller. [Suggested]
   - This makes the legal question smaller but doesn't remove it: the weight printed on a pack is still a legal measurement, made on an approved scale. [Rule: NAWI Regulations 2016; Check with WOMAG]
+- **Label designs** [Ben, 20 Dec]: a few fixed designs (pack label, loop ticket, pallet label), each with set spaces that fill from the hub. Each product is given a design in the hub. Layout changes are asked for and built in; wording and data are changed in the hub.
+  - Each design is checked once against the legal list (name, weight, dates, storage, business name and address, batch, health mark, origin, allergens) and sizes (weight figures 4 to 6 mm, other text at least 1.2 mm). [Rule; Suggested]
+  - The designs are stored on the printer, so each label sends only the changing fields. [Suggested]
 - Fixed-weight packs come under the average system: average at least the stated weight, no more than 1 in 40 short by more than the tolerance, none short by more than twice it, and records kept. [Rule: Packaged Goods Regulations 2006]
   - The station checks each fixed-weight pack against its target, refuses packs that are too short, and keeps the average-system records from every weighing. [Suggested]
 
