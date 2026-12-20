@@ -1,0 +1,71 @@
+# Custom page note: Labelling run (station)
+
+**Page and app:** Labelling run, labeller in the admin hub. **Kind:** working screen.
+
+1. **The job:** label a batch as fast as packs can be put on and lifted off. [Ben]
+2. **Who and where:** two or three butchers or packers, gloves on, standing at the OCM-PRO touchscreen in the cutting room. [Ben] Screen about 15 inches, landscape. [Assumed]
+3. **How it's done today:** choose batch, then product; each steady pack prints; staff overlap the steps. Settling to label out takes 1 to 2 seconds in Centric, which sets the pace. [Ben]
+4. **Why no template fits:** T15 Scanner task is one step per screen for a 360 px scanner; WeightCapture asks for a tap to take each weight. Neither shows a live weight that prints by itself, with box and pallet counts beside it. [Rule]
+5. **What it must show first:** the weight, very large, and whether the label printed or was refused. [Ben]
+6. **When things fail:** [Suggested]
+   - Scale not sending: weight shows "No reading", grey, nothing prints.
+   - Outside Min or Max, or under the scale's legal minimum: red, buzz, no label, says why.
+   - Printer offline or out of labels: says so in words, stops printing; the weighed pack waits and prints when the printer is back.
+   - Internet down: carries on; "12 labels waiting to send" shows until the hub has them.
+7. **Alternative to the picture:** not a visual screen.
+8. **New parts needed:** a large live weight with print state (a station-size version of WeightCapture); a PIN option on sign-in. Folded back into the design system once they work. [Rule]
+9. **How it will be tried:** Ben and a packer, gloves on, at the station, with the pretend scale first and then dummy packs; good enough = the sign-off checklist in the brief. [Ben]
+
+## Rough options
+
+### A. Weight first
+
+```
++------------------------------------------------------------------------+
+| Labeller · Station 1          Sam Hartley   Online   Printers ready      |
++------------------------------------------------------------------------+
+| Beef mince 500 g  BEE-MINCE-00500-FR-R            [Change product]       |
+| Batch BEE-26-0012-003 · Telfit Farm · Frozen on 20 Dec  [Change batch]  |
++------------------------------------------------+-----------------------+
+|                                                |  [Box: on]  CASE-0187  |
+|                 0.506 kg                       |   18 packs · 9.12 kg   |
+|            Steady · label printed              |  [Pallet: on] PAL-0042 |
+|        Target 500 g · Min 485 g · Max 600 g    |   6 boxes              |
+|                                                |  [Print box label]     |
++------------------------------------------------+-----------------------+
+| This run: 112 packs · 56.90 kg · average 508 g            [Find a label] |
+| Last: 0.506 kg 10:42:07 · 0.511 kg 10:42:04 · 0.498 kg 10:42:01  [End run]|
++------------------------------------------------------------------------+
+```
+
+- Does well: the biggest weight, the least on screen; long runs of one product.
+- Costs: changing product takes 2 taps and a second screen; tap-to-print for mixed packs means 2 taps per pack.
+
+### B. Product buttons beside the weight
+
+```
++------------------------------------------------------------------------+
+| Labeller · Station 1          Sam Hartley   Online   Printers ready      |
+| Batch BEE-26-0012-003 · Telfit Farm · Frozen   [Change batch]            |
+|                                   Print: (Automatic) (Tap product)       |
++-------------------------------------+----------------------------------+
+| [Beef mince 500 g ] [Beef mince 400 g] |          0.506 kg              |
+| [Sirloin 210 g    ] [Braising 875 g ] |   Beef mince 500 g · printed   |
+| [Ribeye           ] [Brisket        ] |   Target 500 · Min 485 · Max 600|
+| [Diced beef 400 g ] [Oxtail         ] |----------------------------------|
+|  products from this batch,            |  [Box: on]    CASE-0187         |
+|  most-used first                      |   18 packs · 9.12 kg            |
+|                                       |  [Pallet: on] PAL-0042 · 6 boxes|
++-------------------------------------+----------------------------------+
+| This run: 112 packs · 56.90 kg      [Find a label]  [Print box label]  [End run] |
++------------------------------------------------------------------------+
+```
+
+- Automatic: tap a product once; every steady pack prints as that product.
+- Tap product: put a pack on, tap its product, it prints.
+- Does well: both ways of printing on one screen; changing product is one tap; suits a beef batch cut into many products.
+- Costs: the weight is smaller (still the largest thing on screen); a wrong tap with gloves is possible, so the chosen product shows in large type under the weight and buttons are at least 64 px.
+
+**Suggested: B.** Both ways of printing are needed [Ben], and one batch gives many products, so switching in one tap matters. Box, Pallet and Find a label open as side panels over either option.
+
+Which option? 1. A  2. B  3. Combine them (say how)

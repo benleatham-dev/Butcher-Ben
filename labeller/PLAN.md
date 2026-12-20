@@ -1,0 +1,59 @@
+# Plan: Butcher Ben labeller
+
+Status: draft for Ben, 20 December 2026. Built only from the approved brief (`BRIEF.md`).
+
+Tags: [Ben] Ben said so. [Rule] the law, the build process or the design system says so. [Code] read from the admin hub. [Suggested] Claude's idea, waiting for Ben's yes. [Assumed] a gap, to check.
+
+---
+
+## 1. Pages and tools, in build order
+
+Station pages run on the OCM-PRO touchscreen, with gloves, in the design system's touch size (`bb-touch`). [Rule]
+
+| # | Page or tool | What it's for | Template | Device |
+|---|---|---|---|---|
+| 1 | **Station copy** (tool) | Keeps products, batches, label designs and open boxes on the station; refreshes itself from the hub. No sending step. | none | Station |
+| 2 | **Sign in** | Scan a staff card, or tap a name and type a PIN. [Ben] | BadgeSignIn, with a PIN added (see risk 5) | Station |
+| 3 | **Start a run** | Choose batch then product, or product then batch. [Ben] | T15 steps, station size [Suggested] | Station |
+| 4 | **Labelling run** | Live weight; prints on steady weight, or when a product is tapped. Both ways. [Ben] | Custom working screen: no template shows a live weight with auto-print [Rule] | Station |
+| 5 | **Pretend scale and printer** (tool) | Lets pages 3 and 4 be tried before WOMAG answers. Never used for real labels. [Suggested] | none | Station |
+| 6 | **Label designs** (tool) | The 4 or 5 pack designs and the loop ticket, stored on the printers, filled from the hub. Each product gets a design in the hub. [Ben] | LabelPreview to check them | Station, hub |
+| 7 | **Real scale and printers** (tool) | Reads the approved Dini Argeo weight and steady flag; drives both Honeywell printers (peel-and-present, label-taken sensor, roll size). [Ben; how Suggested] | none | Station |
+| 8 | **Catch-up to the hub** (tool) | Writes every label, box and pallet into the hub's existing records; holds them while the internet is down. [Ben] | ConnectionStatus shows waiting count | Station, hub |
+| 9 | **Box and Pallet panel** | Open any box or pallet: see, add, remove, move, reprint loop ticket, close. [Ben] | SidePanel over page 4 (T12 entry patterns) | Station |
+| 10 | **Find a label** | Scan any pack: reprint, void, move, correct, re-weigh. [Ben] | SidePanel over page 4, pack history from T14 | Station |
+| 11 | **Put-away** | Scan a freezer case, then each pack into it. Built last. [Ben] | T15 Scanner task | Zebra scanner or phone |
+
+## 2. Main journeys
+
+1. **Run, automatic:** sign in → batch → product → pack on → steady → label prints → lift and stick, next pack already settling → … → End run. [Ben]
+2. **Run, tap to print:** sign in → batch → pack on → tap its product → label prints. For mixed products from one batch. [Ben, first message]
+3. **Box:** tap Box on → every label goes into that case → Box off → Print box label (loop ticket, second printer). With Pallet on, each finished box goes on the pallet. [Ben]
+4. **Fix:** Find a label → scan pack → Reprint, Void, Move, Correct or Re-weigh. Correct and Re-weigh void the old label and print a new one with a new ID. [Ben; Suggested]
+5. **Put-away:** scan freezer case → scan packs → each moves from its put-away box to that case. [Ben]
+
+## 3. Data
+
+- Uses the hub's existing records: packs (variants), batches, Labels, Warehouse Boxes, Pallets. [Code]
+- Adds [Suggested, to check against the hub code before building]:
+  - pack: which label design;
+  - label: who printed it, scale reading, Void and its reason, the label it replaced;
+  - box: single-product case or put-away box.
+- Links: batch → label → box → pallet; label → pack (variant). Put-away: label moves from box to box.
+
+## 4. Key figures (on the run screen, not a list page)
+
+Packs this run, total weight, average weight; open box count and weight; open pallet box count; labels waiting to reach the hub. [Ben; last one Suggested]
+
+## 5. Not in the first version
+
+Prices on labels [Ben]; staff designing label layouts (layout changes are asked for and built) [Ben]; in-line automatic labelling; reports beyond what the hub already has. [Suggested]
+
+## 6. Risks and open questions
+
+1. WOMAG may say our software affects the trade approval. Pages 1 to 6 can be built and tried before their answer; page 7 can't. [Suggested]
+2. Platform probably 12 kg × 5 g: nothing under 100 g, big turkeys may not fit. [Assumed until the rating plate is checked]
+3. The PM45 needs the peel-and-present option and label-taken sensor fitted. [Check with WOMAG]
+4. Screen size of the OCM-PRO touchscreen is not known; sketches assume about 15 inches, landscape. [Assumed]
+5. The design system's sign-in is badge only, no PIN. The brief has name + PIN as well. Add a PIN option to the design system once it works. [Ben; Rule]
+6. The design system's words list shows batch numbers as `BEE-2611-03`; the hub uses `BEE-26-0012-003`. The hub's format is used. [Code]

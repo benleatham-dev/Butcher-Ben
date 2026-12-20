@@ -110,6 +110,7 @@ How the labeller uses it [Suggested]:
    - "Can come from" = same species; manual batches show only their linked products. [Suggested]
    - Products as large buttons, most-used first; batches newest first. [Suggested]
 2. Auto-print the moment the weight is steady.
+   - Or tap to print: put a pack on, tap its product, the label prints. For mixed products from one batch. A switch on the run screen chooses which. [Ben, first message; missed from this brief until 20 Dec 2026]
 3. Weighing never waits for printing: the weight is locked when steady, the label is sent to the printer at once, and the pack can be lifted while it prints. Labels print in the order packs were weighed. [How: Suggested]
 4. The next label waits until the last one is taken from the printer's mouth.
 
