@@ -46,6 +46,17 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
   5. Re-weigh it: back on the scale, new label with the new weight, old one voided.
   - A correction (4) or re-weigh (5) changes what is printed, so the old label is voided and a new label with a new label ID is printed and linked to the old one. [Suggested]
 
+## Scope: first version
+
+- Everything needed to switch Centric off at the station, plus the put-away scanner in the freezer [Ben, 20 Dec]:
+  1. Labelling in both modes (choose then weigh; lock product and auto-print).
+  2. Boxes and pallets, with the Box button.
+  3. Find a label by scanning: reprint, void, move, correct, re-weigh.
+  4. Keeps working offline.
+  5. Labels, boxes and pallets written straight into the hub.
+  6. Put-away scanning in the picking freezer (handheld scanner or phone).
+- Built and signed off one page or tool at a time, put-away scanning last. [Rule: build process]
+
 ## People
 
 - Two or three trained butchers or packers use the station. Any of them can do everything: label, box, pallet, open and edit boxes, reprint. [Ben, 20 Dec]
@@ -116,7 +127,7 @@ What this changes [Suggested]:
   2. **Put-away boxes:** mixed cases whose packs are moved into the single-product cases in the picking freezer.
   - Starting a box: single-product case by default, put-away box as the other choice. If a different product is labelled while a single-product case is open, the station warns and won't add it without a tap to confirm. [Suggested]
   - Moving packs from a put-away box into freezer cases: not recorded today, but wanted, so we always know which case each pack is in. [Ben, 20 Dec]
-    - This happens in the freezer, away from the labeller, so it needs a handheld scanner or phone screen: scan the case, then scan each pack into it; the hub moves the pack from the put-away box to that case. A separate tool, suggested for after the first version. [Suggested]
+    - This happens in the freezer, away from the labeller, so it needs a handheld scanner or phone screen: scan the case, then scan each pack into it; the hub moves the pack from the put-away box to that case. In the first version, built last. [Ben, 20 Dec]
 - Hardware: the station has a second printer for loop tickets. [Ben, 20 Dec]
 
 ## Rules: chilled and frozen
