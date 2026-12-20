@@ -59,6 +59,11 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
 - Timing: as soon as possible; no fixed date. [Ben, 20 Dec]
   - The first thing that can hold it up is WOMAG's written answer on keeping the station's trade approval, and how our software can read the Dini Argeo indicator and drive the printers. Ask now, in parallel with the brief. [Suggested]
 
+## Testing and sign-off
+
+- Test on dummy packs first, then switch over from Centric completely in one go. [Ben, 20 Dec]
+  - Keep Centric installed, unused, for the first few weeks after the switch, so there is a way back if something goes wrong on a busy day. [Suggested]
+
 ## People
 
 - Two or three trained butchers or packers use the station. Any of them can do everything: label, box, pallet, open and edit boxes, reprint. [Ben, 20 Dec]
