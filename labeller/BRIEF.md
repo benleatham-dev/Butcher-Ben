@@ -90,6 +90,9 @@ What this changes [Suggested]:
   - Frozen packs are labelled fresh and go into the blast freezer the same day, so "Frozen on" = the packing date. [Ben, 20 Dec]
   - Best before = packing date + the pack's shelf life in the hub. [Suggested]
 - Labels for frozen packs need freezer-grade glue. [Suggested; test on our packs]
+- **Health mark:** the cutting room is an approved establishment, so the oval identification mark (UK + approval number) goes on every label. [Ben, 20 Dec; Rule]
+  - Beef labels also carry "Cut in: UK, [our approval number]" and "Slaughtered in: UK, [abattoir's plant number]" (the abattoir's number comes from the batch). [Rule: Regulation 1760/2000]
+  - Our approval number is needed. [To ask]
 
 ## Software today
 
@@ -130,7 +133,7 @@ What this changes [Suggested]:
 
 ## Still to ask
 
-1. What a loop ticket shows (photo), and whether a pallet gets a label.
-2. Busiest day's pack count.
-3. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
-4. Is the cutting room an approved establishment (health mark) or retail-exempt.
+1. Our approval number (as printed in the oval mark).
+2. What a loop ticket shows (photo), and whether a pallet gets a label.
+3. Busiest day's pack count.
+4. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
