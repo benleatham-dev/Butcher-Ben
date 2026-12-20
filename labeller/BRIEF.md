@@ -68,6 +68,8 @@ What this changes [Suggested]:
   - The box being filled shows on screen all the time: box number, packs in it, total weight. [Suggested]
   - Packs are added to or removed from an earlier box by scanning their QR code or picking them from the box's list. [Suggested]
   - Every change to a box is recorded in the hub (who, when, what), and the loop ticket can be reprinted. [Suggested]
+- **Pallets work the same way** [Ben, 20 Dec]: tick "pallet"; every box finished while it's ticked goes onto that pallet; untick it and the pallet is done. Packs count into a box, boxes count onto a pallet.
+  - The Box button also opens pallets: see, add or remove boxes, close a pallet. [Suggested]
 - Hardware: the station has a second printer for loop tickets. [Ben, 20 Dec]
 
 ## Software today
@@ -107,10 +109,9 @@ What this changes [Suggested]:
 
 ## Still to ask
 
-1. Pallets: how boxes go onto pallets today, and whether that should be on the same screen.
-2. What a loop ticket shows (photo), and whether a box can hold mixed products.
-3. Is problem 3 (no link to the hub) still true now the link is built?
-4. Busiest day's pack count.
-5. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
-6. Is the cutting room an approved establishment (health mark) or retail-exempt.
-7. Chilled, frozen or both at labelling time.
+1. Can a box hold mixed products? What a loop ticket shows (photo), and whether a pallet gets a label.
+2. Is problem 3 (no link to the hub) still true now the link is built?
+3. Busiest day's pack count.
+4. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
+5. Is the cutting room an approved establishment (health mark) or retail-exempt.
+6. Chilled, frozen or both at labelling time.
