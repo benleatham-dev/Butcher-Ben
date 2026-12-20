@@ -51,7 +51,8 @@ Read from the admin hub's code (`Butcher-Ben/admin-hub`, commit be69d7c, 20 Dec 
 
 What this changes [Suggested]:
 
-1. The hub and Centric do now talk both ways, so problem 3 ("typed in twice") may be partly out of date, or may now be about how clunky the link is. To confirm with Ben.
+1. Problem 3 confirmed as: the link works, but sending products and batches to the scale is too fiddly (dry runs, owner ticks). [Ben, 20 Dec]
+   - With our own labeller there is no sending step: the station keeps its own copy of the hub's products and batches and refreshes it by itself. A product or batch shows on the station as soon as it is ready in the hub (for example, active and with its label details complete). [Suggested]
 2. Replacing Centric means the new labeller must give the hub everything Centric now sends: a unique label ID, product, batch, weight, dates, and box and pallet numbers if Centric's boxing is in use. Stock counts and Shopify stock adjustments depend on it.
 3. Our own labeller could write labels straight into the hub, with no feed in between, and keep the same Labels, boxes and pack story QR.
 4. "Lines sold by the kilo": confirmed none; no prices on labels. [Ben, 20 Dec]
@@ -118,8 +119,7 @@ What this changes [Suggested]:
 ## Still to ask
 
 1. What a loop ticket shows (photo), and whether a pallet gets a label.
-2. Is problem 3 (no link to the hub) still true now the link is built?
-3. Busiest day's pack count.
-4. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
-5. Is the cutting room an approved establishment (health mark) or retail-exempt.
-6. Chilled, frozen or both at labelling time.
+2. Busiest day's pack count.
+3. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
+4. Is the cutting room an approved establishment (health mark) or retail-exempt.
+5. Chilled, frozen or both at labelling time.
