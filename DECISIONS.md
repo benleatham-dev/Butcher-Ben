@@ -205,4 +205,4 @@
 - On Ben's "change if not correct", these product details (bb_cut) were changed:
   - Beef Mince, Fortified Beef Mince and Lamb Mince cooking time (time_band) went from "Over 2 hours" to "20 to 45 min". cook_minutes_est was left as it was, because the theme doesn't use it.
   - Lamb Neck (1 x 920g) portions went from 2 to 4. The Review page's portion total for the box uses this number too.
-- These were checked and left as they are: Pork Chump (365g steak = 2 portions), Lamb Chops (2–3 chops per pack = 1 portion), and the free meat Beef Mince (not touched).
+- Pork Chump is NOT right as it stands (3 x 365g, "1 steak per pack", 2 portions per pack). Ben will say what each pack holds; left for now. Checked and left as they are: Lamb Chops (2–3 chops per pack = 1 portion), and the free meat Beef Mince (not touched).
