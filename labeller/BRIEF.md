@@ -55,6 +55,10 @@ What this changes [Suggested]:
 3. Our own labeller could write labels straight into the hub, with no feed in between, and keep the same Labels, boxes and pack story QR.
 4. "Lines sold by the kilo" (turkeys, cockerels) needs confirming: the hub sells them by size band, not per kilo.
 
+- **Boxing and pallets:** packs are scanned into boxes, and boxes onto pallets, in Centric. Not despatch. [Ben, 20 Dec]
+  - So replacing Centric's labelling also means replacing its boxing and pallets: if the new labeller prints the labels, Centric no longer knows the packs and can't box them. Boxing and pallets move into the new system, or the changeover waits until they can. [Suggested]
+  - The hub already keeps Warehouse Boxes and Pallets from Centric's numbers, so they have a home. [Code: centricLabels.ts]
+
 ## Software today
 
 - The OCM-PRO came with Centric. Ben's view: "it's rubbish". [Ben, 20 Dec]
@@ -92,8 +96,8 @@ What this changes [Suggested]:
 
 ## Still to ask
 
-1. Is Centric also used for boxing, pallets or despatch (box and pallet numbers)?
-2. Is anything actually priced per kilo, given the hub sells turkeys by size band?
+1. Is anything actually priced per kilo, given the hub sells turkeys by size band?
+2. How boxing and pallets work today, step by step (where, when, which scanner, box and pallet labels).
 3. Is problem 3 (no link to the hub) still true now the link is built?
 4. Busiest day's pack count.
 5. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
