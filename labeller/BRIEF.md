@@ -87,6 +87,8 @@ What this changes [Suggested]:
 - The hub already holds this per pack: Storage (FR frozen / CH chilled, also inside the SKU), Shelf Life (days) and Storage Advice. So the station takes it from the hub; nobody chooses it at the scale. [Code: catalogue.ts]
 - Chilled packs: "Use by" = packed date + shelf life. [Rule; Suggested for the sum]
 - Frozen packs: "Frozen on" date and "Best before" date, plus "Do not refreeze once defrosted". [Rule: Annex III point 6 of 1169/2011; wording Suggested]
+  - Frozen packs are labelled fresh and go into the blast freezer the same day, so "Frozen on" = the packing date. [Ben, 20 Dec]
+  - Best before = packing date + the pack's shelf life in the hub. [Suggested]
 - Labels for frozen packs need freezer-grade glue. [Suggested; test on our packs]
 
 ## Software today
@@ -128,8 +130,7 @@ What this changes [Suggested]:
 
 ## Still to ask
 
-1. Frozen packs: labelled before or after freezing, and so which date is the "Frozen on" date.
-2. What a loop ticket shows (photo), and whether a pallet gets a label.
-3. Busiest day's pack count.
-4. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
-5. Is the cutting room an approved establishment (health mark) or retail-exempt.
+1. What a loop ticket shows (photo), and whether a pallet gets a label.
+2. Busiest day's pack count.
+3. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
+4. Is the cutting room an approved establishment (health mark) or retail-exempt.
