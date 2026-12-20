@@ -34,12 +34,14 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
   4. The screens are confusing for staff.
   5. It's unreliable: crashes, freezes, printing errors.
   6. It costs too much for what it does.
+- Labelling is done on the OCM-PRO with Centric today, every day, despite these problems. [Ben, 20 Dec]
+  - So the new labeller replaces Centric on a working line: changeover must not stop packing (run both side by side until the new one is trusted). [Suggested]
 - So the new labeller must be: fast (fewest taps, quick print), easy to change label designs, fed from the admin hub, simple screens, reliable, and not carry a costly licence. [Suggested, from the list above]
 - The station's trade approval may cover Centric as the program that works out and prints weight and price. Replacing it needs WOMAG's written answer on what keeps the approval. [Suggested; Check with WOMAG]
 
 ## Still to ask
 
-1. How labelling is done today (Centric, another way, or not yet).
+1. Step by step, how a run is labelled in Centric today (Ben's words, with a real example).
 2. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
 3. Is the cutting room an approved establishment (health mark) or retail-exempt.
 4. Packs a day and the busiest hour.
