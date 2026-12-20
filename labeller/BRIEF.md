@@ -17,6 +17,8 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
   - The designs are stored on the printer, so each label sends only the changing fields. [Suggested]
   - At least 4 or 5 pack-label designs are needed. [Ben, 20 Dec] Which ones: to ask.
   - Different label sizes are used. [Ben, 20 Dec] Sizes (width × height in mm) and when rolls are swapped: to ask.
+  - Rolls are swapped rarely: most products use one main size, and the few others are labelled together in one go. [Ben, 20 Dec]
+  - When the roll is changed, staff tap the size now loaded; if a product needs a different size, the station says which roll to load instead of printing. [Suggested]
   - The printer holds one roll at a time, so a design is tied to a label size, and the station should check the roll loaded matches the product's design before printing, so a label never prints squashed or cut off. [Suggested]
 - Fixed-weight packs come under the average system: average at least the stated weight, no more than 1 in 40 short by more than the tolerance, none short by more than twice it, and records kept. [Rule: Packaged Goods Regulations 2006]
   - The station checks each fixed-weight pack against its target, refuses packs that are too short, and keeps the average-system records from every weighing. [Suggested]
