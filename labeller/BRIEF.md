@@ -91,6 +91,8 @@ What this changes [Suggested]:
   4. The screens are confusing for staff.
   5. It's unreliable: crashes, freezes, printing errors.
   6. It costs too much for what it does.
+  7. Its API doesn't cover everything we might want to do; our own system would be much more flexible. [Ben, 20 Dec]
+     - Example from the hub's code: Centric refuses to add to a lot that already exists, so the hub has to resend the whole stock with REPLACE to change a manual lot's weight. [Code: scaleReplace.ts, CLAUDE.md]
 - Labelling is done on the OCM-PRO with Centric today, every day, despite these problems. [Ben, 20 Dec]
   - So the new labeller replaces Centric on a working line: changeover must not stop packing (run both side by side until the new one is trusted). [Suggested]
 - A run today, in Ben's words [Ben, 20 Dec]:
