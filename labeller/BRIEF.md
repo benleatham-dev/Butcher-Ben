@@ -18,12 +18,18 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
 
 - Station: WOMAG OCM-PRO, which includes an approved Dini Argeo indicator, an industrial touchscreen PC (Windows IoT) and a Honeywell PM45 label printer. [Ben, 20 Dec; parts from WOMAG's product page]
   - So the approved scale, PC and printer are already on site. The open question is the software. [Suggested]
+- Platform: 30 kg × 10 g. [Ben, 20 Dec]
+  - Weights go up in 10 g steps, and the smallest weight it can legally label (Min) is 20 steps = 200 g. [Rule: OIML R76, Class III]
+  - Packs under 200 g cannot be labelled with their weight from this scale. [Rule]
+  - For fixed-weight packs of 200 to 300 g the legal tolerance is 9 g, which is finer than the scale's 10 g step, so short packs may not be caught reliably. [Suggested; Check with WOMAG and Trading Standards]
+  - [Check] Is it a dual-range model (rating plate showing e.g. Max 15/30 kg, e = 5/10 g)? If so, the lower range weighs in 5 g steps and Min is 100 g.
 
 ## Still to ask
 
-1. What software came with the OCM-PRO (Centric, WOMAG's own, none) and the platform size.
-2. Is the cutting room an approved establishment (health mark) or retail-exempt.
-3. Packs a day and the busiest hour.
-4. Where product data lives today.
-5. Chilled, frozen or both at labelling time.
-6. How lines sold by the kilo are charged online (estimate then adjust, or weighed before payment).
+1. What software came with the OCM-PRO (Centric, WOMAG's own, none).
+2. Smallest pack weight we label (anything under 200 g?).
+3. Is the cutting room an approved establishment (health mark) or retail-exempt.
+4. Packs a day and the busiest hour.
+5. Where product data lives today.
+6. Chilled, frozen or both at labelling time.
+7. How lines sold by the kilo are charged online (estimate then adjust, or weighed before payment).
