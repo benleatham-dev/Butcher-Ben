@@ -199,3 +199,10 @@
 | 19 Dec 2026 | No code freeze over Christmas. Website changes carry on as normal, each with Ben's yes as before | [Ben] "no". The freeze was only Grant's suggestion in the one-time box plan (16 Dec), with no end date written down |
 | 19 Dec 2026 | How it works and Christmas page titles at the standard page title size; Our Range meat headings (Beef, Lamb, Pork…) in IM Fell (theme PR 124) | [Ben] asked for all three. The Christmas headings were already IM Fell; its body text is still Libre Baskerville (asked, not answered) |
 | 19 Dec 2026 | Comparison table on the home page and How it works: ticks instead of "Best in class", dashes kept (theme PR 125). Pictures: mockups/compare-ticks-computer.png and -phone.png | [Ben] asked. Open: home says £28.36/kg and How it works £26.98/kg for Butcher Ben; prices dated 19/8/2026 |
+
+## 20 Dec 2026: Fill your box filters live (theme PR 162), and cut details corrected
+- The filters went live on Ben's yes. Off switch: Theme settings → Box builder → "Filters on Fill your box". Screenshots: mockups/filters-built-*.png.
+- On Ben's "change if not correct", these product details (bb_cut) were changed:
+  - Beef Mince, Fortified Beef Mince and Lamb Mince cooking time (time_band) went from "Over 2 hours" to "20 to 45 min". cook_minutes_est was left as it was, because the theme doesn't use it.
+  - Lamb Neck (1 x 920g) portions went from 2 to 4. The Review page's portion total for the box uses this number too.
+- These were checked and left as they are: Pork Chump (365g steak = 2 portions), Lamb Chops (2–3 chops per pack = 1 portion), and the free meat Beef Mince (not touched).
