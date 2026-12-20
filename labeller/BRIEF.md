@@ -24,9 +24,14 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
   - Fixed-weight packs: 5 g steps are fine against the legal allowances from 200 g up (9 g or more). Packs of 100 to 200 g are marginal (allowance 4.5 to 9 g). [Suggested; Check with WOMAG]
   - Largest item: 12 kg, on a 230 × 330 mm plate. Big turkeys may be too heavy or overhang the plate. [Suggested]
 
+## Software today
+
+- The OCM-PRO came with Centric. Ben's view: "it's rubbish". [Ben, 20 Dec]
+- The station's trade approval may cover Centric as the program that works out and prints weight and price. Replacing it needs WOMAG's written answer on what keeps the approval. [Suggested; Check with WOMAG]
+
 ## Still to ask
 
-1. What software came with the OCM-PRO (Centric, WOMAG's own, none).
+1. What is wrong with Centric, in Ben's words.
 2. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
 3. Is the cutting room an approved establishment (health mark) or retail-exempt.
 4. Packs a day and the busiest hour.
