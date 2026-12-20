@@ -24,6 +24,12 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
   - Fixed-weight packs: 5 g steps are fine against the legal allowances from 200 g up (9 g or more). Packs of 100 to 200 g are marginal (allowance 4.5 to 9 g). [Suggested; Check with WOMAG]
   - Largest item: 12 kg, on a 230 × 330 mm plate. Big turkeys may be too heavy or overhang the plate. [Suggested]
 
+## Volume
+
+- A normal day: roughly 500 to over 1,000 packs. [Ben, 20 Dec]
+- Busiest day (e.g. Christmas): not yet given.
+- At this volume, saving 1 to 1.5 seconds a pack is roughly 10 to 25 minutes of labelling a day. [Suggested, worked out from Ben's figures]
+
 ## Software today
 
 - The OCM-PRO came with Centric. Ben's view: "it's rubbish". [Ben, 20 Dec]
@@ -61,7 +67,7 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
 
 ## Still to ask
 
-1. Packs labelled a day, on the busiest day, and in the busiest hour.
+1. Busiest day's pack count.
 2. Smallest pack weight we label (anything under 100 g?), and the heaviest turkey.
 3. Is the cutting room an approved establishment (health mark) or retail-exempt.
 4. Where product data lives today.
