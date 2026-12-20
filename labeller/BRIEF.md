@@ -19,6 +19,8 @@ Tags: [Ben] Ben said so. [Rule] the law or design system says so. [Suggested] Cl
 
 - Two or three trained butchers or packers use the station. Any of them can do everything: label, box, pallet, open and edit boxes, reprint. [Ben, 20 Dec]
 - Each label and box change still records who did it. [Suggested]
+- Signing in at the station: scan a staff card with the barcode scanner, or tap your name and type a short PIN (for a forgotten card). [Ben, 20 Dec]
+  - The person stays signed in until the next person scans or signs in. [Suggested]
 
 ## Hardware
 
