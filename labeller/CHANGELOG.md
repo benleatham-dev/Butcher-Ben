@@ -99,6 +99,7 @@ Ben answered that the hub's formats 8, 9 and 10 are three designs all on the sam
 2. Driven in a browser with no errors: mince then diced beef on the main roll; a different size loaded, the stop shown, the main roll loaded again, nothing printed until the pack went back on; Fresh still prints "Use by".
 3. The layout check over nine batches was run again on both rolls: nothing overlaps, overflows or is cut off. The slice 1 browser checks still pass. The updated page was opened in the real viewer: it loads with no errors.
 
+**Answered afterwards.** Every pack label is the main size, so the check is a safety net only. No change to the prototype was needed. [Ben]
+
 **Still not known.**
-1. Which products, if any, print on a size other than the main one. The hub holds a design number for each pack but no label size, so the station cannot yet tell from the hub. [Ben to say]
-2. The label sizes in mm, and whether the station can read the loaded roll's length back from the printer. [Check with WOMAG]
+1. The label sizes in mm, and whether the station can read the loaded roll's length back from the printer. [Check with WOMAG]
