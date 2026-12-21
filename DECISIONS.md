@@ -251,3 +251,9 @@
 ## 21 Dec 2026: last 9 steaks moved to the "N x Wg steaks / (Packed individually)" card format (product data, live)
 - Beef Chuck 4 x 200g; Beef Delmonico 3 x 190g; Beef Hanger 2 x 340g; Pork Ribeye 3 x 235g; Lamb Leg Gigot 2 x 360g; Greek Herb Lamb Gigot 2 x 255g; Char Siu, Gochujang and Jerk Pork 4 x 250g. Line 2 "(Packed individually)" on all.
 - Old values were e.g. "4 steaks (1 per pack)" / "200g steaks" (undo: put those back).
+
+## 21 Dec 2026: Choose your box, clearer crossed-out price (theme PR 167, live)
+- Buy once price on each size card: raised like a superscript, 85% size, darker, with a hand-drawn red pen stroke (Ben: "as natural and organic as possible").
+- Green "Save £x a box" label and yearly-saving strip were mocked up and turned down ("too unsubtle").
+- Phones: price and tick on the box-name line so "from £x a portion" stays on one line. Tablets: Popular / Best value label moved left.
+- Pictures: mockups/strike-hand-*.png (earlier rounds: savings-*, strike-*, strike-diag-*). Undo: revert theme PR 167.
