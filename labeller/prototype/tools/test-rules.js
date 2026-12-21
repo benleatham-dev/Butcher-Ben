@@ -40,5 +40,30 @@ t('quick buttons work for every pack in the hub copy', () => {
   }
   console.log('    packs with no room for a light pack: ' + noLight + ' of ' + d.packs.length);
 });
+t('a hand-made batch linked to a product offers only that product', () => {
+  const d = require('../data.json');
+  const sub = d.subs.find(s => s.code === 'PorkChipolatas');
+  const o = R.offered(d.packs, sub);
+  assert.strictEqual(o.linked, true);
+  assert.deepStrictEqual(o.packs.map(p => p.name), ['Pork Chipolata Sausages 400g']);
+});
+t('a hand-made batch with no product link offers its whole class and says it is not linked', () => {
+  const d = require('../data.json');
+  const sub = d.subs.find(s => s.code === 'UnsmokedLardons');
+  const o = R.offered(d.packs, sub);
+  assert.strictEqual(o.linked, false);
+  assert.ok(o.packs.length > 1 && o.packs.every(p => p.cls === 'CUR'));
+});
+t('a batch from a kill offers every product of its class', () => {
+  const d = require('../data.json');
+  const sub = d.subs.find(s => s.code === '0000771707');
+  const o = R.offered(d.packs, sub);
+  assert.strictEqual(o.linked, true);
+  assert.strictEqual(o.packs.length, d.packs.filter(p => p.cls === 'POR').length);
+});
+t('no hand-made batch is linked to a product outside its own class', () => {
+  const d = require('../data.json'); const byId = {}; d.packs.forEach(p => { byId[p.id] = p; });
+  for (const s of d.subs) for (const id of (s.products || [])) assert.strictEqual(byId[id].cls, s.cls, s.code + ' -> ' + byId[id].name);
+});
 t('kg shows three decimals', () => assert.strictEqual(R.kg(405), '0.405'));
 console.log(n + ' checks passed');

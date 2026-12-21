@@ -236,7 +236,7 @@
   // ---------------------------------------------------------------- run screen (drawings 2, 3 and 5)
   function runModel(db, s) {
     var run = s.run, sub = db.subs[run.subId];
-    var all = db.allPacks.filter(function (p) { return p.cls === sub.cls; });
+    var offer = R.offered(db.allPacks, sub), all = offer.packs;
     var groups = (db.groupOrder[sub.clsName] || []).filter(function (g) { return all.some(function (p) { return p.group === g; }); });
     var showTabs = groups.length > 0 && all.length > 8;
     var mine = printedFor(s, sub).by;
@@ -266,7 +266,8 @@
     var page = Math.min(run.page, pages - 1);
     var items = pages > 1 ? list.slice(page * 7, page * 7 + 7) : list;
     return { sub: sub, all: all, groups: groups, showTabs: showTabs, tab: tab, list: list, items: items, pages: pages, page: page,
-      empty: empty, count: count, grams: grams };
+      empty: empty, count: count, grams: grams,
+      note: !offer.linked && all.length ? 'No product link yet, so all are shown.' : null };
   }
 
   function WeightCard(props) {
@@ -384,7 +385,7 @@
   function RunScreen(props) {
     var s = props.s, db = props.db, act = props.act, run = s.run;
     var m = runModel(db, s), sub = m.sub;
-    var detail = [sub.type === 'Manual' ? 'Hand-made' : sub.farm, sub.breed, sub.killed ? 'killed ' + fmtDate(sub.killed, db.snapshot) : null].filter(Boolean).join(' · ');
+    var detail = m.note || [sub.type === 'Manual' ? 'Hand-made' : sub.farm, sub.breed, sub.killed ? 'killed ' + fmtDate(sub.killed, db.snapshot) : null].filter(Boolean).join(' · ');
     var hint = run.mode === 'auto' ? 'Tap once. Every steady pack prints as that product.' : 'Put a pack on, then tap its product to print.';
     var modeBtn = function (mode, label) {
       return html`<button type="button" aria-pressed=${run.mode === mode} class=${'gtab' + (run.mode === mode ? ' gtab-on' : '')} style=${st('flex: none; height: 48px; padding: 0 var(--space-4)')}
@@ -408,12 +409,26 @@
       </button>`;
     }
 
+    // A long product name must still fit its button: step the name's type down until it does.
+    React.useLayoutEffect(function () {
+      var sizes = [[20, 24], [17, 20], [15, 18], [13, 16]];
+      Array.prototype.forEach.call(document.querySelectorAll('.tile'), function (tile) {
+        var name = tile.querySelector('.tile-name'), left = tile.querySelector('.tile-l');
+        if (!name || !left) return;
+        for (var i = 0; i < sizes.length; i++) {
+          name.style.fontSize = i ? sizes[i][0] + 'px' : '';
+          name.style.lineHeight = i ? sizes[i][1] + 'px' : '';
+          if (left.scrollHeight <= left.clientHeight + 1 && tile.scrollHeight <= tile.clientHeight + 1) break;
+        }
+      });
+    });
+
     var last = run.labels.slice(0, 3).map(function (l) { return R.kg(l.net) + ' kg at ' + fmtTime(l.at); }).join(' · ') || 'None yet';
 
     return html`<${React.Fragment}>
       <div style=${st('flex: none; display: flex; align-items: center; gap: var(--space-5); padding: var(--space-3) var(--space-5); background: var(--surface); border-bottom: 1px solid var(--line)')}>
-        <div class="cell">
-          <span class="caption muted nowrap">${sub.master ? 'Sub-batch of ' + sub.master : 'Batch · ' + sub.clsName}</span>
+        <div class="cell" style=${st('flex: none')}>
+          <span class="caption muted nowrap">${sub.master ? 'Sub-batch of ' + sub.master : (sub.type === 'Manual' ? 'Hand-made batch · ' : 'Batch · ') + sub.clsName}</span>
           <span class="section-title nowrap">${sub.code}</span>
         </div>
         <span class="body muted ell" style=${st('flex: 0 1 auto')}>${detail}</span>

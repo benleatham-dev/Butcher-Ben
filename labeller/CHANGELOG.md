@@ -2,6 +2,14 @@
 
 Newest first. Each entry says what was built, how it was checked and what differs from the signed-off drawings.
 
+## 21 Dec 2026: change to slice 1 after Ben's answer
+
+1. **A hand-made batch offers only its own product.** [Ben] PorkChipolatas now shows one button, Pork Chipolata Sausages 400g, and bacon cannot be found from it. The link is a first pass by name (`BATCH-PRODUCTS.md`) [Assumed]. A hand-made batch with no match shows its whole class and its batch bar says "No product link yet, so all are shown".
+2. **Fault fixed: long product names spilled out of their buttons** (for example "Smoked York Gammon Joint 920g", "Calabrian Style Fennel and Chilli Sausages 440g"). A long name now steps down in size until it fits. Found while checking the change above; it was in the first version of slice 1.
+3. The batch bar says "Hand-made batch" above a hand-made batch's code.
+
+Checked: 43 logic checks pass (4 new, for which products a batch offers). Driven in a browser again: every product button of every batch in production fits; a linked batch, an unlinked batch and a kill batch each offer the right products; no errors.
+
 ## 21 Dec 2026: prototype slice 1
 
 **What it is.** A working copy of the station screen in a browser, private to Ben: https://claude.ai/artifact/8bPJeoq84qFs59WpMtMg7y

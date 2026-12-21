@@ -7,6 +7,7 @@ each the rows of one SELECT on the hub's core database. Nothing is written to th
 import json, sys, os, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scale_groups import G, NOTABS
+from batch_products import products_for
 
 src, snap = sys.argv[1], sys.argv[2]
 load = lambda n: json.load(open(os.path.join(src, n + '.json')))
@@ -73,6 +74,7 @@ for p in out_packs:
 snap_d = datetime.date.fromisoformat(snap)
 week_ago = (snap_d - datetime.timedelta(days=7)).isoformat()
 master_by_id = {m['id']: m for m in masters}
+active_products = {p['product'] for p in out_packs}
 out_subs = []
 for s in subs:
     if s['archived_at'] or (s['c_status'] or 'Open') != 'Open':
@@ -90,6 +92,10 @@ for s in subs:
         'killed': s['c_slaughter_date'] or (m['c_slaughter_date'] if m else None),
         'created': created, 'labels': st['n'], 'grams': st['g'], 'first': st['first'], 'last': st['last'],
         'counts': st['packs'], 'live': live})
+    # a hand-made batch offers only its own products [Ben]; which ones is a first pass by name [Assumed]
+    if s['c_batch_type'] == 'Manual' and not (s['c_code'] or '').upper().endswith('NOBATCH'):
+        names = products_for(s['c_code'] or '', active_products)
+        out_subs[-1]['products'] = [p['id'] for p in out_packs if p['product'] in names]
 
 data = {
     'snapshot': snap,

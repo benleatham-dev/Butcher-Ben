@@ -94,9 +94,19 @@
     return null;
   }
 
+  // Which products a batch offers on the scale.
+  //   A hand-made batch linked to products offers only those. [Ben, 21 Dec 2026]
+  //   Any other batch offers the products of its class.
+  // Returns { packs, linked }: linked is false for a hand-made batch with no product link yet.
+  function offered(allPacks, sub) {
+    var ids = sub.products;
+    if (ids && ids.length) return { packs: allPacks.filter(function (p) { return ids.indexOf(p.id) >= 0; }), linked: true };
+    return { packs: allPacks.filter(function (p) { return p.cls === sub.cls; }), linked: !ids };
+  }
+
   function kg(grams) { return (grams / 1000).toFixed(3); }
 
-  var api = { decide: decide, printerSlot: printerSlot, takeLabel: takeLabel, sampleNet: sampleNet, kg: kg, g: g,
+  var api = { decide: decide, printerSlot: printerSlot, takeLabel: takeLabel, sampleNet: sampleNet, offered: offered, kg: kg, g: g,
     SCALE_STEP_G: SCALE_STEP_G, SCALE_MIN_G: SCALE_MIN_G };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.LabellerRules = api;
