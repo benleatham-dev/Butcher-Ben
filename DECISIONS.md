@@ -257,3 +257,10 @@
 - Green "Save £x a box" label and yearly-saving strip were mocked up and turned down ("too unsubtle").
 - Phones: price and tick on the box-name line so "from £x a portion" stays on one line. Tablets: Popular / Best value label moved left.
 - Pictures: mockups/strike-hand-*.png (earlier rounds: savings-*, strike-*, strike-diag-*). Undo: revert theme PR 167.
+
+## 21 Dec 2026: Review, delivery date ready ticked and promise beside Checkout (theme PR 168)
+- Why: from 6 to 21 Dec, 231 people reached Review and 48 tapped Checkout. Checkout was greyed out until a date was chosen.
+- The first available weekday is ticked when Review opens (never a Saturday, which can cost more). Ben's wording: "We've selected the next date for you. Tap another to change if it suits you better." It goes once they tap a date.
+- "100% satisfaction guarantee" and "Pause, change or cancel anytime" sit under Checkout and along the top of the phone bar, which also shows the first delivery date. Buy once: the guarantee with "One box, no subscription".
+- Compare later: the share of people on Review who tap Checkout (21% before this change).
+- Pictures: mockups/review-date-*.png. Undo: revert theme PR 168.
