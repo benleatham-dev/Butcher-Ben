@@ -229,3 +229,4 @@
 - Lamb Chops: "2 x 300g packs" / "(2–3 chops per pack)".
 - Sausages (13), new format (21 Dec): "3 x 440g packs" / "(6 sausages per pack)". Chipolatas say "(8 chipolatas per pack)". Cocktail Sausages are unchanged.
 - Back bacon: "4 x 220g packs" / "(Approx 8–10 rashers per pack)". Smoked Back is the same but with 215g packs (the 8–10 count is assumed to match). Streaky (both): "5 x 205g packs" with no second line until the rasher count is known (the old "205g packs" line was removed).
+- Streaky (both): line 2 "(Approx 7–10 rashers per pack)" (Ben, 21 Dec).
