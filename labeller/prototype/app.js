@@ -1,5 +1,6 @@
 // Labeller prototype, slice 1: pick a batch in production, label packs with a pretend scale, end the run.
 // The screens follow the signed-off drawings 1a, 2, 3 and 5 on the "Labeller screens" canvas.
+// Added 21 Dec 2026 after Ben's request: a Frozen/Fresh control and a check on the roll in the printer.
 // The rules are in rules.js and the run logic in machine.js; this file only draws the state.
 (function () {
   'use strict';
@@ -86,7 +87,8 @@
 
   // ---------------------------------------------------------------- shared bars
   function TopBar(s) {
-    var printer = s.printer.mouth ? Pill('warning', 'Pretend printer: take the label', true) : Pill('success', 'Pretend printer: Ready', true);
+    var roll = ' · Roll: format ' + s.roll;
+    var printer = s.printer.mouth ? Pill('warning', 'Pretend printer: take the label' + roll, true) : Pill('success', 'Pretend printer: Ready' + roll, true);
     return html`<div style=${st('height: 56px; flex: none; display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-5); background: var(--surface); border-bottom: 1px solid var(--line)')}>
       <span class="section-title">Labeller</span>
       <span class="body muted">Station 1</span>
@@ -236,14 +238,25 @@
   // ---------------------------------------------------------------- run screen (drawings 2, 3 and 5)
   function runModel(db, s) {
     var run = s.run, sub = db.subs[run.subId];
-    var offer = R.offered(db.allPacks, sub), all = offer.packs;
+    var offer = R.offeredFor(db.allPacks, sub, run.storage), all = offer.packs;
+    var twin = {};
+    db.allPacks.forEach(function (p) { if (R.isFresh(p)) twin[p.product] = true; });
+    // a pack that cannot be labelled on this setting, and why
+    function off(p) {
+      if ((p.st || 'FR') === run.storage) return null;
+      if (run.storage === 'CH') return twin[p.product] ? 'Frozen pack' : 'No fresh pack';
+      return 'Fresh pack';
+    }
+    var live = all.filter(function (p) { return !off(p); });
     var groups = (db.groupOrder[sub.clsName] || []).filter(function (g) { return all.some(function (p) { return p.group === g; }); });
     var showTabs = groups.length > 0 && all.length > 8;
     var mine = printedFor(s, sub).by;
     function runN(p) { return mine[p.id] ? mine[p.id][0] : 0; }
     function count(p) { return (sub.counts[p.id] ? sub.counts[p.id][0] : 0) + runN(p); }
     function grams(p) { return (sub.counts[p.id] ? sub.counts[p.id][1] : 0) + (mine[p.id] ? mine[p.id][1] : 0); }
-    var tab = showTabs ? (run.tab || groups[0]) : null;
+    // on Fresh, open on the first group that has something to label
+    var firstTab = groups.filter(function (g) { return live.some(function (p) { return p.group === g; }); })[0] || groups[0];
+    var tab = showTabs ? (run.tab || firstTab) : null;
     var list, empty = null;
     if (run.searching) {
       var words = run.q.toLowerCase().split(' ').filter(Boolean);
@@ -257,16 +270,20 @@
       list = all.filter(function (p) { return p.group === tab; });
     } else {
       list = all.slice();
-      if (!list.length) empty = 'No ' + sub.clsName + ' products are set up for labelling in the hub.';
+      if (!list.length) empty = offer.fresh
+        ? 'No frozen ' + sub.clsName + ' products are set up in the hub. This batch has fresh products: tap Change, next to Frozen.'
+        : 'No ' + sub.clsName + ' products are set up for labelling in the hub.';
     }
-    list = list.slice().sort(run.sort === 'used'
+    var order = run.sort === 'used'
       ? function (a, b) { return (b.used + runN(b)) - (a.used + runN(a)) || byName(a, b); }
-      : byName);
+      : byName;
+    // what can be labelled comes first; greyed-out products follow
+    list = list.slice().sort(function (a, b) { return (off(a) ? 1 : 0) - (off(b) ? 1 : 0) || order(a, b); });
     var pages = list.length > 8 ? Math.ceil(list.length / 7) : 1;
     var page = Math.min(run.page, pages - 1);
     var items = pages > 1 ? list.slice(page * 7, page * 7 + 7) : list;
     return { sub: sub, all: all, groups: groups, showTabs: showTabs, tab: tab, list: list, items: items, pages: pages, page: page,
-      empty: empty, count: count, grams: grams,
+      empty: empty, count: count, grams: grams, off: off, fresh: offer.fresh,
       note: !offer.linked && all.length ? 'No product link yet, so all are shown.' : null };
   }
 
@@ -278,6 +295,7 @@
     var meat = scale ? 'Meat weight. On the scale ' + R.kg(scale.gross) + ' kg, packaging ' + M.PACKAGING_G + ' g taken off.' : '';
     var waiting = s.printer.waiting ? ' Its label is waiting: take the one in the printer.' : '';
     var v = { tone: null, icon: 'scale', status: '', value: net == null ? '0.000' : R.kg(net), cap: '', right: pack ? pack.name : 'No product chosen', body: meat, button: null, dim: net == null };
+    var again = run.mode === 'auto' ? 'put the pack on again' : 'tap the product again';
     if (!w) {
       if (run.mode === 'auto') v.status = run.packId ? 'Ready. Put a pack on the scale.' : 'Choose a product, then put a pack on the scale.';
       else v.status = 'Put a pack on the scale, then tap its product.';
@@ -303,6 +321,12 @@
       v.body = 'Printed at ' + R.kg(w.d.net) + ' kg, ' + R.g(w.d.overBy) + ' over the maximum of ' + R.g(pack.max) + '.' + waiting;
     } else if (w.kind === 'refused') {
       v.tone = 'danger'; v.icon = 'alert'; v.status = w.d.title; v.cap = 'Not printed'; v.body = w.d.body;
+    } else if (w.kind === 'roll') {
+      v.tone = 'danger'; v.icon = 'alert'; v.status = 'No label. Load the format ' + w.need + ' roll.'; v.cap = 'Not printed';
+      v.body = 'This product prints on label format ' + w.need + '. The printer has the format ' + w.have + ' roll in. Change the roll, then ' + again + '.';
+    } else if (w.kind === 'rollDone') {
+      v.tone = 'info'; v.icon = 'check'; v.status = 'Format ' + w.need + ' roll loaded. Now ' + again + '.'; v.cap = 'Not printed yet';
+      v.body = 'Nothing prints while the roll is being changed.';
     } else if (w.kind === 'blocked') {
       v.tone = 'warning'; v.icon = 'alert'; v.status = 'Take the label. This pack has not been weighed.'; v.cap = 'Waiting as'; v.words = 'Not weighed';
       v.body = 'One label is in the printer and one is waiting. Take the label from the printer and this pack is weighed.';
@@ -310,6 +334,16 @@
     var bg = v.tone ? 'var(--' + v.tone + '-soft)' : 'var(--surface)';
     var edge = v.tone ? '2px solid var(--' + v.tone + ')' : '2px solid var(--line-strong)';
     var ink = v.tone ? 'var(--' + v.tone + ')' : 'var(--ink-muted)';
+    // the date this product's label carries, so a wrong Frozen/Fresh setting shows before the label is out
+    var dateLine = null;
+    if (pack) {
+      var ld = R.labelDate(pack, Date.now()), fresh = R.isFresh(pack);
+      // wraps onto two lines when a wide weight leaves little room beside it
+      dateLine = html`<span class="body" style=${st('display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--space-2); justify-content: flex-end')}>
+        ${fresh ? html`<span class="stg-mark stg-fresh">Fresh</span>` : html`<span class="stg-mark stg-frozen">Frozen</span>`}
+        ${ld.iso ? html`<span class="nowrap">${ld.word} <b>${fmtDate(ld.iso, null)}</b></span>` : html`<span class="nowrap" style=${st('color: var(--danger); font-weight: 600')}>${ld.word}: no shelf life in the hub</span>`}
+      </span>`;
+    }
     return html`<div role="status" aria-live="polite" style=${Object.assign({}, st('border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: var(--space-1)'), { background: bg, border: edge })}>
       <div style=${Object.assign({}, st('display: flex; align-items: center; gap: var(--space-2)'), { color: ink })}>
         ${Icon(v.icon)}<span class="section-title">${v.status}</span>
@@ -322,6 +356,7 @@
         <div class="cell" style=${st('align-items: flex-end; padding-bottom: var(--space-3); flex: 0 1 auto')}>
           <span class="caption" style=${{ color: ink }}>${v.cap}</span>
           <span style=${st('font: 600 22px/28px var(--font-ui); text-align: right; max-width: 330px')}>${v.right}</span>
+          ${dateLine}
         </div>
       </div>
       <div style=${st('display: flex; align-items: center; gap: var(--space-4); min-height: 26px')}>
@@ -391,6 +426,15 @@
       return html`<button type="button" aria-pressed=${run.mode === mode} class=${'gtab' + (run.mode === mode ? ' gtab-on' : '')} style=${st('flex: none; height: 48px; padding: 0 var(--space-4)')}
         onClick=${function () { act({ type: 'mode', mode: mode }); }}>${label}</button>`;
     };
+    var isFresh = run.storage === 'CH';
+    var noFresh = !isFresh && m.fresh === 0;
+    var storage = html`<div role="group" aria-label="Fresh or frozen" style=${st('display: flex; align-items: center; gap: var(--space-2)')}>
+      <div class=${'stg' + (isFresh ? ' stg-on' : '')}>
+        <span class="caption nowrap">Labelling as</span>
+        <span class="stg-word nowrap">${isFresh ? 'FRESH' : 'FROZEN'}</span>
+      </div>
+      ${Btn('Change', { disabled: noFresh, reason: 'No product in this batch has a fresh pack in the hub', onClick: function () { act({ type: 'storageAsk', to: isFresh ? 'FR' : 'CH' }); } })}
+    </div>`;
     var tabs = m.showTabs ? [{ id: 'run', label: 'This run (' + run.order.length + ')' }].concat(m.groups.map(function (g) { return { id: g, label: g }; })) : [];
     var sorts = [{ id: 'az', label: 'A to Z' }, { id: 'used', label: 'Most used' }];
     var sortLabel = 'Sort: ' + (run.sort === 'used' ? 'Most used' : 'A to Z');
@@ -399,10 +443,15 @@
       var on = run.mode === 'auto' && run.packId === p.id;
       var bad = p.target == null || p.max < p.target || p.min > p.target;
       var n = m.count(p), gr = m.grams(p);
-      return html`<button key=${p.id} type="button" class=${'tile' + (on ? ' tile-on' : '')} aria-pressed=${on} onClick=${function () { act({ type: 'pickPack', id: p.id, at: Date.now() }); }}>
+      var offWhy = m.off(p), wrongRoll = !R.rollOk(p, s.roll);
+      return html`<button key=${p.id} type="button" class=${'tile' + (on ? ' tile-on' : '')} aria-pressed=${on} disabled=${!!offWhy}
+        onClick=${function () { act({ type: 'pickPack', id: p.id, at: Date.now() }); }}>
         <span class="tile-l"><span class="tile-name">${p.name}</span>
-          ${on ? html`<span style=${st('display: flex')}>${Pill('success', 'Printing as this', true)}</span>`
+          ${offWhy ? html`<span class="caption">${offWhy}</span>`
+            : on && !wrongRoll && p.life != null ? html`<span style=${st('display: flex')}>${Pill('success', 'Printing as this', true)}</span>`
             : bad ? html`<span class="caption" style=${st('color: var(--danger)')}>Weights need correcting</span>`
+            : p.life == null ? html`<span class="caption" style=${st('color: var(--danger)')}>No shelf life in the hub</span>`
+            : wrongRoll ? html`<span class="caption" style=${st('color: var(--danger); font-weight: 600')}>Needs the format ${R.formatOf(p)} roll</span>`
             : html`<span class="caption muted">${n ? kgTotal(gr) : 'None yet'}</span>`}
         </span>
         <span class="tile-n"><span class="tile-count">${n.toLocaleString('en-GB')}</span><span class="caption muted">in this batch</span></span>
@@ -431,10 +480,10 @@
           <span class="caption muted nowrap">${sub.master ? 'Sub-batch of ' + sub.master : (sub.type === 'Manual' ? 'Hand-made batch · ' : 'Batch · ') + sub.clsName}</span>
           <span class="section-title nowrap">${sub.code}</span>
         </div>
-        <span class="body muted ell" style=${st('flex: 0 1 auto')}>${detail}</span>
+        <span class="body muted det2" style=${st('flex: 0 1 auto')}>${detail}</span>
         ${Btn('Change batch', { icon: 'pencil', onClick: function () { act({ type: 'endAsk' }); } })}
-        <div style=${st('flex-grow: 1')}></div>
-        <span class="caption muted" style=${st('flex: 0 0 200px; text-align: right')}>${hint}</span>
+        <div style=${st('flex: none; margin-left: auto')}>${storage}</div>
+        <span class="caption muted" style=${st('flex: 0 0 150px; text-align: right')}>${hint}</span>
         <div role="group" aria-label="Print" style=${st('flex: none; display: flex; gap: var(--space-1)')}>${modeBtn('auto', 'Automatic')}${modeBtn('manual', 'Manual')}</div>
       </div>
       <div style=${st('flex-grow: 1; min-height: 0; display: flex; gap: var(--space-4); padding: var(--space-4)')}>
@@ -478,6 +527,24 @@
         ${Btn('Find a label', { icon: 'scan', disabled: true, reason: LATER })}
         ${Btn('End run', { onClick: function () { act({ type: 'endAsk' }); } })}
       </div>
+      ${s.storageAsk === 'CH' ? html`<div class="overlay" role="dialog" aria-modal="true" aria-label="Label this run as Fresh"><div class="dialog">
+        <span style=${st('font: 600 22px/28px var(--font-ui)')}>Label this run as Fresh?</span>
+        <span class="body">Fresh means these packs will be sold chilled. Each label will carry a <b>use-by date</b> and "Keep refrigerated", and the pack counts as fresh stock.</span>
+        <span class="body muted">Only products with a fresh pack in the hub can be labelled. The next run starts on Frozen again.</span>
+        <div class="row" style=${st('justify-content: flex-end; gap: var(--space-3)')}>
+          ${Btn('Switch to Fresh', { onClick: function () { act({ type: 'storageConfirm' }); } })}
+          ${Btn('Keep Frozen', { variant: 'primary', onClick: function () { act({ type: 'storageCancel' }); } })}
+        </div>
+      </div></div>` : null}
+      ${s.storageAsk === 'FR' ? html`<div class="overlay" role="dialog" aria-modal="true" aria-label="Go back to Frozen"><div class="dialog">
+        <span style=${st('font: 600 22px/28px var(--font-ui)')}>Go back to Frozen?</span>
+        <span class="body">Each label will carry a <b>best before date</b>, "Frozen on" and "Keep frozen", and the pack counts as frozen stock.</span>
+        <span class="body muted">The fresh packs already labelled in this run keep their use-by dates.</span>
+        <div class="row" style=${st('justify-content: flex-end; gap: var(--space-3)')}>
+          ${Btn('Go back to Frozen', { onClick: function () { act({ type: 'storageConfirm' }); } })}
+          ${Btn('Keep Fresh', { variant: 'primary', onClick: function () { act({ type: 'storageCancel' }); } })}
+        </div>
+      </div></div>` : null}
       ${s.ending ? html`<div class="overlay" role="dialog" aria-modal="true" aria-label="End this run"><div class="dialog">
         <span style=${st('font: 600 22px/28px var(--font-ui)')}>End this run?</span>
         <span class="body">${sub.code}: ${plural(run.n, 'pack', 'packs')} · ${kgTotal(run.grams)} · ${plural(run.order.length, 'product', 'products')} labelled in this run.</span>
@@ -494,7 +561,7 @@
   function Strip(props) {
     var s = props.s, db = props.db, act = props.act, sound = props.sound, setSound = props.setSound;
     var typed = React.useState(''), confirmReset = React.useState(false);
-    var inRun = s.screen === 'run' && !s.ending;
+    var inRun = s.screen === 'run' && !s.ending && !s.storageAsk;
     var refId = s.run ? (s.run.mode === 'auto' ? s.run.packId : s.refPackId) : null;
     var ref = refId ? db.packs[refId] : null;
     var okRef = ref && ref.target != null && ref.max >= ref.target && ref.min <= ref.target;
@@ -536,6 +603,13 @@
         <span class="small" style=${st('flex: 1 1 300px')}><b>Printer:</b> ${s.printer.mouth
           ? 'holding ' + s.printer.mouth.no + ', ' + s.printer.mouth.name + ', ' + R.kg(s.printer.mouth.net) + ' kg.' + (s.printer.waiting ? ' Waiting behind it: ' + s.printer.waiting.no + '.' : '')
           : (s.autoTake ? 'each label is taken as it prints.' : 'no label in it.')}</span>
+        <span role="group" aria-label="Roll loaded in the printer" style=${st('display: flex; align-items: center; gap: 8px')}>
+          <span class="small nowrap" style=${st('font-weight: 600; color: #1f1f1d')}>Roll loaded:</span>
+          ${R.FORMATS.map(function (f) {
+            return html`<button key=${f} type="button" aria-pressed=${s.roll === f} class=${'pbtn' + (s.roll === f ? ' pbtn-strong' : '')} style=${st('height: 44px')}
+              onClick=${function () { act({ type: 'roll', fmt: f }); }}>Format ${f}</button>`;
+          })}
+        </span>
         <label><input type="checkbox" checked=${s.autoTake} onChange=${function (e) { act({ type: 'autoTake', on: e.target.checked }); }} /> Take each label as it prints (untick to try a label left in the printer)</label>
         <label><input type="checkbox" checked=${sound} onChange=${function (e) { setSound(e.target.checked); }} /> Buzz when a pack is refused</label>
       </div>
@@ -551,12 +625,15 @@
         </div>
         <div class="lscroll" id="label-log">
           ${s.log.length === 0 ? html`<span class="small">No labels yet.</span>` : html`<table class="ltable">
-            <thead><tr><th>Label number</th><th>Product</th><th>Meat weight</th><th>On the scale</th><th>Batch</th><th>Box</th><th>Time</th></tr></thead>
+            <thead><tr><th>Label number</th><th>Product</th><th>Meat weight</th><th>On the scale</th><th>Batch</th><th>Box</th><th>Time</th><th>Sold as</th><th>Date on the label</th><th>SKU</th><th>Label</th></tr></thead>
             <tbody>${s.log.slice(0, 100).map(function (l) {
-              return html`<tr key=${l.no}><td>${l.no}</td><td>${l.name}</td><td>${R.kg(l.net)} kg</td><td>${R.kg(l.gross)} kg</td><td>${l.batch}</td><td>${l.box == null ? 'None' : 'Box ' + l.box}</td><td>${fmtTime(l.at)}</td></tr>`;
+              return html`<tr key=${l.no}><td>${l.no}</td><td>${l.name}</td><td>${R.kg(l.net)} kg</td><td>${R.kg(l.gross)} kg</td><td>${l.batch}</td><td>${l.box == null ? 'None' : 'Box ' + l.box}</td><td>${fmtTime(l.at)}</td>
+                <td>${R.storageWord(l.storage)}</td><td>${l.date ? l.date.word + ' ' + (l.date.iso ? fmtDate(l.date.iso, null) : 'not set in the hub') : ''}</td><td>${l.sku || ''}</td><td>${l.fmt ? 'Format ' + l.fmt : ''}</td></tr>`;
             })}</tbody></table>`}
         </div>
-        <span class="small">Not built yet: starting by species or product, older batches, "No batch", boxes and pallets, find a label, sign in, picking the size by weight, bulk trim.</span>
+        <span class="small" style=${st('display: block; margin-top: 8px')}><b>Pretend for now:</b> the roll is set with the "Roll loaded" buttons, because there is no real printer to detect it. Rolls are named by the hub's format numbers until their sizes in mm are known. A product with no format in the hub is treated as format 8.
+          So that Fresh can be tried, Beef Ribeye Steak 190g, Beef Mince 400g and Pork Chipolata Sausages 400g have a made-up fresh pack here with a 7-day shelf life. The Christmas birds' fresh packs are switched off in the hub and switched on in this copy; they have no shelf life in the hub, so they are refused. Nothing is changed in the hub.</span>
+        <span class="small" style=${st('display: block; margin-top: 8px')}>Not built yet: starting by species or product, older batches, "No batch", boxes and pallets, find a label, sign in, picking the size by weight, bulk trim.</span>
       </div>
     </div>`;
   }
@@ -579,6 +656,8 @@
       if (s.subId && !db.subs[s.subId]) return M.init();
       if (s.run && (!db.subs[s.run.subId] || s.run.order.some(function (id) { return !db.packs[id]; }))) return M.init();
       if (s.screen === 'run' && !s.run) return M.init();
+      if (s.run && !s.run.storage) s.run.storage = 'FR';
+      if (R.FORMATS.indexOf(s.roll) < 0) s.roll = R.DEFAULT_FORMAT;
       return Object.assign(M.init(), s);
     } catch (e) { return M.init(); }
   }
@@ -591,7 +670,7 @@
     var ref = React.useRef(s); ref.current = s;
     var act = React.useCallback(function (a) {
       var before = ref.current, after = M.step(db, before, a);
-      if (soundState[0] && after.weigh && after.weigh.kind === 'refused' && after.weigh !== before.weigh) buzz();
+      if (soundState[0] && after.weigh && (after.weigh.kind === 'refused' || after.weigh.kind === 'roll') && after.weigh !== before.weigh) buzz();
       ref.current = after; setS(after);
     }, [db, soundState[0]]);
 

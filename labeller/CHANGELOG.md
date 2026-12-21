@@ -49,3 +49,37 @@ Files are in `labeller/prototype/`.
 2. The scale reads in 5 g steps and cannot weigh under 100 g. [Assumed, until the rating plate is seen]
 3. Label numbers look like S1-000001. [Suggested]
 4. The signed-in name is made up (Sam Hartley). Sign in is a later page.
+
+## 21 Dec 2026: Frozen/Fresh control and the roll check (change to slice 1's labelling screen)
+
+Asked for by Ben ("we also need a toggle for different label formats (ie sizes in the printer) and also for fresh vs frozen product"). Four questions answered, intent note approved the same day.
+
+**What was built.**
+1. Every run starts on **Frozen**. The batch strip shows "Labelling as FROZEN" with a Change button.
+2. Change opens a box, "Label this run as Fresh?". The main button is "Keep Frozen"; the other is "Switch to Fresh". Going back to Frozen asks in the same way.
+3. On Fresh the control turns solid amber. Products with a chilled pack come first and can be tapped; the rest are greyed out and say "No fresh pack". Each fresh label counts against the chilled pack and its own SKU.
+4. If no product in the batch has a chilled pack, Change is greyed out.
+5. The weight card shows FROZEN or FRESH and the date the label will carry: "Best before" or "Use by".
+6. The top bar shows the roll the printer says is loaded. A product that needs another roll says so on its button. Weighing it prints nothing: "No label. Load the format 10 roll." After the roll is changed nothing prints by itself; the pack is put on again or its product tapped again.
+7. The pretend printer has a "Roll loaded" picker (format 8, 9, 10). The label list shows sold as, date on the label, SKU and format.
+
+**How it was checked.**
+1. 67 logic checks pass (33 rules, 34 run logic), 28 of them new.
+2. Driven in a browser with no errors: beef with the wrong roll, changing the roll, a frozen label; the confirm box both ways; Fresh on beef, chicken, sausages and turkey; a pork batch with no fresh pack; reload keeps the setting and the roll; the next run starts on Frozen.
+3. Layout checked on nine batches, every product group and page, Frozen and Fresh, each roll and each kind of pack, up to a 10 kg turkey: nothing overlaps, overflows or is cut off, and the batch strip keeps its height.
+4. The slice 1 browser checks were run again and still pass. The page as updated was opened in the real viewer: it loads with no errors.
+
+**Differences from the intent note, and why.**
+1. A pack with no shelf life in the hub is refused, fresh or frozen. The note did not cover it. The label's date cannot be worked out without it. [Suggested, for Ben to confirm]
+2. Going back from Fresh to Frozen also takes a confirm. The note only described the switch to Fresh. [Suggested]
+3. The Christmas birds' chilled packs are switched on in the prototype's copy as agreed, but they have no shelf life in the hub, so they are refused. Fresh can be tried in full on the three made-up fresh packs.
+4. On Fresh, the products that can be labelled are listed first and the first product group that has one opens. [Suggested]
+5. The batch details (farm, breed, kill date) wrap onto a second line where the strip is full, and the hint beside Automatic/Manual is narrower. Without this the new control cut them off. [Suggested]
+6. The weight card's date line reads from the day of labelling plus the hub's shelf life: 550 days gives 23 Jun 2028 for a pack labelled 21 Dec 2026.
+
+**Pretend, to be replaced by real things.** [Assumed, agreed in the intent note]
+1. The roll is set by hand on the pretend printer; the real printer is to detect it.
+2. Rolls are named "format 8", "format 9", "format 10" after the hub's numbers. Whether these are three roll sizes or three designs on fewer sizes is not known yet.
+3. A pack with no format in the hub is treated as format 8.
+4. Beef Ribeye Steak 190g, Beef Mince 400g and Pork Chipolata Sausages 400g have a made-up fresh pack with a 7-day shelf life.
+

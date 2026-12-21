@@ -17,6 +17,8 @@
       scale: null,   // the pack on the pretend scale: { gross, done }
       weigh: null,   // what the weight card says about that pack
       printer: { mouth: null, waiting: null },
+      roll: R.DEFAULT_FORMAT, // the label format of the roll the pretend printer says is loaded
+      storageAsk: null,       // 'CH' or 'FR' while the "change to Fresh / back to Frozen" box is open
       autoTake: true,
       boxOn: true,
       box: { no: 1, n: 0, grams: 0 },
@@ -33,7 +35,8 @@
   function labelNo(n) { var t = String(n); while (t.length < 6) t = '0' + t; return 'S1-' + t; }
 
   function newRun(subId) {
-    return { subId: subId, mode: 'auto', packId: null, tab: null, page: 0, sort: 'az', sortOpen: false,
+    // every run starts on Frozen [Ben, 21 Dec 2026]
+    return { subId: subId, storage: 'FR', mode: 'auto', packId: null, tab: null, page: 0, sort: 'az', sortOpen: false,
       searching: false, q: '', stats: {}, order: [], labels: [], n: 0, grams: 0 };
   }
 
@@ -43,6 +46,8 @@
       return set(s, { weigh: { kind: 'blocked', packId: packId } });
     }
     var pack = db.packs[packId];
+    // the wrong roll is in the printer: nothing prints, and the pack is weighed again once the roll is changed
+    if (!R.rollOk(pack, s.roll)) return set(s, { weigh: { kind: 'roll', packId: packId, need: R.formatOf(pack), have: s.roll } });
     var st = s.run.stats[packId] || { n: 0, grams: 0 };
     var d = R.decide(pack, s.scale.gross, PACKAGING_G, st);
     if (d.result === 'refuse') return set(s, { weigh: { kind: 'refused', packId: packId, d: d, avg: st.n ? st.grams / st.n : null } });
@@ -51,7 +56,8 @@
     var slot = R.printerSlot(s.printer);
     var sub = db.subs[s.run.subId];
     var label = { no: labelNo(s.seq + 1), packId: packId, name: pack.name, net: d.net, gross: d.gross,
-      packaging: PACKAGING_G, batch: sub.code, at: at, box: s.boxOn ? s.box.no : null };
+      packaging: PACKAGING_G, batch: sub.code, at: at, box: s.boxOn ? s.box.no : null,
+      storage: pack.st || 'FR', sku: pack.sku, fmt: R.formatOf(pack), date: R.labelDate(pack, at) };
     var stats = set(s.run.stats, {});
     stats[packId] = { n: st.n + 1, grams: st.grams + d.net };
     var order = s.run.order.indexOf(packId) < 0 ? s.run.order.concat([packId]) : s.run.order;
@@ -84,7 +90,7 @@
       case 'selectSub': return set(s, { subId: a.id });
       case 'start':
         if (!s.subId) return s;
-        return set(s, { screen: 'run', run: newRun(s.subId), scale: null, weigh: null, refPackId: null, ending: false, lastRun: null });
+        return set(s, { screen: 'run', run: newRun(s.subId), scale: null, weigh: null, refPackId: null, ending: false, storageAsk: null, lastRun: null });
 
       // ---- run screen: controls
       case 'mode': {
@@ -101,7 +107,33 @@
       case 'q': return setRun(s, { q: a.q.slice(0, 30), page: 0 });
       case 'boxOn': return set(s, { boxOn: a.on });
 
+      // ---- fresh or frozen: a tap, then a confirm [Ben: assume Frozen, make it hard to change]
+      case 'storageAsk': {
+        if (!s.run || a.to === s.run.storage) return s;
+        if (a.to === 'CH' && R.offeredFor(db.allPacks, db.subs[s.run.subId], 'CH').fresh === 0) return s;
+        return set(s, { storageAsk: a.to });
+      }
+      case 'storageCancel': return set(s, { storageAsk: null });
+      case 'storageConfirm': {
+        if (!s.run || !s.storageAsk) return s;
+        var c = setRun(s, { storage: s.storageAsk, packId: null, tab: null, page: 0, searching: false, q: '', sortOpen: false });
+        return set(c, { storageAsk: null, refPackId: null, weigh: c.scale && !c.scale.done ? { kind: 'steady' } : null });
+      }
+
+      // ---- the roll the pretend printer says is loaded
+      case 'roll': {
+        var rl = set(s, { roll: a.fmt });
+        if (s.weigh && s.weigh.kind === 'roll') {
+          var need = s.weigh.need;
+          // no label fires by itself while hands are in the printer: the pack is put on, or its product tapped, again
+          rl = set(rl, { weigh: need === a.fmt ? { kind: 'rollDone', packId: s.weigh.packId, need: need } : { kind: 'roll', packId: s.weigh.packId, need: need, have: a.fmt } });
+        }
+        return rl;
+      }
+
       case 'pickPack': {
+        var chosen = db.packs[a.id];
+        if (!chosen || (chosen.st || 'FR') !== s.run.storage) return s; // a frozen pack cannot be labelled on Fresh, nor a fresh one on Frozen
         var p = setRun(s, { searching: false, q: '', sortOpen: false });
         p = set(p, { refPackId: a.id });
         if (p.run.mode === 'auto') p = setRun(p, { packId: a.id });
@@ -134,7 +166,7 @@
       case 'endCancel': return set(s, { ending: false });
       case 'endConfirm': {
         var r = s.run;
-        return set(s, { screen: 'start', run: null, scale: null, weigh: null, ending: false, subId: null, openMaster: null, listPage: 0,
+        return set(s, { screen: 'start', run: null, scale: null, weigh: null, ending: false, storageAsk: null, subId: null, openMaster: null, listPage: 0,
           lastRun: r ? { subId: r.subId, n: r.n, grams: r.grams, products: r.order.length } : null });
       }
       default: return s;

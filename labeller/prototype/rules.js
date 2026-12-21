@@ -10,7 +10,7 @@
   function g(n) { return Math.round(n) + ' g'; }
 
   // Decide what happens to one pack.
-  //   pack:  { target, min, max } in grams of meat
+  //   pack:  { target, min, max } in grams of meat, and life: its shelf life in days
   //   gross: grams on the scale, packaging included
   //   packaging: grams taken off for the packaging
   //   stats: { n, grams } for this product in this run so far (meat weight)
@@ -32,6 +32,13 @@
       out.result = 'refuse'; out.reason = 'badWeights';
       out.title = 'No label. This product\'s weights do not add up.';
       out.body = 'The hub has a stated weight of ' + g(pack.target) + ', a minimum of ' + g(pack.min) + ' and a maximum of ' + g(pack.max) + '. They need correcting on the hub before it can be labelled.';
+      return out;
+    }
+    // A label must carry its date, and the date is worked out from the shelf life. [Rule: BRIEF.md, "The law"]
+    if (pack.life == null) {
+      out.result = 'refuse'; out.reason = 'noShelfLife';
+      out.title = 'No label. This product has no shelf life set in the hub.';
+      out.body = 'Its ' + (isFresh(pack) ? 'use-by' : 'best before') + ' date cannot be worked out. The shelf life in days must be filled in on the hub before it can be labelled.';
       return out;
     }
     if (gross < SCALE_MIN_G) {
@@ -104,9 +111,56 @@
     return { packs: allPacks.filter(function (p) { return p.cls === sub.cls; }), linked: !ids };
   }
 
+  // ---- Fresh or frozen [Ben, 21 Dec 2026]
+  // "Fresh" means sold chilled. A product that can be sold fresh has its own chilled pack in the hub, with its own
+  // SKU and shelf life. pack.st is 'FR' (frozen) or 'CH' (chilled).
+  function isFresh(pack) { return pack.st === 'CH'; }
+  function storageWord(st) { return st === 'CH' ? 'Fresh' : 'Frozen'; }
+
+  // What a batch offers when the run is on Frozen or on Fresh.
+  //   Frozen: its frozen packs.
+  //   Fresh: its chilled packs, and the frozen packs of products that have no chilled pack. Those are listed
+  //   in "off": they are shown greyed out and cannot be labelled.
+  // Returns { packs, off, linked, fresh } where fresh is how many chilled packs the batch has.
+  function offeredFor(allPacks, sub, storage) {
+    var base = offered(allPacks, sub);
+    var chilled = base.packs.filter(isFresh);
+    var frozen = base.packs.filter(function (p) { return !isFresh(p); });
+    var out = { packs: frozen, off: {}, linked: base.linked, fresh: chilled.length };
+    if (storage !== 'CH') return out;
+    var hasChilled = {};
+    chilled.forEach(function (p) { hasChilled[p.product] = true; });
+    var rest = frozen.filter(function (p) { return !hasChilled[p.product]; });
+    rest.forEach(function (p) { out.off[p.id] = true; });
+    out.packs = chilled.concat(rest);
+    return out;
+  }
+
+  // The date a label carries. Chilled: "Use by" = packing date + shelf life. Frozen: "Best before" = packing
+  // date + shelf life (the label also carries "Frozen on" = packing date). [BRIEF.md, "The law"]
+  // Returns { word, iso }; iso is null when the hub holds no shelf life for the pack.
+  function labelDate(pack, atMs) {
+    var word = isFresh(pack) ? 'Use by' : 'Best before';
+    if (pack.life == null) return { word: word, iso: null };
+    var d = new Date(atMs);
+    var e = new Date(d.getFullYear(), d.getMonth(), d.getDate() + pack.life);
+    var z = function (n) { return (n < 10 ? '0' : '') + n; };
+    return { word: word, iso: e.getFullYear() + '-' + z(e.getMonth() + 1) + '-' + z(e.getDate()) };
+  }
+
+  // ---- The roll in the printer [Ben, 21 Dec 2026]
+  // The printer says which roll is loaded; the product's label format is set in the hub. If they differ,
+  // nothing prints and the station says which roll to load.
+  var DEFAULT_FORMAT = 8; // [Assumed] a pack with no label format in the hub is treated as format 8 in the prototype
+  var FORMATS = [8, 9, 10]; // the label formats in use in the hub on 21 Dec 2026; their sizes in mm are not known yet
+  function formatOf(pack) { return pack.fmt == null ? DEFAULT_FORMAT : pack.fmt; }
+  function rollOk(pack, roll) { return formatOf(pack) === roll; }
+
   function kg(grams) { return (grams / 1000).toFixed(3); }
 
   var api = { decide: decide, printerSlot: printerSlot, takeLabel: takeLabel, sampleNet: sampleNet, offered: offered, kg: kg, g: g,
+    isFresh: isFresh, storageWord: storageWord, offeredFor: offeredFor, labelDate: labelDate,
+    formatOf: formatOf, rollOk: rollOk, DEFAULT_FORMAT: DEFAULT_FORMAT, FORMATS: FORMATS,
     SCALE_STEP_G: SCALE_STEP_G, SCALE_MIN_G: SCALE_MIN_G };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.LabellerRules = api;

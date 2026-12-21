@@ -49,3 +49,14 @@ html{overflow-y:scroll;overflow-x:hidden}
 .lscroll{max-height:220px;overflow:auto;background:#fff;border:1px solid #c9c9c4;border-radius:8px;padding:8px 12px}
 .overlay{position:absolute;inset:0;background:var(--scrim, rgba(0,0,0,.45));display:flex;align-items:center;justify-content:center;z-index:20}
 .dialog{width:560px;box-sizing:border-box;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-raised);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-4)}
+/* Frozen or Fresh [Ben, 21 Dec 2026]: Frozen is the quiet, usual state; Fresh is marked strongly */
+.stg{flex:none;box-sizing:border-box;height:48px;display:flex;flex-direction:column;justify-content:center;padding:0 var(--space-3);border-radius:var(--radius-md);border:2px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+.stg .caption{color:var(--ink-muted)}
+.stg-word{font:700 20px/22px var(--font-ui);letter-spacing:.5px}
+.stg-on{border-color:var(--warning);background:var(--warning);color:var(--surface)}
+.stg-on .caption{color:var(--surface)}
+.stg-mark{flex:none;padding:1px 8px;border-radius:var(--radius-sm,6px);font:700 13px/20px var(--font-ui);letter-spacing:.4px;text-transform:uppercase}
+.stg-frozen{background:var(--info-soft);color:var(--info)}
+.stg-fresh{background:var(--warning);color:var(--surface)}
+/* the batch details take a second line when the strip is full, so the farm, kill date or a notice is never cut off */
+.det2{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal}

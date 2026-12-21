@@ -31,10 +31,17 @@ for cname, names in NOTABS:
     for n in names:
         group_of[n] = (cname, None)
 
+# Fresh (chilled) packs. The hub's only chilled packs are the 24 Christmas birds, all switched off; they are
+# switched on in this copy so that Fresh can be tried. Three everyday products get a pretend chilled pack with a
+# pretend 7-day shelf life, because the hub has none. [Assumed, agreed in the intent note of 21 Dec 2026]
+PRETEND_FRESH = ['Beef Ribeye Steak 190g', 'Beef Mince 400g', 'Pork Chipolata Sausages 400g']
+PRETEND_LIFE_DAYS = 7
+
 out_packs = []
 missing_group = set()
 for k in packs:
-    if k['archived_at'] or not k['c_active']:
+    chilled = k['c_storage'] == 'CH'
+    if k['archived_at'] or (not k['c_active'] and not chilled):
         continue
     sku = k['c_item_sku'] or ''
     code = sku[:3]
@@ -49,7 +56,14 @@ for k in packs:
         'id': k['id'][:8], 'name': k['c_title'], 'product': pname, 'cls': code,
         'group': g[1] if g else None, 'sku': sku,
         'target': k['c_sku_weight_g'], 'min': k['c_scale_min_g'], 'max': k['c_max_weight_g'],
+        'st': 'CH' if chilled else 'FR', 'fmt': k['c_label_format'], 'life': k['c_shelf_life_days'],
         'used': 0})
+for name in PRETEND_FRESH:
+    src_pack = next(p for p in out_packs if p['name'] == name and p['st'] == 'FR')
+    twin = dict(src_pack, id='f' + src_pack['id'][:7], sku=src_pack['sku'].replace('-FR-', '-CH-'), st='CH',
+                life=PRETEND_LIFE_DAYS, pretend=True)
+    assert '-CH-' in twin['sku']
+    out_packs.append(twin)
 pack_by_full = {k['id']: k['id'][:8] for k in packs}
 assert len(set(p['id'] for p in out_packs)) == len(out_packs)
 
@@ -74,7 +88,7 @@ for p in out_packs:
 snap_d = datetime.date.fromisoformat(snap)
 week_ago = (snap_d - datetime.timedelta(days=7)).isoformat()
 master_by_id = {m['id']: m for m in masters}
-active_products = {p['product'] for p in out_packs}
+active_products = {p['product'] for p in out_packs if p['st'] == 'FR'}  # the name match stays as agreed: frozen packs only
 out_subs = []
 for s in subs:
     if s['archived_at'] or (s['c_status'] or 'Open') != 'Open':
@@ -104,5 +118,6 @@ data = {
     'packs': sorted(out_packs, key=lambda p: p['name'].lower()),
     'subs': out_subs,
 }
+sys.stderr.write('fresh packs %d (pretend %d); ' % (sum(1 for p in out_packs if p['st'] == 'CH'), sum(1 for p in out_packs if p.get('pretend'))))
 sys.stderr.write('packs %d, subs %d (live %d), packs with no group: %s\n' % (len(out_packs), len(out_subs), sum(1 for s in out_subs if s['live']), sorted(missing_group)))
 json.dump(data, sys.stdout, ensure_ascii=False, separators=(',', ':'))
