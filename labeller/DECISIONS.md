@@ -12,3 +12,4 @@
 | 21 Dec 2026 | Each pack gets a packaging weight in the hub; the station takes it off every weighing; no label without one | Ben: "1". The label must show the meat only |
 | 21 Dec 2026 | Fixed-weight packs: an under-weight pack prints only if the run's average stays at or above the stated weight | Ben: "1". The law needs the average at or above the stated weight; nobody has to watch a number |
 | 21 Dec 2026 | Eleven sense-check points agreed: original dates kept on corrected labels; Trading Standards asked as well as WOMAG; speed target reworded; station makes label numbers; test setting; station program plus hub pages; build with a pretend scale first; wording fixes; screens say "Box"; at most one label waiting; Max weight is a warning | Ben: "yes" to all eleven |
+| 21 Dec 2026 | Picking the size by weight is in the first version, built straight after the basic labelling screen; one open box per size | Ben: "1". Removes a tap on every change of size |

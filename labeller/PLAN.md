@@ -15,7 +15,7 @@ Station pages run on the OCM-PRO touchscreen, with gloves, in the design system'
 | 1 | **Station copy** (tool) | Keeps products (with packaging weights), batches, label designs and open boxes on the station; refreshes itself from the hub. No sending step. Makes its own label numbers. Has a test setting. | none | Station |
 | 2 | **Sign in** | Scan a staff card, or tap a name and type a PIN. [Ben] | BadgeSignIn, with a PIN added (see risk 5) | Station |
 | 3 | **Start a run** | Choose batch then product, or product then batch. [Ben] | T15 steps, station size [Suggested] | Station |
-| 4 | **Labelling run** | Live weight; prints on steady weight, or when a product is tapped. Both ways. [Ben] | Custom working screen: no template shows a live weight with auto-print [Rule] | Station |
+| 4 | **Labelling run** | Live weight; prints on steady weight, or when a product is tapped. Both ways. Then, as its second slice: picks the size by weight (190 g ribeye or 380 g sharing steak), one open box per size. [Ben] | Custom working screen: no template shows a live weight with auto-print [Rule] | Station |
 | 5 | **Pretend scale and printer** (tool) | Lets pages 3 and 4 be tried before WOMAG answers. Never used for real labels. [Suggested] | none | Station |
 | 6 | **Label designs** (tool) | The 4 or 5 pack designs and the loop ticket, stored on the printers, filled from the hub. Each product gets a design in the hub. [Ben] | LabelPreview to check them | Station, hub |
 | 7 | **Real scale and printers** (tool) | Reads the approved Dini Argeo weight and steady flag; drives both Honeywell printers (peel-and-present, label-taken sensor, roll size). [Ben; how Suggested] | none | Station |
@@ -28,9 +28,10 @@ Station pages run on the OCM-PRO touchscreen, with gloves, in the design system'
 
 1. **Run, automatic:** sign in → batch → product → pack on → steady → label prints → lift and stick, next pack already settling → … → End run. [Ben]
 2. **Run, tap to print:** sign in → batch → pack on → tap its product → label prints. For mixed products from one batch. [Ben, first message]
-3. **Box:** tap Box on → every label goes into that case → Box off → Print box label (loop ticket, second printer). With Pallet on, each finished box goes on the pallet. [Ben]
-4. **Fix:** Find a label → scan pack → Reprint, Void, Move, Correct or Re-weigh. Correct and Re-weigh void the old label and print a new one with a new ID. [Ben; Suggested]
-5. **Put-away:** scan freezer case → scan packs → each moves from its put-away box to that case. [Ben]
+3. **Run, size by weight:** sign in → batch → Ribeye → pack on → steady → the station picks the size the weight fits and prints it; a pack that fits no size is refused. [Ben]
+4. **Box:** tap Box on → every label goes into that case → Box off → Print box label (loop ticket, second printer). With Pallet on, each finished box goes on the pallet. [Ben]
+5. **Fix:** Find a label → scan pack → Reprint, Void, Move, Correct or Re-weigh. Correct and Re-weigh void the old label and print a new one with a new ID. [Ben; Suggested]
+6. **Put-away:** scan freezer case → scan packs → each moves from its put-away box to that case. [Ben]
 
 ## 3. Data
 

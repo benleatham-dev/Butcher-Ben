@@ -10,7 +10,7 @@ From the sense check of `BRIEF.md` on 21 December 2026.
 2. B5: put-away device, signal in the picking freezer, scanning the QR code on a phone. Asked when put-away is designed.
 3. B6: is there a scanner at the station that reads QR codes? Do staff cards exist?
 4. C5 and C6: noted, no change asked for.
-5. New, 21 Dec: Ben asked whether the scale can pick the size by weight (a 190 g ribeye or a 380 g sharing steak). Possible; first version or later is not decided.
+5. New, 21 Dec: Ben asked whether the scale can pick the size by weight (a 190 g ribeye or a 380 g sharing steak). Answered 21 Dec: in the first version, built straight after the basic labelling screen. To check when it is designed: whether the 190 g and 380 g steaks are one hub product or two.
 
 The tables below are the sense check as first written.
 

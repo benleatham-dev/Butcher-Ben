@@ -124,13 +124,19 @@ How the labeller uses it [Suggested]:
 3. Weighing never waits for printing: the weight is locked when steady, the label is sent to the printer at once, and the pack can be lifted while it prints. Labels print in the order packs were weighed. [How: Suggested]
 4. The next label waits until the last one is taken from the printer's mouth.
 5. At most one label waits. If a third pack is put on while one label is waiting and one is in the printer's mouth, it isn't weighed and the screen says "Take the label". This stops labels queuing up and going on the wrong packs. [Ben, 21 Dec 2026]
+6. Picking the size by weight: choose a product once (e.g. Ribeye) and each pack gets the size its meat weight fits, such as a 190 g ribeye or a 380 g sharing steak. [Ben, 21 Dec 2026]
+   - Uses each size's Min and Max from the hub; the ranges of sizes in a group must not overlap. [Rule of the design]
+   - A pack that fits no size is refused, and the screen says its weight and the sizes available. [Suggested]
+   - The chosen size shows in large type. Holding the average applies to each size separately. [Suggested]
+   - All sizes in a group use the same label size. Sizes of one hub product are grouped automatically. [Suggested]
 
 **Boxes and pallets** [Ben, unless marked]:
 
 1. A Box button on the labelling screen opens any box: see what's in it, add or remove packs, reprint its loop ticket.
 2. The same for pallets: see, add or remove boxes, close a pallet. [Suggested]
-3. A new box is a single-product case unless "put-away box" is chosen. A different product labelled into a single-product case gets a warning and needs a tap to confirm. [Suggested]
-4. A put-away box's loop ticket lists each product and its count, in the order of the picking freezer. [Suggested]
+3. When sizes are picked by weight, one box is open per size, and the screen shows which box each pack goes in. [Ben, 21 Dec 2026]
+4. A new box is a single-product case unless "put-away box" is chosen. A different product labelled into a single-product case gets a warning and needs a tap to confirm. [Suggested]
+5. A put-away box's loop ticket lists each product and its count, in the order of the picking freezer. [Suggested]
 
 **Finding and fixing a label** [Ben]:
 
@@ -187,7 +193,7 @@ How the labeller uses it [Suggested]:
 
 **First version** (all needed to switch Centric off) [Ben]:
 
-1. Labelling, both ways of starting; auto-print on steady weight, and tap-to-print.
+1. Labelling, both ways of starting; auto-print on steady weight, and tap-to-print. Picking the size by weight, built straight after the basic labelling screen works.
 2. Boxes and pallets, with the Box button.
 3. Finding and fixing labels by scan.
 4. Working offline and catching up.
