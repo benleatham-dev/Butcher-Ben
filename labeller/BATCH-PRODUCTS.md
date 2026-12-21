@@ -4,9 +4,9 @@ Ben decided (21 Dec 2026) that a hand-made batch offers only its own product or 
 
 Please correct any line that is wrong. Once agreed, these become the links to add in the hub [Code].
 
-Made from the hub copy of 21 Dec 2026 by `prototype/tools/batch_products.py`. Two were matched by hand because the words differ: CambsSausages and UnsmokedGammonJoint.
+Made from the hub copy of 21 Dec 2026 by `prototype/tools/batch_products.py`. Three were matched by hand because the words differ: CambsSausages, UnsmokedGammonJoint and SousVideHalfChicken.
 
-## Matched: 42 batches
+## Matched: 43 batches
 
 | Hand-made batch | Class | Offers on the scale | |
 |---|---|---|---|
@@ -35,6 +35,7 @@ Made from the hub copy of 21 Dec 2026 by `prototype/tools/batch_products.py`. Tw
 | PorkCiderCasserole | Ready meals and sous vide | Pork, Cider and Mustard Casserole 885g |  |
 | SousVideBeefBarbacoa | Ready meals and sous vide | Sous Vide Beef Barbacoa 820g |  |
 | SousVideBeefRoast | Ready meals and sous vide | Beef Sous Vide Lean Roast 575g |  |
+| SousVideHalfChicken | Ready meals and sous vide | Sous Vide 1/2 Chicken 765g |  |
 | SousVideLambShoulder | Ready meals and sous vide | Sous Vide Lamb Shoulder 920g |  |
 | SousVidePulledPork | Ready meals and sous vide | Sous Vide Pulled Pork 850g |  |
 | BreakfastSausages | Sausages | Breakfast Sausages 490g |  |
@@ -53,19 +54,18 @@ Made from the hub copy of 21 Dec 2026 by `prototype/tools/batch_products.py`. Tw
 | PorkGarlicSausages | Sausages | Pork and Garlic Sausages 345g | In production |
 | PorkRedOnionSausages | Sausages | Pork and Confit Red Onion Sausages 425g |  |
 
-## Not matched: 10 batches
+## Not matched: 9 batches
 
 These show their whole class on the scale until they are linked.
 
 | Hand-made batch | Class | Why no match |
 |---|---|---|
-| Guanciale | Cured and smoked | No active guanciale pack. |
-| SmokedHamHocks | Cured and smoked | No active ham hock pack. |
-| SmokedLardons | Cured and smoked | No active smoked lardons pack. |
-| UnsmokedLardons | Cured and smoked | No active lardons pack ("Unsmoked Bacon Lardons 250g" is not active). |
+| Guanciale | Cured and smoked | No active pack with "guanciale" in its name. |
+| SmokedHamHocks | Cured and smoked | No active pack with "hock" in its name. |
+| SmokedLardons | Cured and smoked | No active pack with "lardons" in its name. |
+| UnsmokedLardons | Cured and smoked | No active pack with "lardons" in its name. |
 | BeefTallow | Fats | No active Fats packs at all. |
 | ChickenFat | Fats | No active Fats packs at all. |
 | PorkLard | Fats | No active Fats packs at all. |
-| TurkeyBallotines | Prepared | No active turkey ballotine pack. |
-| SousVideHalfChicken | Ready meals and sous vide | No active sous vide half chicken pack. |
-| PigsInBlankets | Sausages | No active pack called pigs in blankets. Its labels so far are Breakfast Sausages 490g (12) and Unsmoked Back Bacon 220g (25). |
+| TurkeyBallotines | Prepared | No active pack with "ballotine" in its name. |
+| PigsInBlankets | Sausages | No active pack with "pigs in blankets" in its name. Its labels so far are Breakfast Sausages 490g (12) and Unsmoked Back Bacon 220g (25). |

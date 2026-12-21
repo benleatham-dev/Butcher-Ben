@@ -12,6 +12,7 @@ import re
 FIXES = {
     'CambsSausages': ['Cambridgeshire Sausages'],
     'UnsmokedGammonJoint': ['York Gammon Joint'],
+    'SousVideHalfChicken': ['Sous Vide 1/2 Chicken'],
 }
 
 def _words(name):
