@@ -14,6 +14,7 @@ Status: drawn, not signed off. Nothing is built until Ben says yes to each scree
 | 2 | Labelling run: automatic, label printed | Layout B. Search bar and Sort button, then products in tabs by group, "This run" first. Each product button shows the packs labelled from this batch and their weight. A group over eight products gets a "Next page" button. Tabs, Sort and the Print switch work in Play | 4 |
 | 3 | Searching for a product | Large letter keys in place of the box card; results from every group. The keys work in Play | 4 |
 | 4 | Size picked by weight | Ribeye tapped once; a 385 g steak prints as the 380 g sharing steak. One open box for each size | 4 (second slice) |
+| 4b | Bulk trim: any weight, with a target | "Beef Trim" under the "Offal and trim" tab. The label shows the actual meat weight; the screen shows the target and how far the pack is from it. Every pack prints | 4 |
 | 5 | Under weight, no label | Red. The pack is under 400 g and the run's average would fall below 400 g | 4 |
 | 6 | Printer out of labels, internet down | The weighed pack's label waits. Labels kept on the station until the internet is back | 4, 8 |
 | 7 | Box panel | Opens over the run. Take a pack out, add a pack, reprint the loop ticket, finish the box | 9 |
@@ -27,6 +28,7 @@ Status: drawn, not signed off. Nothing is built until Ben says yes to each scree
 - Packaging weight 10 g.
 - The groups (Mince, Diced, Steaks, Joints, Slow cook, Offal and trim) are a first pass. "Offal and trim" is Ben's name for the last one (21 Dec 2026). Ben chose broad groups set once per product in the hub (21 Dec 2026); which product sits in which group is in SCALE-GROUPS.md and is not yet agreed.
 - The 380 g sharing steak is not in the hub yet. Beef Ribeye Steak has only its 190 g size today.
+- "Beef Trim", its 5 kg target, its 20 g packaging and the run of six on screen 4b are invented. The hub has no trim product yet.
 - Sub-batch BEE-26-0003-02 is invented, to show a batch with two sub-batches. In the hub every batch has one sub-batch today.
 - Today's run (174 packs, the last labels, box contents), Pallet 12 and Case F-12 are invented. The hub has no pallets yet.
 - The staff name is invented.
