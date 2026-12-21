@@ -224,3 +224,4 @@
 - Gammon steaks: "4 x 240g gammon steaks" / "(Packed individually)". Gammon joints: "1 x 920g joint" / "(Serves 4–5)".
 - Lamb Neck: "1 x 920g pack" / "(Serves 3)", portions 3 (Ben, 21 Dec: "maybe serves 3").
 - Pork Tenderloins: "1 x 800g pack" / "(Serves 4–5)". Portions stay at 4, the same as the other "Serves 4–5" joints.
+- Mince and diced line 2 now says "total", e.g. "1.29kg total (Serves 10)" (Ben, 21 Dec).
