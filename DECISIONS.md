@@ -213,5 +213,5 @@
 
 ## 21 Dec 2026: Card lines on Fill your box (bb_cut.builder_line_1/2)
 - Individually packed cuts (16): "2 x 190g steaks" / "(Packed individually)". These are Pork Chops, the eight beef steaks, both chicken breasts, Chicken Legs, Lamb Neck Fillets, Pork Belly Slices, Lamb Rumps and Sous Vide Half Chickens. Pork Chump was left out (its pack contents are unconfirmed).
-- Joints and racks (6): "1 x 1.2kg joint" / "(Serves 4–5)". These are Brisket, Topside, Collar, Lamb Shoulder (Serves 4), Rack of Lamb (Serves 2–3) and Sous Vide Lean Roast (Serves 2–3). Whole Chicken is waiting on its weight (the pack line says 1.8kg, the portion line says 2.17kg).
+- Joints and racks (6): "1 x 1.2kg joint" / "(Serves 4–5)". These are Brisket, Topside, Collar, Lamb Shoulder (Serves 4), Rack of Lamb (Serves 2–3) and Sous Vide Lean Roast (Serves 2–3). Whole Chicken: "1 x 1.8kg whole chicken" / "(Serves 4–5)"; its portion line was corrected from 2.17kg to 1.8kg (Ben: 1.8kg is right). The pack product's handle and SKU still contain 02170; they were left alone (SKU rule).
 - Curried Mutton Burgers ingredients: GARLIC changed to lowercase, because garlic isn't one of the 14 legal allergens.
