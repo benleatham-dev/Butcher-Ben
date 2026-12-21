@@ -247,3 +247,7 @@
 - Beef, Pork Breakfast, Lamb and Mint, Curried Mutton and Thai Chicken Burgers: bb_cut.builder_line_2 changed from "(2 per pack)" to "(2 burgers per pack)".
 - Steaks considered ("(Steaks packed individually)") and dropped by Ben; left as "(Packed individually)".
 - Undo: set the five values back to "(2 per pack)".
+
+## 21 Dec 2026: last 9 steaks moved to the "N x Wg steaks / (Packed individually)" card format (product data, live)
+- Beef Chuck 4 x 200g; Beef Delmonico 3 x 190g; Beef Hanger 2 x 340g; Pork Ribeye 3 x 235g; Lamb Leg Gigot 2 x 360g; Greek Herb Lamb Gigot 2 x 255g; Char Siu, Gochujang and Jerk Pork 4 x 250g. Line 2 "(Packed individually)" on all.
+- Old values were e.g. "4 steaks (1 per pack)" / "200g steaks" (undo: put those back).
