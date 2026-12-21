@@ -264,3 +264,4 @@
 - "100% satisfaction guarantee" and "Pause, change or cancel anytime" sit under Checkout and along the top of the phone bar, which also shows the first delivery date. Buy once: the guarantee with "One box, no subscription".
 - Compare later: the share of people on Review who tap Checkout (21% before this change).
 - Pictures: mockups/review-date-*.png. Undo: revert theme PR 168.
+- Same day, later (theme PR 169): Ben shortened the line to "First free delivery date selected. Tap to change." If the date carries a charge it says "First available date selected" instead. Highlands and Isle of Wight customers still see their £6 surcharge at checkout.
