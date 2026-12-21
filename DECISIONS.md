@@ -210,3 +210,8 @@
 ## 21 Dec 2026: Ingredients and allergens in the Fill your box (i) panel (theme PR 163)
 - Shown only for made-up products (sausages, burgers, bacon/gammon, pies, Salt Beef, and marinated/ready meals once filled in), using the existing butcherben.ingredients text. Plain cuts left out (Ben: "leave it out").
 - Still open: GARLIC in capitals on Curried Mutton Burgers; Lamb Merguez has no capitals (check the harissa label); the ingredients for the marinated and ready-meal products still need adding; and the pack line wording for the 16 individually packed cuts still needs Ben's yes.
+
+## 21 Dec 2026: Card lines on Fill your box (bb_cut.builder_line_1/2)
+- Individually packed cuts (16): "2 x 190g steaks" / "(Packed individually)". These are Pork Chops, the eight beef steaks, both chicken breasts, Chicken Legs, Lamb Neck Fillets, Pork Belly Slices, Lamb Rumps and Sous Vide Half Chickens. Pork Chump was left out (its pack contents are unconfirmed).
+- Joints and racks (6): "1 x 1.2kg joint" / "(Serves 4–5)". These are Brisket, Topside, Collar, Lamb Shoulder (Serves 4), Rack of Lamb (Serves 2–3) and Sous Vide Lean Roast (Serves 2–3). Whole Chicken is waiting on its weight (the pack line says 1.8kg, the portion line says 2.17kg).
+- Curried Mutton Burgers ingredients: GARLIC changed to lowercase, because garlic isn't one of the 14 legal allergens.
