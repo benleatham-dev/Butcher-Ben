@@ -8,25 +8,36 @@ Status: drawn, not signed off. Nothing is built until Ben says yes to each scree
 
 | No. | Screen | What it shows | Plan page |
 |---|---|---|---|
-| 1 | Labelling run: automatic, label printed | Layout B. Products in tabs by group, "This run" first. Each product button shows the number of packs labelled from this batch and their total weight. Product tapped once, every steady pack prints. Meat weight with packaging taken off. Tabs and the Print switch work in Play | 4 |
-| 2 | Size picked by weight | Ribeye tapped once; a 385 g steak prints as the 380 g sharing steak. One open box for each size | 4 (second slice) |
-| 3 | Under weight, no label | Red. The pack is under 400 g and the run's average would fall below 400 g | 4 |
-| 4 | Printer out of labels, internet down | The weighed pack's label waits. Labels kept on the station until the internet is back | 4, 8 |
-| 5 | Box panel | Opens over the run. Take a pack out, add a pack, reprint the loop ticket, finish the box | 9 |
-| 6 | Find a label and fix it | Scan a pack, see its details, then Reprint, Move, Correct, Weigh again or Void | 10 |
-| 7 | Put-away (scanner) | Scan a freezer case, then each pack into it | 11 |
+| 1a | Start a run: by batch | "Start labelling by" Batch, Species or Product, as three buttons that work in Play. Open batches from the hub, with pages, a search and a sort. The chosen batch shows what has been labelled from it so far | 3 |
+| 1b | Start a run: by species | Tap a species (the hub's classes), then one of its open batches | 3 |
+| 1c | Start a run: by product | Tap a product, then the batch it comes from. The run opens with that product already chosen | 3 |
+| 2 | Labelling run: automatic, label printed | Layout B. Search bar and Sort button, then products in tabs by group, "This run" first. Each product button shows the packs labelled from this batch and their weight. A group over eight products gets a "Next page" button. Tabs, Sort and the Print switch work in Play | 4 |
+| 3 | Searching for a product | Large letter keys in place of the box card; results from every group. The keys work in Play | 4 |
+| 4 | Size picked by weight | Ribeye tapped once; a 385 g steak prints as the 380 g sharing steak. One open box for each size | 4 (second slice) |
+| 5 | Under weight, no label | Red. The pack is under 400 g and the run's average would fall below 400 g | 4 |
+| 6 | Printer out of labels, internet down | The weighed pack's label waits. Labels kept on the station until the internet is back | 4, 8 |
+| 7 | Box panel | Opens over the run. Take a pack out, add a pack, reprint the loop ticket, finish the box | 9 |
+| 8 | Find a label and fix it | Scan a pack, see its details, then Reprint, Move, Correct, Weigh again or Void | 10 |
+| 9 | Put-away (scanner) | Scan a freezer case, then each pack into it | 11 |
 
 ## Made up for the drawings [Assumed]
 
 - Screen size 1366 × 768 (about 15 inch, landscape). The OCM-PRO's real size is not confirmed.
 - Scale step 5 g, so every weight shown is a multiple of 5 g.
 - Packaging weight 10 g.
-- The groups (Mince, Steaks, Joints, Slow cook, Offal) are examples. How products are grouped is still open.
+- The groups (Mince, Diced, Steaks, Joints, Slow cook, Offal) are examples. How products are grouped is still open.
 - The 380 g sharing steak is not in the hub yet. Beef Ribeye Steak has only its 190 g size today.
-- The counts on the product buttons, the batch number BEE-26-0012-003, Pallet 12 and Case F-12 are invented. The hub has no pallets yet.
+- Today's run (174 packs, the last labels, box contents), Pallet 12 and Case F-12 are invented. The hub has no pallets yet.
 - The staff name is invented.
 
-Taken from the live hub [Live]: product names, Beef Mince 400g limits (stated 400 g, minimum 388 g, maximum 480 g), plain box numbers (160 to 164), seven-digit label numbers carrying on from Centric's, and the 550-day shelf life behind the best before date.
+Taken from the live hub on 21 Dec 2026 [Live]:
+
+- Batch BEE-26-0003-01 (Old Hall Farm, Belted Galloway, killed 23 Oct 2026) and the packs labelled from it per product (Diced Beef 430g 321, Beef Mince 400g 258, and so on; 1,024 in all). These weights are as recorded by Centric, with packaging.
+- The other open batches on the start screens, their farms, breeds, kill dates and pack counts; 74 open batches in all.
+- The species list and the number of open batches on each.
+- All 34 beef product names; Beef Mince 400g limits (stated 400 g, minimum 388 g, maximum 480 g).
+- "Most used" order: labels printed per product since 30 Oct 2026.
+- Plain box numbers (160 to 164), seven-digit label numbers carrying on from Centric's, the 550-day shelf life behind the best before date.
 
 ## Choices in the drawings that need Ben's yes [Suggested]
 
@@ -36,8 +47,12 @@ Taken from the live hub [Live]: product names, Beef Mince 400g limits (stated 40
 4. Void asks first and needs a reason.
 5. Put-away: a pack of a different product from the case is refused.
 6. "This run" is empty at the start of a run, so the screen opens on the first group.
-7. A group with more than eight products gets Next and Back buttons, not scrolling.
+7. A group with more than eight products shows seven and a "Next page" button, not scrolling.
+8. "Start labelling by" is three buttons, not a dropdown: one tap, and all three choices stay in view.
+9. Product buttons sit in A to Z order unless Sort is changed, so a button is always in the same place. "Most used" and "Most in this batch" are the other two orders.
+10. Searching uses large letter keys drawn by the labeller, placed where the box card is. The Windows on-screen keyboard would cover the product buttons.
+11. On the start screen, species and made products with no open batch are hidden.
 
 ## Brought into step with the live hub (21 Dec 2026)
 
-The first drawings used invented names and number formats. They now use the hub's, as listed above. Still to follow the hub: the groups, once Ben chooses how products are grouped.
+The first drawings used invented names and number formats. They now use the hub's, as listed above. The run screens now also use a real batch and its real counts. Still to follow the hub: the groups, once Ben chooses how products are grouped.

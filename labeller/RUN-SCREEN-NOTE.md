@@ -78,3 +78,12 @@ Which option? 1. A  2. B  3. Combine them (say how)
 - A group with more than eight products gets Next and Back buttons. No scrolling, because of gloves. [Suggested]
 - The design system's tabs are desk size, too small for gloves. The group tabs are drawn as large buttons (56 px high) from the design system's colours and spacing. Worth adding a touch-size tab to the design system later. [Check]
 - Where the group names come from is open. The hub's "Scale Group ID" is only a number sent to the old Avery scales, with no name, and the hub's own help page says scale groups are not in the hub yet. The hub also has a "Cut Type" text field on each unit, from Shopify. Either a short named list of groups is added to the hub, or Cut Type is used. [Check]
+
+## Added 21 December 2026: search, sort and pages
+
+- **Search bar** above the groups [Ben]. Tapping it swaps the box card for large letter keys (56 px), so the live weight stays in view [Suggested]. Results come from every group of the batch's species. Tapping a result chooses the product and closes the search. The Windows on-screen keyboard is not used: it would cover the product buttons. [Check on the station]
+- **Sort button** beside it [Ben]. Orders: A to Z, Most used, Most in this batch [Suggested]. A to Z is the standing order so a button stays in the same place from day to day; the station remembers the last choice. [Suggested]
+- **More than eight products in a group:** seven buttons and a "Next page" button in the eighth place. Steaks has 14 beef products in the hub. [Live; layout Suggested]
+- The product column is 600 px wide (was 560) so seven group buttons fit in one row.
+- "Change batch" opens Start a run (page 3).
+
