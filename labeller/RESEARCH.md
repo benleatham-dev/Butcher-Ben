@@ -236,3 +236,11 @@ How to make it fast [Suggested]:
 - [WELMEC Guide 2.5: PCs and peripherals connected to weighing instruments](https://www.welmec.org/welmec/documents/guides/2.5/2-5.pdf)
 - [WELMEC Guide 7.2 (2026): Software](https://www.welmec.org/welmec/documents/guides/7.2/2026/WELMEC_Guide_7.2_2026__English_.pdf)
 - [BFFF Primary Authority advice: date of freezing and lot coding](https://bfff.co.uk/wp-content/uploads/2025/01/CCC-860039-E-Date-of-freezing-and-lot-coding.pdf)
+
+## Can the printer tell which roll is loaded? (21 Dec 2026)
+
+- The Honeywell PM45 has a sensor that finds the gap (or black mark) between labels. Its "smart media calibration" detects the media type, the print method and the **label length** in one step when a roll is loaded. Source: Honeywell support article "Smart media calibration", sps-support.honeywell.com. [Rule: maker's own page]
+- It does **not** sense the label width. Width is a setting on the printer. [From the PM45 and older Honeywell/Intermec manuals; Check on the real printer]
+- Not yet confirmed: that our program can read the measured length back from the printer, and how many labels a calibration feeds. [Check with WOMAG, or try on the printer]
+- What this means: the station can know the roll by its length without staff tapping anything, as long as no two of our roll sizes share a length. If two do, staff would have to say which one is loaded.
+
