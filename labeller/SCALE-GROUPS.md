@@ -18,7 +18,7 @@ Products are sorted into a few broad groups, and each group is a tab on the run 
 2. A class with eight or fewer products shows no tabs. All its buttons fit on one page.
 3. A tab with more than eight products shows seven and a "Next page" button, as already drawn.
 4. "This run" stays as the first tab on every class.
-5. Bones, skin and carcasses sit under "Offal" for now. Say if you want a separate "Bones" tab.
+5. The last tab is "Offal and trim" [Ben, 21 Dec 2026]. It holds offal, bones, skin and carcasses, and bulk trim when bulk trim is added to the hub. No product in the hub has "trim" in its name today. [Live]
 6. Tabs sit in the order written here.
 
 ## Classes with tabs
@@ -32,7 +32,7 @@ Products are sorted into a few broad groups, and each group is a tab on the run 
 | **Steaks** (14) | Beef Ribeye Steak, Beef Sirloin Steak, Beef Rump Steak, Beef Fillet Steak, Beef Bavette Steak, Beef Minute Steak, Beef Flat Iron Steak, Beef Denver Steak, Delmonico Steak, Bistro Steak, Beef Chuck Steak, Beef Hanger Steak, Beef Tri-Tip, Beef Fillet Tail |
 | **Joints** (5) | Beef Topside Joint, Beef Wing Rib Roast, Rolled Beef Brisket, Beef Picanha, Beef Rump Eye Roast |
 | **Slow cook** (6) | Beef Oxtail, Beef Short Rib, Beef Osso Buco, Beef Ox Cheek, Baby Back Beef Ribs, Beef Collar Steak |
-| **Offal** (4) | Beef Ox Heart, Beef Ox Kidney, Ox Tongue, Beef Stock Bones |
+| **Offal and trim** (4) | Beef Ox Heart, Beef Ox Kidney, Ox Tongue, Beef Stock Bones |
 
 ### Pork (23 products, 5 tabs)
 
@@ -42,7 +42,7 @@ Products are sorted into a few broad groups, and each group is a tab on the run 
 | **Chops and steaks** (5) | Pork Chops, Pork Chump Steaks, Pork Ribeye Steak, Pork Shoulder Chop, Pork Belly Slices |
 | **Joints** (7) | Boneless Leg of Pork, Pork Belly, Pork Boneless Loin Roast, Pork Boneless Shoulder, Pork Shoulder, Pork Tenderloin, Rack of Pork |
 | **Slow cook** (4) | Pigs Cheeks, Pork Osso Buco, Pork Spare Ribs, Pigs Trotters |
-| **Offal** (4) | Pigs Heart, Pigs Liver, Pigs Skin, Pork Stock Bones |
+| **Offal and trim** (4) | Pigs Heart, Pigs Liver, Pigs Skin, Pork Stock Bones |
 
 ### Lamb (22 products, 5 tabs)
 
@@ -52,7 +52,7 @@ Products are sorted into a few broad groups, and each group is a tab on the run 
 | **Chops and steaks** (6) | Lamb Chops, Lamb Cutlets, Lamb Leg Gigot Steak, Lamb Neck Fillet, Lamb Rump, Lamb Shoulder Chops |
 | **Joints** (7) | Boneless Leg of Lamb, Butterflied Lamb Leg, Lamb Shoulder, Rack of Lamb, Rolled Lamb Breast, Rolled Lamb Loin, Rolled Lamb Shoulder |
 | **Slow cook** (3) | Lamb Neck, Lamb Riblets, Lamb Shank |
-| **Offal** (4) | Lamb Heart, Lamb Liver, Lamb's Kidneys, Lamb Bones |
+| **Offal and trim** (4) | Lamb Heart, Lamb Liver, Lamb's Kidneys, Lamb Bones |
 
 ### Chicken (18 products, 5 tabs)
 
@@ -62,7 +62,7 @@ Products are sorted into a few broad groups, and each group is a tab on the run 
 | **Legs and wings** (4) | Chicken Drumsticks, Chicken Legs, Chicken Thighs, Chicken Wings |
 | **Whole birds** (3) | Whole Chicken, Spatchcock Chicken, Whole Cockerel |
 | **Mince and diced** (3) | Chicken Mince, Diced Chicken, Chicken Stir Fry Strips |
-| **Offal** (4) | Chicken Hearts, Chicken Livers, Chicken Carcasses, Chicken Skin |
+| **Offal and trim** (4) | Chicken Hearts, Chicken Livers, Chicken Carcasses, Chicken Skin |
 
 ### Mutton (9 products, 4 tabs)
 
