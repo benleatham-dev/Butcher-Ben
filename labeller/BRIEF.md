@@ -53,6 +53,7 @@ Tags: [Ben] Ben said so. [Rule] the law or the build process says so. [Code] rea
 5. The printer won't print a new label while one is still in its mouth.
 
 - Settling to label out takes about 1 to 2 seconds, which sets the pace. The old Avery printed almost the moment the weight settled. [Ben]
+- Packaging weight is not taken off today: the label shows meat plus bag, tray and pad. [Ben, 21 Dec 2026] The label must show the meat only [Rule], so this needs fixing whichever software is used. See `QUESTIONS.md`, A1.
 
 **Boxes and pallets** [Ben]:
 

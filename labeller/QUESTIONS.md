@@ -8,12 +8,19 @@ Tags: [Code] read from the admin hub (commit be69d7c). [Rule] law or official gu
 
 | # | Point | Why it matters | Who can answer |
 |---|---|---|---|
-| A1 | **Packaging weight (tare) is missing from the brief.** The hub holds no packaging weight for any pack. [Code: scales.ts] | The label must show the weight of the meat only. If the bag, tray and pad are weighed too, every label overstates the weight. [Rule] | Ben: how is it done on Centric today? |
+| A1 | **Packaging weight (tare) is missing from the brief.** The hub holds no packaging weight for any pack. [Code: scales.ts] | The label must show the weight of the meat only. If the bag, tray and pad are weighed too, every label overstates the weight. [Rule] | **Answered 21 Dec: nothing is taken off today.** Fix still to agree (below). |
 | A2 | **A 5 g scale step is too coarse for most fixed-weight packs**, if the platform is 12 kg × 5 g. Trading Standards' general rule: the scale should measure to one fifth of the pack's legal tolerance. [Rule: Business Companion, "Packaged goods: average quantity"] | 210 g pack needs 1 g steps; 400 g, 500 g and 1 kg packs need 2 g; 5 g steps only suit fixed-weight packs from about 1.7 kg. Variable-weight packs are not affected (legal minimum 100 g). This is true on Centric today as well. | Rating plate photo (it may be a dual-range scale); then Trading Standards |
 | A3 | **Nothing checks the average.** The brief blocks packs under Min, but a run of 500 g packs all at 490 g would print. [Rule: average must be at least the stated weight] | Suggested: the run screen shows the running average and warns when it drops below the stated weight. Or set Min to the stated weight (the hub already has this setting), which gives away a little meat but needs no averaging. [Code: scales.ts `ScaleMin`] | Ben |
 | A4 | **Dates on a corrected or re-weighed label.** The brief doesn't say. | The new label must keep the original packing, use-by and frozen-on dates. Using the day of the correction would extend the shelf life. [Rule; Suggested] | Ben to confirm |
 | A5 | **WOMAG doesn't decide what is legal.** Trading Standards does, and WOMAG sells Centric through its partner. | Ask both: WOMAG for the technical facts and the approval certificate; North Yorkshire Trading Standards for the ruling on our software and on A2. [Suggested] | Ben (Claude can draft both emails) |
 | A6 | **The half-second target was set without knowing the label length.** | A printer feeds roughly 150 to 300 mm a second, so a 100 mm label takes 0.3 to 0.6 seconds to come out whatever the software does. Suggested rewording: "printing starts within 0.2 seconds of the steady weight, and the label is out at least as fast as the old Avery". [Suggested; printer speed Check] | Label sizes from Ben |
+
+### A1, after Ben's answer
+
+- Every variable-weight label overstates the weight by the weight of its packaging. Fixed-weight packs may or may not be short; the records can't show it, because Min is checked against meat plus packaging. [Rule]
+- The hub's label weights, and any yields or stock weights worked out from them, include packaging too. [Code: centricLabels.ts `actual_weight_g`]
+- Suggested fix in the labeller: a packaging weight in grams for each pack in the hub; the station takes it off every weighing; Min, Max and the label use the meat weight; gross, packaging and net are all recorded; no label for a pack with no packaging weight set. Where packaging varies, use the heaviest. Packaging weights round up to the scale's step. [Suggested; Rule]
+- Suggested now, on Centric: zero the scale with the empty packaging on it before each run, or set a packaging weight per product if Centric has one. [Suggested; how: Check with WOMAG]
 
 ## B. Gaps to fill
 

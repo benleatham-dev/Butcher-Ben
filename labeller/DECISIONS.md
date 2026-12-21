@@ -8,3 +8,4 @@
 | 20 Dec 2026 | Two answers recorded wrongly by another writer on this branch were corrected (put-away scanning is in the first version; put-away isn't recorded today) | Ben's answers in this conversation: "1 and 2", "3" |
 | 20 Dec 2026 | Brief corrected: tap-to-print (pack on, tap product, label prints) added beside auto-print | Ben asked for both ways in his first message; the brief had left it out |
 | 21 Dec 2026 | Brief sense-checked at Ben's request; 6 serious points, 8 gaps and 6 small corrections written to `QUESTIONS.md`. Brief not changed yet | Ben: "sense check the brief" |
+| 21 Dec 2026 | Fact recorded: packaging weight is not taken off labels today | Ben: "3" |
