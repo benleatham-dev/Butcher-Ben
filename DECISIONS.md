@@ -223,3 +223,4 @@
 - Unsmoked Back Bacon: "4 packs of 8–10 rashers" / "220g per pack". Smoked Back and both streaky bacons are waiting on rasher counts.
 - Gammon steaks: "4 x 240g gammon steaks" / "(Packed individually)". Gammon joints: "1 x 920g joint" / "(Serves 4–5)".
 - Lamb Neck: "1 x 920g pack" / "(Serves 3)", portions 3 (Ben, 21 Dec: "maybe serves 3").
+- Pork Tenderloins: "1 x 800g pack" / "(Serves 4–5)". Portions stay at 4, the same as the other "Serves 4–5" joints.
