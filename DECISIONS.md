@@ -206,3 +206,7 @@
   - Beef Mince, Fortified Beef Mince and Lamb Mince cooking time (time_band) went from "Over 2 hours" to "20 to 45 min". cook_minutes_est was left as it was, because the theme doesn't use it.
   - Lamb Neck (1 x 920g) portions went from 2 to 4. The Review page's portion total for the box uses this number too.
 - Pork Chump is NOT right as it stands (3 x 365g, "1 steak per pack", 2 portions per pack). Ben will say what each pack holds; left for now. Checked and left as they are: Lamb Chops (2–3 chops per pack = 1 portion), and the free meat Beef Mince (not touched).
+
+## 21 Dec 2026: Ingredients and allergens in the Fill your box (i) panel (theme PR 163)
+- Shown only for made-up products (sausages, burgers, bacon/gammon, pies, Salt Beef, and marinated/ready meals once filled in), using the existing butcherben.ingredients text. Plain cuts left out (Ben: "leave it out").
+- Still open: GARLIC in capitals on Curried Mutton Burgers; Lamb Merguez has no capitals (check the harissa label); the ingredients for the marinated and ready-meal products still need adding; and the pack line wording for the 16 individually packed cuts still needs Ben's yes.
