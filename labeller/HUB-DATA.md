@@ -38,7 +38,7 @@ Products → Variants (packs) → Unit Lines → Units → Boxes (subscription b
 15. **Which batch a label counts in.** Each label has two batch links: the batch number printed on it, and "Counts In Batch", which follows a number that has been wrapped into another batch. The hub already totals packs per batch ("Packs" on each sub-batch and master batch) but has no count per product within a batch. The count on the scale's product buttons should use "Counts In Batch". [Code: `batches.ts`, `batchWrap.ts`]
 16. **Classes carry a Group.** The Classes table has 27 classes, each in a group: Species (Beef, Pork, Chicken, Lamb, Mutton, Turkey, Goose, Venison, Wild game, plus Duck reserved and an "ALL Classes" row), Made meat (Sausages, Burgers, Cured and smoked, Prepared, Ready meals and sous vide, Pies, Fats, Stocks and broths, Meat boxes) and Grocery (not labelled on the scale). GAM is Wild game. Every batch links to a class. This is what "start labelling by species" uses. [Live]
 17. **74 batches are open.** Beef 10, Pork 5, Chicken 2, Lamb 2, Turkey 1, Sausages 16, Cured and smoked 13, Ready meals and sous vide 9, Burgers 5, Prepared 5, Fats 3, Pies 1, no class 2. Batches are not being closed when finished, so the list on the scale will keep growing unless they are. [Live]
-18. **Beef has 37 packs across 34 products**, 14 of them steaks. Labels per product since 30 Oct 2026: Beef Mince 400g 1,036, Diced Beef 430g 627, Beef Sirloin Steak 210g 168, Beef Stir Fry Strips 230g 144; 11 beef products have never been labelled. [Live]
+18. **Beef has 37 packs across 34 products**, 14 of them steaks. Labels per product since 30 Oct 2026: Beef Mince 400g 1,036, Diced Beef 430g 627, Beef Sirloin Steak 210g 168, Beef Stir Fry Strips 230g 144; 14 beef products have never been labelled. [Live]
 
 ## 3. Things found that need Ben's eye [Check]
 
@@ -47,6 +47,6 @@ Products → Variants (packs) → Unit Lines → Units → Boxes (subscription b
 3. **A chilled Christmas turkey labelled 21 Dec 2026 has best before 20 Jun 2028.** The 6 kg chilled turkey variant has no shelf life set in the hub, so the date came from Centric. Check what date a chilled bird should carry (a use-by date, most likely).
 4. **Label Weight reads "approx. 1 kg".** Check where this wording is printed. On a pack label the weight should be a plain figure.
 5. **Boneless Leg of Pork 1.44 kg and 1.45 kg** look like one pack entered twice.
-- Batch 0000771706 is classed Lamb, but its breed is "oxford sandy and black" (a pig) and its farm is Gaythorne Hall, the same as pork batch 0000771707 killed the same day. It has 12 labels. Probably pork entered as lamb. (Found 21 Dec 2026.)
-- 346 labels carry the scale SKU `SAU-PIGBL-00000-FR-R`, a variable-weight code, although no live pack has a 00000 SKU. (Found 21 Dec 2026.)
+6. Batch 0000771706 is classed Lamb, but its breed is "oxford sandy and black" (a pig) and its farm is Gaythorne Hall, the same as pork batch 0000771707 killed the same day. It has 12 labels. Probably pork entered as lamb. (Found 21 Dec 2026.)
+7. 346 labels carry the scale SKU `SAU-PIGBL-00000-FR-R`, a variable-weight code, although no live pack has a 00000 SKU. (Found 21 Dec 2026.)
 
