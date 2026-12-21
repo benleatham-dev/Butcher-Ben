@@ -123,10 +123,14 @@ t('no shelf life in the hub: no label, fresh or frozen', () => {
 t('no shelf life in the hub means no date can be worked out', () => {
   assert.deepStrictEqual(R.labelDate({ st: 'CH', life: null }, Date.now()), { word: 'Use by', iso: null });
 });
-t('the roll must match the label format; no format counts as format 8', () => {
-  assert.strictEqual(R.rollOk({ fmt: 10 }, 10), true);
-  assert.strictEqual(R.rollOk({ fmt: 10 }, 8), false);
-  assert.strictEqual(R.rollOk({ fmt: null }, 8), true);
-  assert.strictEqual(R.rollOk({}, 10), false);
+t('formats 8, 9 and 10 are three designs on one size, so they share the main roll', () => {
+  for (const fmt of [8, 9, 10, null, undefined]) { assert.strictEqual(R.sizeOf({ fmt }), 'main'); assert.strictEqual(R.rollOk({ fmt }, 'main'), true); }
+});
+t('a roll of another size prints nothing', () => {
+  for (const fmt of [8, 9, 10, null]) assert.strictEqual(R.rollOk({ fmt }, 'other'), false);
+});
+t('every pack in the hub copy prints on the main roll', () => {
+  const d = require('../data.json');
+  assert.ok(d.packs.every(p => R.rollOk(p, 'main')));
 });
 console.log(n + ' checks passed');

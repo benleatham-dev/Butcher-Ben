@@ -17,7 +17,7 @@
       scale: null,   // the pack on the pretend scale: { gross, done }
       weigh: null,   // what the weight card says about that pack
       printer: { mouth: null, waiting: null },
-      roll: R.DEFAULT_FORMAT, // the label format of the roll the pretend printer says is loaded
+      roll: R.DEFAULT_ROLL,   // the size of roll the pretend printer says is loaded: 'main' or 'other'
       storageAsk: null,       // 'CH' or 'FR' while the "change to Fresh / back to Frozen" box is open
       autoTake: true,
       boxOn: true,
@@ -47,7 +47,7 @@
     }
     var pack = db.packs[packId];
     // the wrong roll is in the printer: nothing prints, and the pack is weighed again once the roll is changed
-    if (!R.rollOk(pack, s.roll)) return set(s, { weigh: { kind: 'roll', packId: packId, need: R.formatOf(pack), have: s.roll } });
+    if (!R.rollOk(pack, s.roll)) return set(s, { weigh: { kind: 'roll', packId: packId, need: R.sizeOf(pack), have: s.roll } });
     var st = s.run.stats[packId] || { n: 0, grams: 0 };
     var d = R.decide(pack, s.scale.gross, PACKAGING_G, st);
     if (d.result === 'refuse') return set(s, { weigh: { kind: 'refused', packId: packId, d: d, avg: st.n ? st.grams / st.n : null } });
@@ -122,11 +122,12 @@
 
       // ---- the roll the pretend printer says is loaded
       case 'roll': {
-        var rl = set(s, { roll: a.fmt });
+        if (R.ROLLS.indexOf(a.roll) < 0) return s;
+        var rl = set(s, { roll: a.roll });
         if (s.weigh && s.weigh.kind === 'roll') {
           var need = s.weigh.need;
           // no label fires by itself while hands are in the printer: the pack is put on, or its product tapped, again
-          rl = set(rl, { weigh: need === a.fmt ? { kind: 'rollDone', packId: s.weigh.packId, need: need } : { kind: 'roll', packId: s.weigh.packId, need: need, have: a.fmt } });
+          rl = set(rl, { weigh: need === a.roll ? { kind: 'rollDone', packId: s.weigh.packId, need: need } : { kind: 'roll', packId: s.weigh.packId, need: need, have: a.roll } });
         }
         return rl;
       }

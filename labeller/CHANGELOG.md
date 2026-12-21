@@ -79,7 +79,26 @@ Asked for by Ben ("we also need a toggle for different label formats (ie sizes i
 
 **Pretend, to be replaced by real things.** [Assumed, agreed in the intent note]
 1. The roll is set by hand on the pretend printer; the real printer is to detect it.
-2. Rolls are named "format 8", "format 9", "format 10" after the hub's numbers. Whether these are three roll sizes or three designs on fewer sizes is not known yet.
+2. Rolls were named "format 8", "format 9", "format 10" after the hub's numbers. Changed later the same day: see the next entry.
 3. A pack with no format in the hub is treated as format 8.
 4. Beef Ribeye Steak 190g, Beef Mince 400g and Pork Chipolata Sausages 400g have a made-up fresh pack with a 7-day shelf life.
 
+## 21 Dec 2026: the roll check follows the label size, not the format number
+
+Ben answered that the hub's formats 8, 9 and 10 are three designs all on the same size of label. The entry above treated each format number as its own roll, which stopped beef for a roll change that is not needed.
+
+**What changed.**
+1. A product prints whenever the roll loaded is the right size. Formats 8, 9 and 10 all print on the main roll, so mince (format 9), steaks and diced beef (format 10) and everything else (format 8) print one after the other.
+2. The top bar reads "Roll: main size". The wrong-roll stop reads "No label. Load the main roll." and the product button reads "Needs the main roll".
+3. The pretend printer's roll picker is now "Main size" or "A different size". "A different size" is a stand-in, there to show the stop. [Assumed]
+4. The label list's last column is headed "Label design" and still shows the format number.
+5. A browser that still holds the earlier version's saved state opens on the main roll.
+
+**How it was checked.**
+1. 71 logic checks pass (35 rules, 36 run logic), 4 more than before. The roll checks were rewritten for sizes: all three formats share the main roll, every pack in the hub copy prints on it, a roll of another size prints nothing, a roll the station does not know is ignored, and mince then diced beef print with no roll change.
+2. Driven in a browser with no errors: mince then diced beef on the main roll; a different size loaded, the stop shown, the main roll loaded again, nothing printed until the pack went back on; Fresh still prints "Use by".
+3. The layout check over nine batches was run again on both rolls: nothing overlaps, overflows or is cut off. The slice 1 browser checks still pass. The updated page was opened in the real viewer: it loads with no errors.
+
+**Still not known.**
+1. Which products, if any, print on a size other than the main one. The hub holds a design number for each pack but no label size, so the station cannot yet tell from the hub. [Ben to say]
+2. The label sizes in mm, and whether the station can read the loaded roll's length back from the printer. [Check with WOMAG]

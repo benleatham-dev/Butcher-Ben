@@ -149,18 +149,25 @@
   }
 
   // ---- The roll in the printer [Ben, 21 Dec 2026]
-  // The printer says which roll is loaded; the product's label format is set in the hub. If they differ,
-  // nothing prints and the station says which roll to load.
+  // The printer says which size of roll is loaded. Each product has a label format (its design) in the hub, and
+  // each format is printed on one size of label. If the product's size is not the size loaded, nothing prints
+  // and the station says which roll to load.
+  // Formats 8, 9 and 10 are three designs, all on the same size of label. [Ben, 21 Dec 2026] So they share one
+  // roll, here called 'main'. Its size in mm is not known yet. 'other' stands in for any roll of another size:
+  // no product uses it yet, and it is there so the wrong-roll stop can be tried.
   var DEFAULT_FORMAT = 8; // [Assumed] a pack with no label format in the hub is treated as format 8 in the prototype
-  var FORMATS = [8, 9, 10]; // the label formats in use in the hub on 21 Dec 2026; their sizes in mm are not known yet
+  var FORMAT_SIZE = { 8: 'main', 9: 'main', 10: 'main' };
+  var ROLLS = ['main', 'other'];
+  var DEFAULT_ROLL = 'main';
   function formatOf(pack) { return pack.fmt == null ? DEFAULT_FORMAT : pack.fmt; }
-  function rollOk(pack, roll) { return formatOf(pack) === roll; }
+  function sizeOf(pack) { return FORMAT_SIZE[formatOf(pack)] || 'main'; }
+  function rollOk(pack, roll) { return sizeOf(pack) === roll; }
 
   function kg(grams) { return (grams / 1000).toFixed(3); }
 
   var api = { decide: decide, printerSlot: printerSlot, takeLabel: takeLabel, sampleNet: sampleNet, offered: offered, kg: kg, g: g,
     isFresh: isFresh, storageWord: storageWord, offeredFor: offeredFor, labelDate: labelDate,
-    formatOf: formatOf, rollOk: rollOk, DEFAULT_FORMAT: DEFAULT_FORMAT, FORMATS: FORMATS,
+    formatOf: formatOf, sizeOf: sizeOf, rollOk: rollOk, DEFAULT_FORMAT: DEFAULT_FORMAT, ROLLS: ROLLS, DEFAULT_ROLL: DEFAULT_ROLL,
     SCALE_STEP_G: SCALE_STEP_G, SCALE_MIN_G: SCALE_MIN_G };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.LabellerRules = api;

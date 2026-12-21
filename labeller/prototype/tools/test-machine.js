@@ -44,74 +44,77 @@ const db2 = { allPacks: [], packs: {
   subs: { s1: { code: 'BEE-26-0003-01', cls: 'BEE' }, s2: { code: '0000771707', cls: 'POR' } } };
 db2.allPacks = Object.keys(db2.packs).map(k => db2.packs[k]);
 const go2 = (s, ...acts) => acts.reduce((st, a) => M.step(db2, st, Object.assign({ at: new Date(2026, 11, 21, 10).getTime() }, a)), s);
-const run2 = (sub, roll) => go2(M.init(), { type: 'roll', fmt: roll }, { type: 'selectSub', id: sub }, { type: 'start' });
+const run2 = (sub, roll) => go2(M.init(), { type: 'roll', roll: roll || 'main' }, { type: 'selectSub', id: sub }, { type: 'start' });
 
-t('every run starts on Frozen', () => assert.strictEqual(run2('s1', 9).run.storage, 'FR'));
+t('every run starts on Frozen', () => assert.strictEqual(run2('s1').run.storage, 'FR'));
 t('a frozen label carries the frozen SKU and a best before date', () => {
-  const s = go2(run2('s1', 9), { type: 'pickPack', id: 'm' }, on(405));
+  const s = go2(run2('s1'), { type: 'pickPack', id: 'm' }, on(405));
   assert.strictEqual(s.log[0].storage, 'FR'); assert.strictEqual(s.log[0].sku, 'BEE-MINCE-00400-FR-R');
   assert.deepStrictEqual(s.log[0].date, { word: 'Best before', iso: '2028-06-23' });
 });
 t('switching to Fresh takes a tap and a confirm', () => {
-  let s = go2(run2('s1', 9), { type: 'storageAsk', to: 'CH' });
+  let s = go2(run2('s1'), { type: 'storageAsk', to: 'CH' });
   assert.strictEqual(s.run.storage, 'FR'); assert.strictEqual(s.storageAsk, 'CH');
   assert.strictEqual(go2(s, { type: 'storageCancel' }).run.storage, 'FR');
   s = go2(s, { type: 'storageConfirm' });
   assert.strictEqual(s.run.storage, 'CH'); assert.strictEqual(s.storageAsk, null);
 });
 t('Fresh cannot be switched on for a batch with no fresh pack', () => {
-  const s = go2(run2('s2', 8), { type: 'storageAsk', to: 'CH' }, { type: 'storageConfirm' });
+  const s = go2(run2('s2'), { type: 'storageAsk', to: 'CH' }, { type: 'storageConfirm' });
   assert.strictEqual(s.storageAsk, null); assert.strictEqual(s.run.storage, 'FR');
 });
 t('on Fresh the label carries the chilled SKU and a use-by date', () => {
-  const s = go2(run2('s1', 9), { type: 'storageAsk', to: 'CH' }, { type: 'storageConfirm' }, { type: 'pickPack', id: 'mc' }, on(405));
+  const s = go2(run2('s1'), { type: 'storageAsk', to: 'CH' }, { type: 'storageConfirm' }, { type: 'pickPack', id: 'mc' }, on(405));
   assert.strictEqual(s.weigh.kind, 'printed'); assert.strictEqual(s.log[0].storage, 'CH');
   assert.strictEqual(s.log[0].sku, 'BEE-MINCE-00400-CH-R'); assert.deepStrictEqual(s.log[0].date, { word: 'Use by', iso: '2026-12-28' });
 });
 t('a frozen pack cannot be labelled on Fresh, nor a fresh pack on Frozen', () => {
-  let s = go2(run2('s1', 9), on(405), { type: 'pickPack', id: 'mc' });
+  let s = go2(run2('s1'), on(405), { type: 'pickPack', id: 'mc' });
   assert.strictEqual(s.log.length, 0); assert.strictEqual(s.weigh.kind, 'steady');
-  s = go2(run2('s1', 9), { type: 'storageAsk', to: 'CH' }, { type: 'storageConfirm' }, on(405), { type: 'pickPack', id: 'm' });
+  s = go2(run2('s1'), { type: 'storageAsk', to: 'CH' }, { type: 'storageConfirm' }, on(405), { type: 'pickPack', id: 'm' });
   assert.strictEqual(s.log.length, 0);
 });
 t('switching storage drops the product chosen for Automatic', () => {
-  const s = go2(run2('s1', 9), { type: 'pickPack', id: 'm' }, { type: 'storageAsk', to: 'CH' }, { type: 'storageConfirm' }, on(405));
+  const s = go2(run2('s1'), { type: 'pickPack', id: 'm' }, { type: 'storageAsk', to: 'CH' }, { type: 'storageConfirm' }, on(405));
   assert.strictEqual(s.run.packId, null); assert.strictEqual(s.weigh.kind, 'steady'); assert.strictEqual(s.log.length, 0);
 });
 t('fresh and frozen packs of one product keep separate averages', () => {
-  const s = go2(run2('s1', 9), { type: 'pickPack', id: 'm' }, on(450), on(450), { type: 'storageAsk', to: 'CH' }, { type: 'storageConfirm' }, { type: 'pickPack', id: 'mc' }, on(395));
+  const s = go2(run2('s1'), { type: 'pickPack', id: 'm' }, on(450), on(450), { type: 'storageAsk', to: 'CH' }, { type: 'storageConfirm' }, { type: 'pickPack', id: 'mc' }, on(395));
   assert.strictEqual(s.weigh.kind, 'refused'); assert.strictEqual(s.run.stats.m.n, 2); assert.strictEqual(s.run.stats.mc, undefined);
 });
 t('the next run starts on Frozen again', () => {
-  const s = go2(run2('s1', 9), { type: 'storageAsk', to: 'CH' }, { type: 'storageConfirm' }, { type: 'endAsk' }, { type: 'endConfirm' }, { type: 'selectSub', id: 's1' }, { type: 'start' });
+  const s = go2(run2('s1'), { type: 'storageAsk', to: 'CH' }, { type: 'storageConfirm' }, { type: 'endAsk' }, { type: 'endConfirm' }, { type: 'selectSub', id: 's1' }, { type: 'start' });
   assert.strictEqual(s.run.storage, 'FR');
 });
-t('wrong roll: nothing prints and the station says which roll to load', () => {
-  const s = go2(run2('s1', 9), { type: 'pickPack', id: 'd' }, on(440));
-  assert.strictEqual(s.weigh.kind, 'roll'); assert.strictEqual(s.weigh.need, 10); assert.strictEqual(s.weigh.have, 9);
+t('mince (format 9) and diced beef (format 10) print one after the other with no roll change', () => {
+  const s = go2(run2('s1'), { type: 'pickPack', id: 'm' }, on(405), { type: 'pickPack', id: 'd' }, on(440));
+  assert.deepStrictEqual(s.log.map(l => l.fmt), [10, 9]); assert.strictEqual(s.run.n, 2);
+});
+t('wrong size of roll: nothing prints and the station says which roll to load', () => {
+  const s = go2(run2('s1', 'other'), { type: 'pickPack', id: 'd' }, on(440));
+  assert.strictEqual(s.weigh.kind, 'roll'); assert.strictEqual(s.weigh.need, 'main'); assert.strictEqual(s.weigh.have, 'other');
   assert.strictEqual(s.log.length, 0); assert.strictEqual(s.run.n, 0);
 });
 t('changing the roll prints nothing by itself; the pack prints when put on again', () => {
-  let s = go2(run2('s1', 9), { type: 'pickPack', id: 'd' }, on(440), { type: 'roll', fmt: 8 });
-  assert.strictEqual(s.weigh.kind, 'roll'); assert.strictEqual(s.weigh.have, 8);
-  s = go2(s, { type: 'roll', fmt: 10 });
+  let s = go2(run2('s1', 'other'), { type: 'pickPack', id: 'd' }, on(440), { type: 'roll', roll: 'main' });
   assert.strictEqual(s.weigh.kind, 'rollDone'); assert.strictEqual(s.log.length, 0);
   s = go2(s, on(440));
   assert.strictEqual(s.weigh.kind, 'printed'); assert.strictEqual(s.log[0].fmt, 10);
 });
 t('manual: after the roll is changed, tapping the product again prints', () => {
-  let s = go2(run2('s1', 9), { type: 'mode', mode: 'manual' }, on(440), { type: 'pickPack', id: 'd' });
+  let s = go2(run2('s1', 'other'), { type: 'mode', mode: 'manual' }, on(440), { type: 'pickPack', id: 'd' });
   assert.strictEqual(s.weigh.kind, 'roll');
-  s = go2(s, { type: 'roll', fmt: 10 }, { type: 'pickPack', id: 'd' });
+  s = go2(s, { type: 'roll', roll: 'main' }, { type: 'pickPack', id: 'd' });
   assert.strictEqual(s.weigh.kind, 'printed'); assert.strictEqual(s.log.length, 1);
 });
+t('a roll the station does not know is ignored', () => assert.strictEqual(go2(run2('s1'), { type: 'roll', roll: 10 }).roll, 'main'));
 t('a pack with no shelf life in the hub is never labelled', () => {
   db2.packs.n = { id: 'n', name: 'Delmonico Steak 190g', product: 'Delmonico Steak', cls: 'BEE', sku: 'BEE-DELMO-00190-FR-R', st: 'FR', fmt: null, life: null, target: 190, min: 181, max: 228 };
-  const s = go2(run2('s1', 8), { type: 'pickPack', id: 'n' }, on(195));
+  const s = go2(run2('s1'), { type: 'pickPack', id: 'n' }, on(195));
   assert.strictEqual(s.weigh.kind, 'refused'); assert.strictEqual(s.weigh.d.reason, 'noShelfLife'); assert.strictEqual(s.log.length, 0);
 });
 t('the roll stays as it is from one run to the next', () => {
-  const s = go2(run2('s1', 10), { type: 'endAsk' }, { type: 'endConfirm' }, { type: 'selectSub', id: 's1' }, { type: 'start' });
-  assert.strictEqual(s.roll, 10);
+  const s = go2(run2('s1', 'other'), { type: 'endAsk' }, { type: 'endConfirm' }, { type: 'selectSub', id: 's1' }, { type: 'start' });
+  assert.strictEqual(s.roll, 'other');
 });
 console.log(n + ' checks passed');

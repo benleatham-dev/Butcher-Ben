@@ -58,6 +58,8 @@
       disabledReason=${opts.reason} onClick=${opts.onClick}>${text}<//></div>`;
   }
   var LATER = 'Not built yet. It comes in a later slice.';
+  // how each size of roll is named on screen, until the sizes in mm are known
+  var ROLL = { main: { the: 'the main roll', a: 'main size', load: 'Main roll loaded' }, other: { the: 'a different roll', a: 'a different size', load: 'A different roll loaded' } };
 
   // ---------------------------------------------------------------- data
   function buildDb(DATA) {
@@ -87,7 +89,7 @@
 
   // ---------------------------------------------------------------- shared bars
   function TopBar(s) {
-    var roll = ' · Roll: format ' + s.roll;
+    var roll = ' · Roll: ' + ROLL[s.roll].a;
     var printer = s.printer.mouth ? Pill('warning', 'Pretend printer: take the label' + roll, true) : Pill('success', 'Pretend printer: Ready' + roll, true);
     return html`<div style=${st('height: 56px; flex: none; display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-5); background: var(--surface); border-bottom: 1px solid var(--line)')}>
       <span class="section-title">Labeller</span>
@@ -322,10 +324,10 @@
     } else if (w.kind === 'refused') {
       v.tone = 'danger'; v.icon = 'alert'; v.status = w.d.title; v.cap = 'Not printed'; v.body = w.d.body;
     } else if (w.kind === 'roll') {
-      v.tone = 'danger'; v.icon = 'alert'; v.status = 'No label. Load the format ' + w.need + ' roll.'; v.cap = 'Not printed';
-      v.body = 'This product prints on label format ' + w.need + '. The printer has the format ' + w.have + ' roll in. Change the roll, then ' + again + '.';
+      v.tone = 'danger'; v.icon = 'alert'; v.status = 'No label. Load ' + ROLL[w.need].the + '.'; v.cap = 'Not printed';
+      v.body = 'This product prints on the ' + ROLL[w.need].a + ' of label. The printer has ' + ROLL[w.have].a + ' of roll in. Change the roll, then ' + again + '.';
     } else if (w.kind === 'rollDone') {
-      v.tone = 'info'; v.icon = 'check'; v.status = 'Format ' + w.need + ' roll loaded. Now ' + again + '.'; v.cap = 'Not printed yet';
+      v.tone = 'info'; v.icon = 'check'; v.status = ROLL[w.need].load + '. Now ' + again + '.'; v.cap = 'Not printed yet';
       v.body = 'Nothing prints while the roll is being changed.';
     } else if (w.kind === 'blocked') {
       v.tone = 'warning'; v.icon = 'alert'; v.status = 'Take the label. This pack has not been weighed.'; v.cap = 'Waiting as'; v.words = 'Not weighed';
@@ -451,7 +453,7 @@
             : on && !wrongRoll && p.life != null ? html`<span style=${st('display: flex')}>${Pill('success', 'Printing as this', true)}</span>`
             : bad ? html`<span class="caption" style=${st('color: var(--danger)')}>Weights need correcting</span>`
             : p.life == null ? html`<span class="caption" style=${st('color: var(--danger)')}>No shelf life in the hub</span>`
-            : wrongRoll ? html`<span class="caption" style=${st('color: var(--danger); font-weight: 600')}>Needs the format ${R.formatOf(p)} roll</span>`
+            : wrongRoll ? html`<span class="caption" style=${st('color: var(--danger); font-weight: 600')}>Needs ${ROLL[R.sizeOf(p)].the}</span>`
             : html`<span class="caption muted">${n ? kgTotal(gr) : 'None yet'}</span>`}
         </span>
         <span class="tile-n"><span class="tile-count">${n.toLocaleString('en-GB')}</span><span class="caption muted">in this batch</span></span>
@@ -605,9 +607,9 @@
           : (s.autoTake ? 'each label is taken as it prints.' : 'no label in it.')}</span>
         <span role="group" aria-label="Roll loaded in the printer" style=${st('display: flex; align-items: center; gap: 8px')}>
           <span class="small nowrap" style=${st('font-weight: 600; color: #1f1f1d')}>Roll loaded:</span>
-          ${R.FORMATS.map(function (f) {
+          ${R.ROLLS.map(function (f) {
             return html`<button key=${f} type="button" aria-pressed=${s.roll === f} class=${'pbtn' + (s.roll === f ? ' pbtn-strong' : '')} style=${st('height: 44px')}
-              onClick=${function () { act({ type: 'roll', fmt: f }); }}>Format ${f}</button>`;
+              onClick=${function () { act({ type: 'roll', roll: f }); }}>${f === 'main' ? 'Main size' : 'A different size'}</button>`;
           })}
         </span>
         <label><input type="checkbox" checked=${s.autoTake} onChange=${function (e) { act({ type: 'autoTake', on: e.target.checked }); }} /> Take each label as it prints (untick to try a label left in the printer)</label>
@@ -625,13 +627,13 @@
         </div>
         <div class="lscroll" id="label-log">
           ${s.log.length === 0 ? html`<span class="small">No labels yet.</span>` : html`<table class="ltable">
-            <thead><tr><th>Label number</th><th>Product</th><th>Meat weight</th><th>On the scale</th><th>Batch</th><th>Box</th><th>Time</th><th>Sold as</th><th>Date on the label</th><th>SKU</th><th>Label</th></tr></thead>
+            <thead><tr><th>Label number</th><th>Product</th><th>Meat weight</th><th>On the scale</th><th>Batch</th><th>Box</th><th>Time</th><th>Sold as</th><th>Date on the label</th><th>SKU</th><th>Label design</th></tr></thead>
             <tbody>${s.log.slice(0, 100).map(function (l) {
               return html`<tr key=${l.no}><td>${l.no}</td><td>${l.name}</td><td>${R.kg(l.net)} kg</td><td>${R.kg(l.gross)} kg</td><td>${l.batch}</td><td>${l.box == null ? 'None' : 'Box ' + l.box}</td><td>${fmtTime(l.at)}</td>
                 <td>${R.storageWord(l.storage)}</td><td>${l.date ? l.date.word + ' ' + (l.date.iso ? fmtDate(l.date.iso, null) : 'not set in the hub') : ''}</td><td>${l.sku || ''}</td><td>${l.fmt ? 'Format ' + l.fmt : ''}</td></tr>`;
             })}</tbody></table>`}
         </div>
-        <span class="small" style=${st('display: block; margin-top: 8px')}><b>Pretend for now:</b> the roll is set with the "Roll loaded" buttons, because there is no real printer to detect it. Rolls are named by the hub's format numbers until their sizes in mm are known. A product with no format in the hub is treated as format 8.
+        <span class="small" style=${st('display: block; margin-top: 8px')}><b>Pretend for now:</b> the roll is set with the "Roll loaded" buttons, because there is no real printer to detect it. Label formats 8, 9 and 10 are three designs on one size of label, so every product here prints on the main roll. "A different size" stands in for any other roll, to show what happens when the wrong one is in. A product with no format in the hub is treated as format 8.
           So that Fresh can be tried, Beef Ribeye Steak 190g, Beef Mince 400g and Pork Chipolata Sausages 400g have a made-up fresh pack here with a 7-day shelf life. The Christmas birds' fresh packs are switched off in the hub and switched on in this copy; they have no shelf life in the hub, so they are refused. Nothing is changed in the hub.</span>
         <span class="small" style=${st('display: block; margin-top: 8px')}>Not built yet: starting by species or product, older batches, "No batch", boxes and pallets, find a label, sign in, picking the size by weight, bulk trim.</span>
       </div>
@@ -657,7 +659,8 @@
       if (s.run && (!db.subs[s.run.subId] || s.run.order.some(function (id) { return !db.packs[id]; }))) return M.init();
       if (s.screen === 'run' && !s.run) return M.init();
       if (s.run && !s.run.storage) s.run.storage = 'FR';
-      if (R.FORMATS.indexOf(s.roll) < 0) s.roll = R.DEFAULT_FORMAT;
+      if (R.ROLLS.indexOf(s.roll) < 0) s.roll = R.DEFAULT_ROLL;
+      if (s.weigh && (s.weigh.kind === 'roll' || s.weigh.kind === 'rollDone') && R.ROLLS.indexOf(s.weigh.need) < 0) s.weigh = null;
       return Object.assign(M.init(), s);
     } catch (e) { return M.init(); }
   }

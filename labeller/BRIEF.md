@@ -165,6 +165,7 @@ How the labeller uses it [Suggested]:
 
 1. Rolls are swapped rarely: most products use one main size, and the few others are labelled together.
 2. The printer detects the roll loaded; staff choose nothing. If a product needs a different size, the station says which roll to load instead of printing. A tap-to-choose appears only if the printer cannot tell two rolls apart. [Ben, 21 Dec 2026; reading the size back from the printer still to Check]
+3. The hub's label formats 8, 9 and 10 are three designs on the one main size of label, so no roll change is needed between them. The roll check goes by label size, not by format number. [Ben, 21 Dec 2026] Which products print on another size is still to be listed.
 
 **Fresh or frozen** [Ben, 21 Dec 2026, unless marked]:
 
