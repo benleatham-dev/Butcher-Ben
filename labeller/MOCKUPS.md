@@ -8,7 +8,7 @@ Status: drawn, not signed off. Nothing is built until Ben says yes to each scree
 
 | No. | Screen | What it shows | Plan page |
 |---|---|---|---|
-| 1a | Start a run: batches in production | "Start labelling by" Batch, Species or Product, as three buttons that work in Play. Two lists [Ben, 21 Dec 2026]: "In production" and "Older batches", as two buttons. "In production" shows the batches labelled or opened in the last 7 days [Suggested]. Sub-batches are grouped under their batch [Ben, 21 Dec 2026]: tap a batch, then one of its sub-batches. A "No batch" button [Ben, 21 Dec 2026], shown on 1e. A search and a sort. The chosen sub-batch shows what has been labelled from it so far | 3 |
+| 1a | Start a run: batches in production | "Start labelling by" Batch, Species or Product, as three buttons that work in Play. Two lists [Ben, 21 Dec 2026]: "In production" and "Older batches", as two buttons. "In production" shows the batches labelled or opened in the last 7 days, and those marked in production in the hub [Ben, 21 Dec 2026]. Sub-batches are grouped under their batch [Ben, 21 Dec 2026]: tap a batch, then one of its sub-batches. A "No batch" button [Ben, 21 Dec 2026], shown on 1e. A search and a sort. The chosen sub-batch shows what has been labelled from it so far | 3 |
 | 1b | Start a run: by species | Tap a species (the hub's classes), then one of its open batches | 3 |
 | 1c | Start a run: by product | Tap a product, then the batch it comes from. The run opens with that product already chosen | 3 |
 | 1d | Start a run: older batches | The look-up list: every open batch that is not in production, newest first, in pages, with the same search. Start labelling an older batch and it moves back to "In production" [Suggested] | 3 |
@@ -32,7 +32,7 @@ Status: drawn, not signed off. Nothing is built until Ben says yes to each scree
 - The 380 g sharing steak is not in the hub yet. Beef Ribeye Steak has only its 190 g size today.
 - "Beef Trim", its 5 kg target, its 20 g packaging and the run of six on screen 4b are invented. The hub has no trim product yet.
 - Sub-batch BEE-26-0003-02 is invented, to show a batch with two sub-batches. In the hub every batch has one sub-batch today.
-- On 1a, BEE-26-0003 is shown as in production although its real sub-batch was last labelled on 30 Nov 2026. It is there because the invented sub-batch -02 would have been opened this week. The other rows on 1a and all rows on 1d are real hub batches with their real label counts and dates. "Page 1 of 8" on 1d is an estimate.
+- On 1a, BEE-26-0003 is shown as marked in production by hand, because its real sub-batch was last labelled on 30 Nov 2026. The hub has no such mark yet. The other rows on 1a and all rows on 1d are real hub batches with their real label counts and dates. "Page 1 of 8" on 1d is an estimate.
 - Today's run (174 packs, the last labels, box contents), Pallet 12 and Case F-12 are invented. The hub has no pallets yet.
 - The staff name is invented.
 
@@ -58,7 +58,7 @@ Taken from the live hub on 21 Dec 2026 [Live]:
 9. Agreed 21 Dec 2026: product buttons sit in A to Z order unless Sort is changed, and Sort offers A to Z and Most used only [Ben].
 10. Searching uses large letter keys drawn by the labeller, placed where the box card is. The Windows on-screen keyboard would cover the product buttons.
 11. On the start screen, species and made products with no open batch are hidden.
-12. A batch is "in production" if it was labelled or opened in the last 7 days; every other open batch is in "Older batches". Starting a run on an older batch moves it back. (This replaces the "Not under a batch" group, which Ben turned down on 21 Dec 2026 in favour of two lists and a "No batch" button.)
+12. Agreed 21 Dec 2026: a batch is "in production" if it was labelled or opened in the last 7 days, or if it is marked "in production" in the hub; every other open batch is in "Older batches" [Ben, answered "1 and 3"]. Starting a run on an older batch moves it back [Suggested].
 13. Agreed 21 Dec 2026: counts on the product buttons are per sub-batch, because the sub-batch is what the label carries [Ben, answered "A", read as the first choice].
 14. Agreed 21 Dec 2026: "No batch" prints a code the station makes from the class and the date, and is not offered for beef [Ben]. Still to agree: the code's exact form (POR-211226 as drawn), and what a "No batch" label says about farm and origin.
 15. Agreed 21 Dec 2026: with one box open at a time, sizes picked by weight both go in the open box, and the loop ticket lists each size [Ben].
