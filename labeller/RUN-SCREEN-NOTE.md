@@ -69,3 +69,12 @@
 **Suggested: B.** Both ways of printing are needed [Ben], and one batch gives many products, so switching in one tap matters. Box, Pallet and Find a label open as side panels over either option.
 
 Which option? 1. A  2. B  3. Combine them (say how)
+
+## Decided, 21 December 2026
+
+- Ben chose layout B.
+- Ben then asked for more organisation of the products. Agreed: tabs by group across the top of the product area, with a "This run" tab first. "This run" holds only the products already labelled in this run, so going back to a product is one tap. [Ben]
+- At the start of a run "This run" is empty, so the screen opens on the first group. [Suggested]
+- A group with more than eight products gets Next and Back buttons. No scrolling, because of gloves. [Suggested]
+- The design system's tabs are desk size, too small for gloves. The group tabs are drawn as large buttons (56 px high) from the design system's colours and spacing. Worth adding a touch-size tab to the design system later. [Check]
+- Where the group names come from is open. The hub's "Scale Group ID" is only a number sent to the old Avery scales, with no name, and the hub's own help page says scale groups are not in the hub yet. The hub also has a "Cut Type" text field on each unit, from Shopify. Either a short named list of groups is added to the hub, or Cut Type is used. [Check]

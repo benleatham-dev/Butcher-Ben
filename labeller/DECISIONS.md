@@ -15,3 +15,5 @@
 | 21 Dec 2026 | Picking the size by weight is in the first version, built straight after the basic labelling screen; one open box per size | Ben: "1". Removes a tap on every change of size |
 | 21 Dec 2026 | Labelling run screen uses layout B: product buttons on the left, weight and box on the right | Ben: "1" (layout B, from `RUN-SCREEN-NOTE.md`) |
 | 21 Dec 2026 | Seven screens drawn (`MOCKUPS.md`). Not signed off yet. Nothing is built until Ben says yes to each screen | Ben: "draw the designs", then "1" (the screens) |
+| 21 Dec 2026 | Products on the run screen sit in tabs by group, with a "This run" tab first holding only the products already labelled in this run | Ben: "We will want a bit more organisation on the scale", then "1" |
+| 21 Dec 2026 | Correction: the hub's scale group is a number with no name, so it cannot name the tabs by itself. Where group names come from is open (`RUN-SCREEN-NOTE.md`) | Checked in the hub's code after telling Ben the groups could come from the scale group |
