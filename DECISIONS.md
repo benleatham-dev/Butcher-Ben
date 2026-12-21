@@ -218,3 +218,8 @@
 - Mince and diced (11): "3 x 400g packs" / "1.2kg (Serves 9)". The total weight is pack count × pack weight; Serves is bb_cut.portions. These are Beef, Fortified Beef, Chicken, Lamb, Mutton and Pork Mince, and Diced Beef, Chicken, Lamb Shoulder, Mutton and Pork.
 - Chicken Thighs: "8 x 145g thighs" / "(2 per pack)". Chicken Drumsticks: "12 x 120g drumsticks" / "(4 per pack)". These are lowercase to match the other card lines.
 - Beef Mince stays 3 x 400g (Ben: keep what it said before; the 420g in his example was only an example).
+- Sausages (13): "3 packs of 6 sausages" / "440g per pack", each with its own counts and weights (Breakfast and Chipolata are 8 per pack; Merguez is 2 packs of 8). Cocktail Sausages were left as "1 pack" / "1.2kg" because there is no count.
+- Burgers (5): "10 x 115g burgers" / "(2 per pack)".
+- Unsmoked Back Bacon: "4 packs of 8–10 rashers" / "220g per pack". Smoked Back and both streaky bacons are waiting on rasher counts.
+- Gammon steaks: "4 x 240g gammon steaks" / "(Packed individually)". Gammon joints: "1 x 920g joint" / "(Serves 4–5)".
+- Lamb Neck: "1 x 920g pack" / "(Serves 4)".
