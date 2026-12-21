@@ -14,11 +14,11 @@ Status: drawn, not signed off. Nothing is built until Ben says yes to each scree
 | 1d | Start a run: older batches | The look-up list: every open batch that is not in production, newest first, in pages, with the same search. Start labelling an older batch and it moves back to "In production" [Suggested] | 3 |
 | 2 | Labelling run: automatic, label printed | Layout B. Search bar and Sort button, then products in tabs by group, "This run" first. Each product button shows the packs labelled from this batch and their weight. A group over eight products gets a "Next page" button. Tabs, Sort and the Print switch work in Play | 4 |
 | 3 | Searching for a product | Large letter keys in place of the box card; results from every group. The keys work in Play | 4 |
-| 4 | Size picked by weight | Ribeye tapped once; a 385 g steak prints as the 380 g sharing steak. One open box for each size | 4 (second slice) |
+| 4 | Size picked by weight | Ribeye tapped once; a 385 g steak prints as the 380 g sharing steak. One box is open at a time [Ben, 21 Dec 2026], so both sizes go in it and the card counts each size [Suggested] | 4 (second slice) |
 | 4b | Bulk trim: any weight, with a target | "Beef Trim" under the "Offal and trim" tab. The label shows the actual meat weight; the screen shows the target and how far the pack is from it. Every pack prints | 4 |
 | 5 | Under weight, no label | Red. The pack is under 400 g and the run's average would fall below 400 g | 4 |
 | 6 | Printer out of labels, internet down | The weighed pack's label waits. Labels kept on the station until the internet is back | 4, 8 |
-| 7 | Box panel | Opens over the run. Take a pack out, add a pack, reprint the loop ticket, finish the box | 9 |
+| 7 | Box panel | Opens over the run. One box is open at a time [Ben, 21 Dec 2026]: take a pack out, add a pack, reprint the loop ticket, finish the box. Finished boxes are listed below it. "Make this a put-away box" [Suggested] | 9 |
 | 8 | Find a label and fix it | Scan a pack, see its details, then Reprint, Move, Correct, Weigh again or Void | 10 |
 | 9 | Put-away (scanner) | Scan a freezer case, then each pack into it | 11 |
 
@@ -59,6 +59,10 @@ Taken from the live hub on 21 Dec 2026 [Live]:
 11. On the start screen, species and made products with no open batch are hidden.
 12. A batch is "in production" if it was labelled or opened in the last 7 days; every other open batch is in "Older batches". Starting a run on an older batch moves it back. (This replaces the "Not under a batch" group, which Ben turned down on 21 Dec 2026 in favour of two lists and a "No batch" button.)
 13. Agreed 21 Dec 2026: counts on the product buttons are per sub-batch, because the sub-batch is what the label carries [Ben, answered "A", read as the first choice].
+14. What "No batch" prints (question put to Ben 21 Dec 2026, not answered yet).
+15. With one box open at a time, sizes picked by weight both go in the open box (question put to Ben 21 Dec 2026).
+16. A box is a single-product case until "Make this a put-away box" is tapped in the box panel.
+17. One pallet is open at a time too, the same as boxes. [Assumed]
 
 ## Brought into step with the live hub (21 Dec 2026)
 
