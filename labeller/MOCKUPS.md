@@ -52,7 +52,7 @@ Taken from the live hub on 21 Dec 2026 [Live]:
 6. "This run" is empty at the start of a run, so the screen opens on the first group.
 7. A group with more than eight products shows seven and a "Next page" button, not scrolling.
 8. Agreed 21 Dec 2026: "Start labelling by" is three buttons, not a dropdown [Ben].
-9. Agreed 21 Dec 2026: product buttons sit in A to Z order unless Sort is changed. Still to agree: "Most used" and "Most in this batch" as the other two orders.
+9. Agreed 21 Dec 2026: product buttons sit in A to Z order unless Sort is changed, and Sort offers A to Z and Most used only [Ben].
 10. Searching uses large letter keys drawn by the labeller, placed where the box card is. The Windows on-screen keyboard would cover the product buttons.
 11. On the start screen, species and made products with no open batch are hidden.
 12. Sub-batches with no batch above them (69 open today) sit in one group at the foot of the batch list, "Not under a batch". A batch with one sub-batch is chosen in one tap.
