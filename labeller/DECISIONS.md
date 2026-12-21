@@ -17,3 +17,4 @@
 | 21 Dec 2026 | Seven screens drawn (`MOCKUPS.md`). Not signed off yet. Nothing is built until Ben says yes to each screen | Ben: "draw the designs", then "1" (the screens) |
 | 21 Dec 2026 | Products on the run screen sit in tabs by group, with a "This run" tab first holding only the products already labelled in this run | Ben: "We will want a bit more organisation on the scale", then "1" |
 | 21 Dec 2026 | Correction: the hub's scale group is a number with no name, so it cannot name the tabs by itself. Where group names come from is open (`RUN-SCREEN-NOTE.md`) | Checked in the hub's code after telling Ben the groups could come from the scale group |
+| 21 Dec 2026 | Live hub data read (read-only) and written up in `HUB-DATA.md`. The design follows the hub's shape: a button on the scale is a hub Product, the size is its Variant | Ben: "its important to note the way the data is structured in the live admin hub" |

@@ -35,3 +35,7 @@ Status: drawn, not signed off. Nothing is built until Ben says yes to each scree
 5. Put-away: a pack of a different product from the case is refused.
 6. "This run" is empty at the start of a run, so the screen opens on the first group.
 7. A group with more than eight products gets Next and Back buttons, not scrolling.
+
+## Out of step with the live hub (found 21 Dec 2026, see `HUB-DATA.md`)
+
+To correct at the next redraw: use real product names (Beef Mince 400g, Beef Ribeye Steak 190g); drop "Variable weight"; box numbers as plain numbers (162, not 0187); label numbers as seven digits carrying on from Centric's; the groups, once Ben chooses how products are grouped.

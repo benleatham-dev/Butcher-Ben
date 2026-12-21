@@ -35,7 +35,7 @@ Station pages run on the OCM-PRO touchscreen, with gloves, in the design system'
 
 ## 3. Data
 
-- Uses the hub's existing records: packs (variants), batches, Labels, Warehouse Boxes, Pallets. [Code]
+- Uses the hub's existing records: packs (variants), batches, Labels, Warehouse Boxes, Pallets. [Code] How the live hub holds them, with counts, is in `HUB-DATA.md` (read 21 Dec 2026).
 - Adds [Suggested, to check against the hub code before building]:
   - pack: which label design; packaging weight in grams [Ben];
   - label: who printed it, gross, packaging and meat weights, Test or real, Void and its reason, the label it replaced;
