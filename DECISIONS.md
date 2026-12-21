@@ -242,3 +242,8 @@
 ## 21 Dec 2026: (i) panel heading says "About" (theme PR 165, live)
 - Heading above the product name changed from "Cooking & storage" to "About". Screen-reader label on the (i) button now "about this product".
 - Pictures: mockups/about-heading-*.png. Undo: revert theme PR 165.
+
+## 21 Dec 2026: burger card line 2 says "(2 burgers per pack)" (product data, live)
+- Beef, Pork Breakfast, Lamb and Mint, Curried Mutton and Thai Chicken Burgers: bb_cut.builder_line_2 changed from "(2 per pack)" to "(2 burgers per pack)".
+- Steaks considered ("(Steaks packed individually)") and dropped by Ben; left as "(Packed individually)".
+- Undo: set the five values back to "(2 per pack)".
