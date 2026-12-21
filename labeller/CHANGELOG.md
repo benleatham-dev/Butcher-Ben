@@ -70,7 +70,7 @@ Asked for by Ben ("we also need a toggle for different label formats (ie sizes i
 4. The slice 1 browser checks were run again and still pass. The page as updated was opened in the real viewer: it loads with no errors.
 
 **Differences from the intent note, and why.**
-1. A pack with no shelf life in the hub is refused, fresh or frozen. The note did not cover it. The label's date cannot be worked out without it. [Suggested, for Ben to confirm]
+1. A pack with no shelf life in the hub is refused, fresh or frozen. The note did not cover it. The label's date cannot be worked out without it. [Agreed by Ben, 21 Dec 2026]
 2. Going back from Fresh to Frozen also takes a confirm. The note only described the switch to Fresh. [Suggested]
 3. The Christmas birds' chilled packs are switched on in the prototype's copy as agreed, but they have no shelf life in the hub, so they are refused. Fresh can be tried in full on the three made-up fresh packs.
 4. On Fresh, the products that can be labelled are listed first and the first product group that has one opens. [Suggested]

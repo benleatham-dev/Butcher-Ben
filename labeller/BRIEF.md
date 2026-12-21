@@ -172,7 +172,7 @@ How the labeller uses it [Suggested]:
 1. "Fresh" means the pack is sold chilled: the label carries "Use by" and "Keep refrigerated", and the pack counts as fresh stock.
 2. A product that can be sold fresh has its own chilled pack in the hub, with its own SKU (ending CH-R) and its own shelf life in days. "Fresh" is offered only where that pack exists.
 3. The station assumes Frozen. Every run starts on Frozen; switching to Fresh takes a tap and a confirm; the next run starts on Frozen again. [The steps: Suggested, approved in the intent note of 21 Dec 2026]
-4. A pack with no shelf life in the hub gets no label, fresh or frozen, because its date cannot be worked out. [Rule: the date is required; Suggested as a hard stop, for Ben to confirm]
+4. A pack with no shelf life in the hub gets no label, fresh or frozen, because its date cannot be worked out. [Rule: the date is required; hard stop agreed by Ben, 21 Dec 2026]
 5. Today the hub has no chilled pack for any everyday product, and the 24 Christmas bird chilled packs have no shelf life (HUB-DATA facts 25 and 26). [Live]
 
 **When things fail:**
