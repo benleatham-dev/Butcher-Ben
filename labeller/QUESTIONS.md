@@ -1,0 +1,38 @@
+# Open questions: labeller
+
+From the sense check of `BRIEF.md` on 21 December 2026. Nothing here has changed the brief yet; each point needs Ben's answer first.
+
+Tags: [Code] read from the admin hub (commit be69d7c). [Rule] law or official guidance. [Suggested] Claude's idea. [Check] to confirm by looking or asking.
+
+## A. Could make labels wrong, or stop the project
+
+| # | Point | Why it matters | Who can answer |
+|---|---|---|---|
+| A1 | **Packaging weight (tare) is missing from the brief.** The hub holds no packaging weight for any pack. [Code: scales.ts] | The label must show the weight of the meat only. If the bag, tray and pad are weighed too, every label overstates the weight. [Rule] | Ben: how is it done on Centric today? |
+| A2 | **A 5 g scale step is too coarse for most fixed-weight packs**, if the platform is 12 kg × 5 g. Trading Standards' general rule: the scale should measure to one fifth of the pack's legal tolerance. [Rule: Business Companion, "Packaged goods: average quantity"] | 210 g pack needs 1 g steps; 400 g, 500 g and 1 kg packs need 2 g; 5 g steps only suit fixed-weight packs from about 1.7 kg. Variable-weight packs are not affected (legal minimum 100 g). This is true on Centric today as well. | Rating plate photo (it may be a dual-range scale); then Trading Standards |
+| A3 | **Nothing checks the average.** The brief blocks packs under Min, but a run of 500 g packs all at 490 g would print. [Rule: average must be at least the stated weight] | Suggested: the run screen shows the running average and warns when it drops below the stated weight. Or set Min to the stated weight (the hub already has this setting), which gives away a little meat but needs no averaging. [Code: scales.ts `ScaleMin`] | Ben |
+| A4 | **Dates on a corrected or re-weighed label.** The brief doesn't say. | The new label must keep the original packing, use-by and frozen-on dates. Using the day of the correction would extend the shelf life. [Rule; Suggested] | Ben to confirm |
+| A5 | **WOMAG doesn't decide what is legal.** Trading Standards does, and WOMAG sells Centric through its partner. | Ask both: WOMAG for the technical facts and the approval certificate; North Yorkshire Trading Standards for the ruling on our software and on A2. [Suggested] | Ben (Claude can draft both emails) |
+| A6 | **The half-second target was set without knowing the label length.** | A printer feeds roughly 150 to 300 mm a second, so a 100 mm label takes 0.3 to 0.6 seconds to come out whatever the software does. Suggested rewording: "printing starts within 0.2 seconds of the steady weight, and the label is out at least as fast as the old Avery". [Suggested; printer speed Check] | Label sizes from Ben |
+
+## B. Gaps to fill
+
+| # | Point | Suggested answer |
+|---|---|---|
+| B1 | Who makes label IDs? Centric makes them today (a number). [Code: centricLabels.ts] Offline working means the station must make its own. | Station-made IDs in a new format that can't clash with Centric's numbers; old pack story links keep working. |
+| B2 | Test labels would count as stock and change Shopify stock. Sign-off item 6 ("shows in stock") clashes with testing on dummy packs. | A test setting: labels marked Test, never counted as stock, never sent to Shopify. |
+| B3 | "Part of the admin hub" is half right. The hub runs on Cloudflare; a web page can't read a scale or drive printers with the internet down. | Two parts: a small program on the station PC, and pages in the hub. Decide who looks after the PC. |
+| B4 | A third pack put on while one label is waiting and one is in the printer's mouth. | At most one label waiting. The third pack isn't weighed; screen says "Take the label". |
+| B5 | Put-away: which device, is there signal in the picking freezer, and a phone camera opens the pack story website when it scans the QR. | Ask when put-away is designed (it is built last). |
+| B6 | Is there a scanner at the station that reads QR codes? Do staff cards exist? | Ben |
+| B7 | Brief says nothing is built before WOMAG answers; the plan says pages 1 to 6 can be built and tried with a pretend scale first. | Follow the plan; only the real scale and printer link waits. |
+| B8 | Max weight is a hard stop. Overweight packs are legal; they only give meat away. | Max becomes a warning with a tap to confirm; Min stays a hard stop. |
+
+## C. Small corrections
+
+1. "Same species" should be "same class": products link to batches by class in the hub, and SAU (sausages) and CUR (cured) are not species. [Code]
+2. "Oval health mark" should be "identification mark" (the health mark is the stamp on carcasses). [Rule]
+3. The brief says "box" where the agreed words list says "Case" (a warehouse container with a loop ticket); "Box" is the wholesale delivery box. The hub's own record is called "Warehouse Boxes". One word needs choosing.
+4. Section 9's first-version list leaves out tap-to-print.
+5. "Who printed it" means who was signed in. With a shared station that is a guide, not proof.
+6. "Frozen on" assumes every pack is frozen the day it is labelled. If the blast freezer is full, the label is wrong.
