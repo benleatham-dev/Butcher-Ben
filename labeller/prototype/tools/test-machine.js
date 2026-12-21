@@ -32,7 +32,7 @@ t('labels left in the printer: second waits, third pack is not weighed', () => {
 t('labels print in the order the packs were weighed', () => { let s = go(started(), { type: 'autoTake', on: false }, { type: 'pickPack', id: 'm' }, on(405), on(410), { type: 'takeLabel' }, { type: 'takeLabel' }); assert.strictEqual(s.printer.mouth, null); assert.deepStrictEqual(s.log.map(l => l.no), ['S1-000002', 'S1-000001']); });
 t('packs count into the open box while Box is on', () => { let s = go(started(), { type: 'pickPack', id: 'm' }, on(405), { type: 'boxOn', on: false }, on(410)); assert.strictEqual(s.box.n, 1); assert.strictEqual(s.log[0].box, null); assert.strictEqual(s.log[1].box, 1); });
 t('search closes when a product is chosen', () => { const s = go(started(), { type: 'searchOpen' }, { type: 'q', q: 'min' }, { type: 'pickPack', id: 'm' }); assert.strictEqual(s.run.searching, false); assert.strictEqual(s.run.packId, 'm'); });
-t('ending a run gives its totals and the next run starts A to Z', () => { let s = go(started(), { type: 'sort', sort: 'used' }, { type: 'pickPack', id: 'm' }, on(405), on(410), { type: 'endAsk' }, { type: 'endConfirm' }); assert.strictEqual(s.screen, 'start'); assert.deepStrictEqual(s.lastRun, { subId: 's1', n: 2, grams: 815, products: 1 }); s = go(s, { type: 'selectSub', id: 's1' }, { type: 'start' }); assert.strictEqual(s.run.sort, 'az'); assert.strictEqual(s.run.n, 0); assert.strictEqual(s.log.length, 2); });
+t('ending a run gives its totals and the next run starts A to Z', () => { let s = go(started(), { type: 'sort', sort: 'used' }, { type: 'pickPack', id: 'm' }, on(405), on(410), { type: 'endAsk' }, { type: 'endConfirm' }); assert.strictEqual(s.screen, 'start'); assert.deepStrictEqual(s.lastRun, { subId: 's1', code: 'BEE-26-0003-01', n: 2, grams: 815, products: 1 }); s = go(s, { type: 'selectSub', id: 's1' }, { type: 'start' }); assert.strictEqual(s.run.sort, 'az'); assert.strictEqual(s.run.n, 0); assert.strictEqual(s.log.length, 2); });
 t('a batch with one sub-batch is chosen in one tap', () => assert.strictEqual(go(M.init(), { type: 'openMaster', code: 'X', subIds: ['s1'] }).subId, 's1'));
 
 // ---- fresh or frozen, and the roll in the printer
@@ -116,5 +116,66 @@ t('a pack with no shelf life in the hub is never labelled', () => {
 t('the roll stays as it is from one run to the next', () => {
   const s = go2(run2('s1', 'other'), { type: 'endAsk' }, { type: 'endConfirm' }, { type: 'selectSub', id: 's1' }, { type: 'start' });
   assert.strictEqual(s.roll, 'other');
+});
+
+// ---- slice 2: the other ways to start a run
+const db3 = { clsNames: { BEE: 'Beef', POR: 'Pork', BUR: 'Burgers' },
+  packs: { pc: { id: 'pc', name: 'Pork Chops 250g', product: 'Pork Chops', cls: 'POR', group: 'Chops and steaks', st: 'FR', target: 250, min: 241, max: 300, life: 550 },
+    bb: { id: 'bb', name: 'Beef Burgers 230g', product: 'Beef Burgers', cls: 'BUR', group: null, st: 'FR', beef: true, target: 230, min: 221, max: 276, life: 550 },
+    vb: { id: 'vb', name: 'Venison Burgers 220g', product: 'Venison Burgers', cls: 'BUR', group: null, st: 'FR', target: 220, min: 211, max: 264, life: 550 },
+    dm: { id: 'dm', name: 'Beef Mince 400g', product: 'Beef Mince', cls: 'BEE', group: 'Mince', st: 'FR', target: 400, min: 388, max: 480, life: 550 } },
+  subs: { p1: { id: 'p1', code: 'POR-1', cls: 'POR', labels: 0, counts: {} }, b1: { id: 'b1', code: 'BeefBurgers', cls: 'BUR', labels: 0, counts: {}, products: ['bb'] } } };
+db3.allPacks = Object.values(db3.packs);
+const T = new Date(2026, 11, 21, 10).getTime(), DAY = 86400000;
+const go3 = (s, ...acts) => acts.reduce((st, a) => M.step(db3, st, Object.assign({ at: T }, a)), s);
+const none = (cls) => [{ type: 'startList', list: 'none' }, { type: 'pickNone', cls }, { type: 'start' }];
+
+t('no batch: the station makes the code from the class and the date, and the label carries it', () => {
+  const s = go3(M.init(), ...none('POR'), { type: 'pickPack', id: 'pc' }, on(255));
+  assert.strictEqual(s.run.subId, 'nb-POR-211226'); assert.strictEqual(s.log[0].batch, 'POR-211226');
+});
+t('no batch: the same code is used all day, and the next day has its own', () => {
+  let s = go3(M.init(), ...none('POR'), { type: 'pickPack', id: 'pc' }, on(255), { type: 'endConfirm' }, ...none('POR'));
+  assert.strictEqual(Object.keys(s.made).length, 1);
+  s = go3(s, { type: 'endConfirm' }, { type: 'startList', list: 'none' }, { type: 'pickNone', cls: 'POR' }, { type: 'start', at: T + DAY });
+  assert.strictEqual(s.run.subId, 'nb-POR-221226');
+});
+t('no batch: beef cannot be chosen, and nothing starts', () => assert.strictEqual(go3(M.init(), ...none('BEE')).screen, 'start'));
+t('no batch: a pack containing beef is not labelled, others in its group are', () => {
+  let s = go3(M.init(), ...none('BUR'), { type: 'pickPack', id: 'bb' }, on(235)); assert.strictEqual(s.log.length, 0); assert.strictEqual(s.run.packId, null);
+  s = go3(s, { type: 'pickPack', id: 'vb' }); assert.strictEqual(s.log[0].batch, 'BUR-211226');
+});
+t('beef burgers are labelled as usual from their own batch', () => assert.strictEqual(go3(M.init(), { type: 'selectSub', id: 'b1' }, { type: 'start' }, { type: 'pickPack', id: 'bb' }, on(235)).log.length, 1));
+t('no batch: a code that was never printed is dropped, one that was is kept', () => {
+  assert.deepStrictEqual(go3(M.init(), ...none('POR'), { type: 'endConfirm' }).made, {});
+  assert.ok(go3(M.init(), ...none('POR'), { type: 'pickPack', id: 'pc' }, on(255), { type: 'endConfirm' }).made['nb-POR-211226']);
+});
+t('choosing a batch clears "No batch", and the other way round', () => {
+  let s = go3(M.init(), { type: 'startList', list: 'none' }, { type: 'pickNone', cls: 'POR' }, { type: 'selectSub', id: 'p1' }); assert.strictEqual(s.start.none, null); assert.strictEqual(s.subId, 'p1');
+  s = go3(s, { type: 'pickNone', cls: 'POR' }); assert.strictEqual(s.subId, null);
+});
+t('started by product: the run opens with it chosen and the first steady pack prints', () => {
+  const s = go3(M.init(), { type: 'startBy', by: 'product' }, { type: 'pickStartPack', id: 'pc' }, { type: 'selectSub', id: 'p1' }, { type: 'start' }, on(255));
+  assert.strictEqual(s.run.packId, 'pc'); assert.strictEqual(s.run.tab, 'Chops and steaks'); assert.strictEqual(s.log[0].name, 'Pork Chops 250g'); assert.strictEqual(s.log[0].batch, 'POR-1');
+});
+t('started by product: a product the batch does not offer is not chosen', () => {
+  const s = go3(M.init(), { type: 'startBy', by: 'product' }, { type: 'pickStartPack', id: 'pc' }, { type: 'selectSub', id: 'b1' }, { type: 'start' });
+  assert.strictEqual(s.run.packId, null);
+});
+t('started by product with "No batch": not for a product containing beef', () => {
+  let s = go3(M.init(), { type: 'startBy', by: 'product' }, { type: 'pickStartPack', id: 'bb' }, { type: 'pickNone', cls: 'BUR' }, { type: 'start' }); assert.strictEqual(s.screen, 'start');
+  s = go3(M.init(), { type: 'startBy', by: 'product' }, { type: 'pickStartPack', id: 'vb' }, { type: 'pickNone', cls: 'BUR' }, { type: 'start' }); assert.strictEqual(s.run.packId, 'vb'); assert.strictEqual(s.run.subId, 'nb-BUR-211226');
+});
+t('changing species, product or way of starting clears the batch chosen', () => {
+  for (const a of [{ type: 'pickCls', cls: 'POR' }, { type: 'pickStartPack', id: 'vb' }, { type: 'startBy', by: 'species' }, { type: 'startList', list: 'older' }])
+    assert.strictEqual(go3(M.init(), { type: 'selectSub', id: 'p1' }, a).subId, null, a.type);
+});
+t('picking a search result closes the search and opens the list it is on', () => {
+  const s = go3(M.init(), { type: 'startSearch' }, { type: 'startQ', q: 'por' }, { type: 'selectSub', id: 'p1', list: 'older', master: null });
+  assert.strictEqual(s.start.searching, false); assert.strictEqual(s.start.list, 'older'); assert.strictEqual(s.start.page, null); assert.strictEqual(s.subId, 'p1');
+});
+t('after a run the start screen opens on batches in production again', () => {
+  const s = go3(M.init(), { type: 'startBy', by: 'species' }, { type: 'pickCls', cls: 'POR' }, { type: 'selectSub', id: 'p1' }, { type: 'start' }, { type: 'endConfirm' });
+  assert.deepStrictEqual(s.start, M.initStart()); assert.ok(s.started.p1);
 });
 console.log(n + ' checks passed');

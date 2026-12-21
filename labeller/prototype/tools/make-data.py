@@ -37,6 +37,12 @@ for cname, names in NOTABS:
 PRETEND_FRESH = ['Beef Ribeye Steak 190g', 'Beef Mince 400g', 'Pork Chipolata Sausages 400g']
 PRETEND_LIFE_DAYS = 7
 
+# Packs outside the Beef class that contain beef. "No batch" is not offered for them. The hub cannot say which they
+# are: 21 of its 23 ready meals have no ingredients filled in. So this list is made by name. [Assumed, for Ben to check]
+CONTAINS_BEEF = ['Beef Burgers 230g', 'Beef Bourguignon 765g', 'Beef Rendang 765g', 'Beef Sous Vide Lean Roast 575g', 'Beef Soutzoukakia 885g',
+                 'Beef Stifado Stew 920g', 'Chilli Con Carne 920g', 'Cottage Pie 1kg', 'Salt Beef 885g', 'Sous Vide Beef Barbacoa 820g',
+                 'Steak and Ale Pie 280g', 'Traditional Lasagne 1kg', 'Whiskey, Soy, Molasses Beef Collar 425g']
+
 out_packs = []
 missing_group = set()
 for k in packs:
@@ -64,6 +70,11 @@ for name in PRETEND_FRESH:
                 life=PRETEND_LIFE_DAYS, pretend=True)
     assert '-CH-' in twin['sku']
     out_packs.append(twin)
+for p in out_packs:
+    if p['name'] in CONTAINS_BEEF:
+        assert p['cls'] != 'BEE', p['name']
+        p['beef'] = True
+assert sum(1 for p in out_packs if p.get('beef')) == len(CONTAINS_BEEF)
 pack_by_full = {k['id']: k['id'][:8] for k in packs}
 assert len(set(p['id'] for p in out_packs)) == len(out_packs)
 

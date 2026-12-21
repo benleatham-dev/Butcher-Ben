@@ -7,10 +7,27 @@
 
   var PACKAGING_G = 10; // [Assumed] the hub holds no packaging weights yet, so every pack uses 10 g
 
+  // the "Start a run" screen, as it opens and as it is left after every run
+  function initStart(by) {
+    return {
+      by: by || 'batch',      // start labelling by 'batch', 'species' or 'product'
+      list: 'live',           // by batch: 'live' (in production), 'older' or 'none' (No batch)
+      page: 0,                // null means "the page that shows what is chosen"
+      sorts: { live: 'last', older: 'new', product: 'used' },
+      sortOpen: false, searching: false, q: '',
+      cls: null,              // by species: the species chosen
+      packId: null,           // by product: the product chosen
+      side: null, sidePage: 0, // the batch list beside a species or product: 'live', 'older', or null for whichever has batches
+      none: null              // the class chosen for "No batch"
+    };
+  }
+
   function init() {
     return {
       screen: 'start',
-      listPage: 0,
+      start: initStart(),
+      made: {},      // "No batch" batches made by this station: { id: batch }
+      started: {},   // older batches started here, which moves them back to "In production"
       openMaster: null,
       subId: null,
       run: null,
@@ -31,6 +48,9 @@
   }
 
   function set(s, patch) { var o = {}; var k; for (k in s) o[k] = s[k]; for (k in patch) o[k] = patch[k]; return o; }
+  function setStart(s, patch) { return set(s, { start: set(s.start, patch) }); }
+  // a batch from the hub, or a "No batch" one made here
+  function subOf(db, s, id) { return db.subs[id] || s.made[id] || null; }
   function setRun(s, patch) { return set(s, { run: set(s.run, patch) }); }
   function labelNo(n) { var t = String(n); while (t.length < 6) t = '0' + t; return 'S1-' + t; }
 
@@ -54,7 +74,7 @@
     if (d.result === 'over' && !force) return set(s, { weigh: { kind: 'over', packId: packId, d: d } });
 
     var slot = R.printerSlot(s.printer);
-    var sub = db.subs[s.run.subId];
+    var sub = subOf(db, s, s.run.subId);
     var label = { no: labelNo(s.seq + 1), packId: packId, name: pack.name, net: d.net, gross: d.gross,
       packaging: PACKAGING_G, batch: sub.code, at: at, box: s.boxOn ? s.box.no : null,
       storage: pack.st || 'FR', sku: pack.sku, fmt: R.formatOf(pack), date: R.labelDate(pack, at) };
@@ -81,16 +101,71 @@
       case 'reset': return init();
 
       // ---- start screen
-      case 'listPage': return set(s, { listPage: a.page });
+      case 'startBy':
+        if (a.by === s.start.by) return s;
+        return set(s, { start: initStart(a.by), subId: null, openMaster: null });
+      case 'startList':
+        return set(setStart(s, { list: a.list, page: 0, sortOpen: false, searching: false, q: '', none: null }), { subId: null, openMaster: null });
+      case 'listPage': return setStart(s, { page: a.page });
+      case 'startSortOpen': return setStart(s, { sortOpen: !s.start.sortOpen });
+      case 'startSort': {
+        var sorts = set(s.start.sorts, {});
+        sorts[s.start.by === 'product' ? 'product' : s.start.list] = a.sort;
+        return setStart(s, { sorts: sorts, sortOpen: false, page: 0 });
+      }
+      // searching batches from the "No batch" page goes back to the lists: there is nothing to search on it
+      case 'startSearch': return setStart(s, { searching: true, q: '', sortOpen: false, page: 0, list: s.start.list === 'none' ? 'live' : s.start.list, none: null });
+      case 'startSearchClose': return setStart(s, { searching: false, q: '', page: null });
+      case 'startQ': return setStart(s, { q: a.q.slice(0, 30), page: 0 });
       case 'openMaster': {
         var open = s.openMaster === a.code ? null : a.code;
         var only = a.subIds && a.subIds.length === 1 ? a.subIds[0] : null;
-        return set(s, { openMaster: open, subId: only && open ? only : s.subId });
+        return set(setStart(s, { none: null }), { openMaster: open, subId: only && open ? only : s.subId });
       }
-      case 'selectSub': return set(s, { subId: a.id });
-      case 'start':
-        if (!s.subId) return s;
-        return set(s, { screen: 'run', run: newRun(s.subId), scale: null, weigh: null, refPackId: null, ending: false, storageAsk: null, lastRun: null });
+      // list and master are sent with a search result, so the list behind the search opens on it
+      case 'selectSub': {
+        var b = setStart(s, { none: null });
+        if (s.start.by === 'batch' && s.start.searching) b = set(setStart(b, { searching: false, q: '', page: null, list: a.list || s.start.list }), { openMaster: a.master || null });
+        return set(b, { subId: a.id });
+      }
+      case 'pickCls': return set(setStart(s, { cls: a.cls, side: null, sidePage: 0, none: null }), { subId: null, openMaster: null });
+      case 'pickStartPack': {
+        if (!db.packs[a.id]) return s;
+        var was = s.start.searching;
+        return set(setStart(s, { packId: a.id, side: null, sidePage: 0, none: null, searching: false, q: '', page: was ? null : s.start.page }), { subId: null, openMaster: null });
+      }
+      case 'side': return setStart(s, { side: a.side, sidePage: 0 });
+      case 'sidePage': return setStart(s, { sidePage: a.page });
+      case 'pickNone': {
+        if (!R.noBatchClass(a.cls)) return s; // never for beef [Ben, 21 Dec 2026]
+        var np = s.start.by === 'product' ? db.packs[s.start.packId] : null;
+        if (np && (np.beef || np.cls !== a.cls)) return s;
+        return set(setStart(s, { none: a.cls }), { subId: null, openMaster: null });
+      }
+      case 'start': {
+        var made = s.made, id = s.subId;
+        if (!id && s.start.none) {
+          var code = R.noBatchCode(s.start.none, a.at);
+          id = 'nb-' + code;
+          // one code for each class each day: the first run of the day makes it, later ones use it again
+          if (!made[id]) {
+            var name = (db.clsNames && db.clsNames[s.start.none]) || s.start.none;
+            made = set(made, {});
+            made[id] = { id: id, code: code, master: null, cls: s.start.none, clsName: name, type: 'No batch', made: true, farm: null, breed: null, killed: null,
+              created: R.dayIso(a.at), labels: 0, grams: 0, first: null, last: null, counts: {}, live: true };
+          }
+        }
+        var chosenSub = id && (db.subs[id] || made[id]);
+        if (!chosenSub) return s;
+        var run = newRun(id), begun = set(s.started, {});
+        begun[id] = true;
+        // started by product: the run opens with that product chosen and its button in view
+        var first = s.start.by === 'product' ? db.packs[s.start.packId] : null;
+        if (first && (first.st || 'FR') === run.storage && !R.needsBatch(first, chosenSub) && R.offered(db.allPacks, chosenSub).packs.indexOf(first) >= 0) {
+          run = set(run, { packId: first.id, tab: first.group || null, page: null });
+        } else first = null;
+        return set(s, { screen: 'run', run: run, made: made, started: begun, scale: null, weigh: null, refPackId: first ? first.id : null, ending: false, storageAsk: null, lastRun: null });
+      }
 
       // ---- run screen: controls
       case 'mode': {
@@ -110,7 +185,7 @@
       // ---- fresh or frozen: a tap, then a confirm [Ben: assume Frozen, make it hard to change]
       case 'storageAsk': {
         if (!s.run || a.to === s.run.storage) return s;
-        if (a.to === 'CH' && R.offeredFor(db.allPacks, db.subs[s.run.subId], 'CH').fresh === 0) return s;
+        if (a.to === 'CH' && R.offeredFor(db.allPacks, subOf(db, s, s.run.subId), 'CH').fresh === 0) return s;
         return set(s, { storageAsk: a.to });
       }
       case 'storageCancel': return set(s, { storageAsk: null });
@@ -135,6 +210,7 @@
       case 'pickPack': {
         var chosen = db.packs[a.id];
         if (!chosen || (chosen.st || 'FR') !== s.run.storage) return s; // a frozen pack cannot be labelled on Fresh, nor a fresh one on Frozen
+        if (R.needsBatch(chosen, subOf(db, s, s.run.subId))) return s; // a pack containing beef is not labelled without a batch
         var p = setRun(s, { searching: false, q: '', sortOpen: false });
         p = set(p, { refPackId: a.id });
         if (p.run.mode === 'auto') p = setRun(p, { packId: a.id });
@@ -166,15 +242,17 @@
       case 'endAsk': return set(s, { ending: true });
       case 'endCancel': return set(s, { ending: false });
       case 'endConfirm': {
-        var r = s.run;
-        return set(s, { screen: 'start', run: null, scale: null, weigh: null, ending: false, storageAsk: null, subId: null, openMaster: null, listPage: 0,
-          lastRun: r ? { subId: r.subId, n: r.n, grams: r.grams, products: r.order.length } : null });
+        var r = s.run, ran = r && subOf(db, s, r.subId), keep = s.made;
+        // a "No batch" code that was never printed is dropped, so the list does not fill with empty ones
+        if (ran && ran.made && !s.log.some(function (l) { return l.batch === ran.code; })) { keep = set(keep, {}); delete keep[ran.id]; }
+        return set(s, { screen: 'start', start: initStart(), run: null, made: keep, scale: null, weigh: null, ending: false, storageAsk: null, subId: null, openMaster: null,
+          lastRun: r ? { subId: r.subId, code: ran ? ran.code : '', n: r.n, grams: r.grams, products: r.order.length } : null });
       }
       default: return s;
     }
   }
 
-  var api = { init: init, step: step, PACKAGING_G: PACKAGING_G };
+  var api = { init: init, initStart: initStart, step: step, subOf: subOf, PACKAGING_G: PACKAGING_G };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.LabellerMachine = api;
 })(typeof window !== 'undefined' ? window : this);

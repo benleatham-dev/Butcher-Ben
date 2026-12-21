@@ -163,11 +163,22 @@
   function sizeOf(pack) { return FORMAT_SIZE[formatOf(pack)] || 'main'; }
   function rollOk(pack, roll) { return sizeOf(pack) === roll; }
 
+  // ---- "No batch" [Ben, 21 Dec 2026]
+  // The station makes the batch code from the class and the day's date: POR-211226. Not offered for beef, which
+  // must carry the batch that links it to its animals. pack.beef marks packs in other classes that contain beef
+  // (Beef Burgers, Cottage Pie and so on); they need a batch too. [Agreed in the intent note, 21 Dec 2026]
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function dayIso(ms) { var d = new Date(ms); return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
+  function noBatchCode(cls, ms) { var d = new Date(ms); return cls + '-' + two(d.getDate()) + two(d.getMonth() + 1) + two(d.getFullYear() % 100); }
+  function noBatchClass(cls) { return cls !== 'BEE'; }
+  function needsBatch(pack, sub) { return !!(sub && sub.made && (pack.beef || pack.cls === 'BEE')); }
+
   function kg(grams) { return (grams / 1000).toFixed(3); }
 
   var api = { decide: decide, printerSlot: printerSlot, takeLabel: takeLabel, sampleNet: sampleNet, offered: offered, kg: kg, g: g,
     isFresh: isFresh, storageWord: storageWord, offeredFor: offeredFor, labelDate: labelDate,
     formatOf: formatOf, sizeOf: sizeOf, rollOk: rollOk, DEFAULT_FORMAT: DEFAULT_FORMAT, ROLLS: ROLLS, DEFAULT_ROLL: DEFAULT_ROLL,
+    dayIso: dayIso, noBatchCode: noBatchCode, noBatchClass: noBatchClass, needsBatch: needsBatch,
     SCALE_STEP_G: SCALE_STEP_G, SCALE_MIN_G: SCALE_MIN_G };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.LabellerRules = api;

@@ -1,12 +1,13 @@
-// Labeller prototype, slice 1: pick a batch in production, label packs with a pretend scale, end the run.
-// The screens follow the signed-off drawings 1a, 2, 3 and 5 on the "Labeller screens" canvas.
+// Labeller prototype. Slice 1: pick a batch in production, label packs with a pretend scale, end the run.
+// Slice 2: start by species or product, older batches, "No batch", and the batch search and sort.
+// The screens follow the signed-off drawings 1a to 1e, 2, 3 and 5 on the "Labeller screens" canvas.
 // Added 21 Dec 2026 after Ben's request: a Frozen/Fresh control and a check on the roll in the printer.
-// The rules are in rules.js and the run logic in machine.js; this file only draws the state.
+// The rules are in rules.js, the start screen's lists in lists.js and the run logic in machine.js; this file only draws the state.
 (function () {
   'use strict';
   var React = window.React, ReactDOM = window.ReactDOM;
   var html = window.htm.bind(React.createElement);
-  var UI = window.BBInternal, R = window.LabellerRules, M = window.LabellerMachine;
+  var UI = window.BBInternal, R = window.LabellerRules, M = window.LabellerMachine, L = window.LabellerLists;
   var STORE_KEY = 'bb-labeller-prototype-1';
   var ICON = 24;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -57,33 +58,32 @@
     return html`<div style=${st('flex: none')}><${UI.Button} variant=${opts.variant || 'secondary'} icon=${opts.icon} disabled=${!!opts.disabled}
       disabledReason=${opts.reason} onClick=${opts.onClick}>${text}<//></div>`;
   }
+  // A long product name must still fit its button: step the name's type down until it does.
+  function useTileFit() {
+    React.useLayoutEffect(function () {
+      var sizes = [[20, 24], [17, 20], [15, 18], [13, 16]];
+      Array.prototype.forEach.call(document.querySelectorAll('.tile'), function (tile) {
+        var name = tile.querySelector('.tile-name'), left = tile.querySelector('.tile-l');
+        if (!name || !left) return;
+        for (var i = 0; i < sizes.length; i++) {
+          name.style.fontSize = i ? sizes[i][0] + 'px' : '';
+          name.style.lineHeight = i ? sizes[i][1] + 'px' : '';
+          if (left.scrollHeight <= left.clientHeight + 1 && tile.scrollHeight <= tile.clientHeight + 1) break;
+        }
+      });
+    });
+  }
   var LATER = 'Not built yet. It comes in a later slice.';
   // how each size of roll is named on screen, until the sizes in mm are known
   var ROLL = { main: { the: 'the main roll', a: 'main size', load: 'Main roll loaded' }, other: { the: 'a different roll', a: 'a different size', load: 'A different roll loaded' } };
 
   // ---------------------------------------------------------------- data
   function buildDb(DATA) {
-    var db = { packs: {}, subs: {}, snapshot: DATA.snapshot, groupOrder: DATA.groupOrder, allPacks: DATA.packs, entries: [] };
+    var db = { packs: {}, subs: {}, snapshot: DATA.snapshot, groupOrder: DATA.groupOrder, allPacks: DATA.packs,
+      classes: DATA.classes, clsNames: {}, hubSubs: DATA.subs };
+    DATA.classes.forEach(function (c) { db.clsNames[c.code] = c.name; });
     DATA.packs.forEach(function (p) { db.packs[p.id] = p; });
     DATA.subs.forEach(function (s) { db.subs[s.id] = s; });
-    // "In production": labelled or opened in the last 7 days. The old catch-all NOBATCH batches are left off.
-    var live = DATA.subs.filter(function (s) { return s.live && s.cls && !/NOBATCH$/i.test(s.code); });
-    var masters = {};
-    live.forEach(function (s) {
-      if (s.master) {
-        var m = masters[s.master];
-        if (!m) { m = masters[s.master] = { m: true, code: s.master, cls: s.cls, clsName: s.clsName, farm: s.farm, killed: s.killed, subs: [], labels: 0, last: null, created: s.created }; db.entries.push(m); }
-        m.subs.push(s); m.labels += s.labels;
-        if (s.last && (!m.last || s.last > m.last)) m.last = s.last;
-      } else {
-        db.entries.push({ m: false, code: s.code, sub: s, last: s.last, created: s.created });
-      }
-    });
-    db.entries.sort(function (a, b) {
-      if ((a.last || '') !== (b.last || '')) return (a.last || '') < (b.last || '') ? 1 : -1;
-      if (a.created !== b.created) return a.created < b.created ? 1 : -1;
-      return a.code.localeCompare(b.code);
-    });
     return db;
   }
 
@@ -101,138 +101,293 @@
     </div>`;
   }
 
-  // ---------------------------------------------------------------- start screen (drawing 1a)
-  function subDetail(db, sub, fresh) {
-    var bits = [];
-    if (sub.type === 'Manual') bits.push('Hand-made');
-    else if (sub.farm) bits.push(sub.farm);
-    if (sub.killed) bits.push('killed ' + fmtDate(sub.killed, db.snapshot));
-    bits.push(fresh ? 'last labelled today' : sub.last ? 'last labelled ' + fmtDate(sub.last, db.snapshot) : 'nothing labelled yet');
+  // ---------------------------------------------------------------- start screen (drawings 1a to 1e)
+  var SORT_BATCH = [{ id: 'last', label: 'Last labelled' }, { id: 'new', label: 'Newest' }];
+  var SORT_PRODUCT = [{ id: 'used', label: 'Most used' }, { id: 'az', label: 'A to Z' }];
+  function lastText(db, e) {
+    return e.last ? 'last labelled ' + fmtDate(e.last, R.dayIso(Date.now())) : 'nothing labelled yet';
+  }
+  // short: where there is little room, leave out when it was last labelled so the farm and kill date are not cut off
+  function entryDetail(db, e, short) {
+    var sub = e.sub, bits = [];
+    if (sub && sub.made) bits.push('No farm or kill date');
+    else if (sub && sub.type === 'Manual') bits.push('Hand-made');
+    else if (e.farm) bits.push(e.farm);
+    if (e.killed) bits.push('killed ' + fmtDate(e.killed, db.snapshot));
+    // a row with sub-batches has a longer count beside it, so its last-labelled date is written shorter
+    if (!short || !bits.length) bits.push(e.m ? lastText(db, e).replace(/^last /, '').replace(/ \d{4}$/, '') : lastText(db, e));
     return bits.join(' · ');
   }
-  function StartScreen(props) {
-    var s = props.s, db = props.db, act = props.act;
-    var rows = [];
-    db.entries.forEach(function (e) {
-      if (e.m) {
-        var open = s.openMaster === e.code;
-        rows.push({ key: 'm' + e.code, master: e, open: open });
-        if (open) e.subs.forEach(function (sub) { rows.push({ key: 's' + sub.id, child: sub }); });
-      } else rows.push({ key: 's' + e.sub.id, single: e.sub });
-    });
-    var PER = 6, pages = Math.max(1, Math.ceil(rows.length / PER)), page = Math.min(s.listPage, pages - 1);
-    var shown = rows.slice(page * PER, page * PER + PER);
-    var sel = s.subId ? db.subs[s.subId] : null;
-    var added = {};
-    function extra(sub) { return added[sub.id] || (added[sub.id] = printedFor(s, sub)); }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function codeDate(ms) { var d = new Date(ms); return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
 
-    function row(r) {
-      if (r.master) {
-        var e = r.master;
-        var more = e.subs.reduce(function (n, x) { return n + extra(x).n; }, 0);
-        var d = [e.farm, e.killed ? 'killed ' + fmtDate(e.killed, db.snapshot) : null, more ? 'last labelled today' : e.last ? 'last labelled ' + fmtDate(e.last, db.snapshot) : 'nothing labelled yet'].filter(Boolean).join(' · ');
-        return html`<button key=${r.key} type="button" class="brow" style=${st('flex: none; height: 52px; gap: var(--space-3)')}
-          aria-expanded=${r.open} onClick=${function () { act({ type: 'openMaster', code: e.code, subIds: e.subs.map(function (x) { return x.id; }) }); }}>
-          ${Icon(r.open ? 'chevron-down' : 'chevron-right')}
-          <span class="heading-sm nowrap" style=${st('font-size: 18px')}>${e.code}</span>
-          ${Pill('neutral', e.clsName)}
-          <span class="body muted ell" style=${st('flex: 1 1 auto')}>${d}</span>
-          <span class="body nowrap" style=${st('flex: none; font-variant-numeric: tabular-nums')}>${plural(e.subs.length, 'sub-batch', 'sub-batches')} · ${plural(e.labels + more, 'pack', 'packs')}</span>
-        </button>`;
+  function StartScreen(props) {
+    var s = props.s, db = props.db, act = props.act, S = s.start;
+    var now = Date.now(), done = L.printed(s.log);
+    var all = L.entries(db.hubSubs, s, now);
+    var sel = s.subId ? db.subs[s.subId] : null;
+    var clsName = db.clsNames;
+    var by = S.by, isNone = by === 'batch' && S.list === 'none';
+    useTileFit();
+
+    // ---- batch rows, shared by the wide list (by batch) and the narrow one beside a species or product
+    function rowsOf(list) {
+      var rows = [];
+      list.forEach(function (e) {
+        rows.push({ key: e.key, e: e });
+        if (e.m && s.openMaster === e.code) e.subs.forEach(function (sub) { rows.push({ key: 's-' + sub.id, e: e, child: sub }); });
+      });
+      return rows;
+    }
+    // the page asked for, or the page that shows what is chosen
+    function paged(rows, per, page, chosen) {
+      var pages = Math.max(1, Math.ceil(rows.length / per));
+      if (page == null) { var i = rows.findIndex(chosen); page = i < 0 ? 0 : Math.floor(i / per); }
+      page = Math.min(page, pages - 1);
+      return { pages: pages, page: page, items: rows.slice(page * per, page * per + per) };
+    }
+    function isChosenRow(r) { return r.child ? r.child.id === s.subId : !r.e.m && r.e.sub.id === s.subId; }
+    function row(r, narrow) {
+      var e = r.e, master = e.m && !r.child, sub = r.child || e.sub;
+      var open = master && s.openMaster === e.code, on = !master && s.subId === sub.id;
+      var ex = r.child && done[sub.code];
+      var packs = r.child ? sub.labels + (ex ? ex.n : 0) : e.labels;
+      var detail = r.child ? cap(lastText(db, { last: ex ? R.dayIso(ex.last) : sub.last })) : entryDetail(db, e, narrow || S.searching);
+      var count = (master ? plural(e.subs.length, 'sub-batch', 'sub-batches') + (narrow || S.searching ? '' : ' · ' + plural(packs, 'pack', 'packs')) : plural(packs, 'pack', 'packs'));
+      var list = e.live ? 'live' : 'older';
+      function pick() {
+        // in a search, a batch with one sub-batch is chosen in one tap and the list behind opens on it
+        if (master && S.searching && by === 'batch' && e.subs.length === 1) act({ type: 'selectSub', id: e.subs[0].id, list: list, master: e.code });
+        else if (master) act({ type: 'openMaster', code: e.code, subIds: e.subs.map(function (x) { return x.id; }) });
+        else act({ type: 'selectSub', id: sub.id, list: list, master: r.child ? e.code : null });
       }
-      var sub = r.child || r.single, on = s.subId === sub.id, ex = extra(sub).n;
-      return html`<button key=${r.key} type="button" class=${'brow' + (on ? ' brow-on' : '')} aria-pressed=${on}
-        style=${st('flex: none; height: 52px; gap: var(--space-3);' + (r.child ? ' margin-left: 40px; width: auto;' : ''))}
-        onClick=${function () { act({ type: 'selectSub', id: sub.id }); }}>
-        ${r.single ? html`<span style=${st('flex: none; width: 24px')}></span>` : null}
-        <span class="heading-sm nowrap" style=${st('font-size: 18px')}>${sub.code}</span>
-        ${r.single ? Pill('neutral', sub.clsName) : null}
-        <span class="body muted ell" style=${st('flex: 1 1 auto')}>${r.child ? (ex ? 'Last labelled today' : sub.last ? 'Last labelled ' + fmtDate(sub.last, db.snapshot) : 'Nothing labelled yet') : subDetail(db, sub, ex > 0)}</span>
-        <span class="body nowrap" style=${st('flex: none; font-variant-numeric: tabular-nums')}>${plural(sub.labels + ex, 'pack', 'packs')}</span>
+      return html`<button key=${r.key} type="button" class=${'brow' + (on ? ' brow-on' : '')} aria-pressed=${master ? undefined : on} aria-expanded=${master ? open : undefined}
+        style=${st('flex: none; height: ' + (narrow ? 60 : 52) + 'px; gap: var(--space-3);' + (narrow ? ' padding: 0 var(--space-3);' : '') + (r.child ? ' margin-left: ' + (narrow ? 28 : 40) + 'px; width: auto;' : ''))} onClick=${pick}>
+        ${master ? Icon(open ? 'chevron-down' : 'chevron-right') : !r.child && !narrow ? html`<span style=${st('flex: none; width: 24px')}></span>` : null}
+        ${narrow
+          ? html`<span class="cell" style=${st('flex: 1 1 auto; gap: 0')}><span class="heading-sm ell" style=${st('font-size: 17px')}>${r.child ? sub.code : e.code}</span><span class="caption muted ell">${detail}</span></span>`
+          : html`<${React.Fragment}><span class="heading-sm nowrap" style=${st('font-size: 18px')}>${r.child ? sub.code : e.code}</span>
+              ${r.child ? null : Pill('neutral', e.clsName)}
+              ${S.searching && !r.child ? html`<span class="caption nowrap" style=${st('flex: none; font-weight: 600')}>${e.live ? 'In production' : 'Older'}</span>` : null}
+              <span class="body muted ell" style=${st('flex: 1 1 auto')}>${detail}</span><//>`}
+        <span class="body nowrap" style=${st('flex: none; font-variant-numeric: tabular-nums')}>${count}</span>
       </button>`;
     }
-
-    var soFar = [], selTotal = 0;
-    if (sel) {
-      var ids = {}, exSel = extra(sel);
-      Object.keys(sel.counts).forEach(function (id) { ids[id] = sel.counts[id][0]; });
-      Object.keys(exSel.by).forEach(function (id) { ids[id] = (ids[id] || 0) + exSel.by[id][0]; });
-      soFar = Object.keys(ids).map(function (id) { return { name: db.packs[id] ? db.packs[id].name : 'A product no longer active', n: ids[id] }; })
-        .sort(function (a, b) { return b.n - a.n || byName(a, b); });
-      selTotal = sel.labels + exSel.n;
-    }
-    var right;
-    if (!sel) {
-      right = html`<div style=${st('background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3)')}>
-        ${s.lastRun ? html`<span class="heading-sm">Run ended</span>
-          <span class="body">${plural(s.lastRun.n, 'pack', 'packs')} · ${kgTotal(s.lastRun.grams)} · ${plural(s.lastRun.products, 'product', 'products')}, from ${db.subs[s.lastRun.subId] ? db.subs[s.lastRun.subId].code : 'the batch'}.</span>` : null}
-        <span class="body">Tap a batch on the left, then tap Start labelling.</span>
-        <span class="body muted">A batch with several sub-batches opens to show them.</span>
-      </div>`;
-    } else {
-      right = html`<div style=${st('flex-grow: 1; min-height: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); display: flex; flex-direction: column')}>
-        <span class="heading-sm">Labelled from this sub-batch so far</span>
-        ${soFar.length === 0 ? html`<span class="body muted" style=${st('margin-top: var(--space-3)')}>Nothing has been labelled from this sub-batch yet.</span>` : null}
-        ${soFar.slice(0, 6).map(function (p, i) {
-          return html`<div key=${i} class="row" style=${st('flex: 0 0 52px; min-height: 0; border-top: 1px solid var(--line); margin-top: var(--space-1)')}>
-            <span class="body ell" style=${st('flex: 1 1 auto')}>${p.name}</span><span class="heading-sm" style=${st('font-variant-numeric: tabular-nums')}>${p.n.toLocaleString('en-GB')}</span></div>`;
-        })}
-        <div style=${st('flex-grow: 1')}></div>
-        ${soFar.length ? html`<div class="row" style=${st('flex: none; border-top: 1px solid var(--line); padding-top: var(--space-2); margin-top: var(--space-1)')}>
-          <span class="body muted" style=${st('flex-grow: 1')}>${soFar.length > 6 ? 'and ' + plural(soFar.length - 6, 'more product', 'more products') : 'All products shown'}</span>
-          <span class="heading-sm nowrap">${plural(selTotal, 'pack', 'packs')}</span></div>` : null}
+    function pager(pg, text, type) {
+      return html`<div style=${st('flex: none; display: flex; align-items: center; gap: var(--space-3); min-height: 44px')}>
+        <span class="body muted" style=${st('flex-grow: 1')}>${pg.pages > 1 ? 'Page ' + (pg.page + 1) + ' of ' + pg.pages + (text ? ' · ' : '') : ''}${text}</span>
+        ${pg.pages > 1 ? Btn('Back', { disabled: pg.page === 0, onClick: function () { act({ type: type, page: pg.page - 1 }); } }) : null}
+        ${pg.pages > 1 ? Btn('Next page', { disabled: pg.page >= pg.pages - 1, onClick: function () { act({ type: type, page: pg.page + 1 }); } }) : null}
       </div>`;
     }
+    function listTab(on, label, onClick, disabled) {
+      return html`<button type="button" aria-pressed=${on} disabled=${!!disabled} class=${'gtab' + (on ? ' gtab-on' : '')} style=${st('flex: none; height: 48px; padding: 0 var(--space-5); font-size: 16px')} onClick=${onClick}>${label}</button>`;
+    }
+    function head(title, note) {
+      return html`<div style=${st('flex: none; display: flex; align-items: center; gap: var(--space-3); min-height: 48px')}>
+        <span class="section-title nowrap">${title}</span><span class="body muted ell" style=${st('flex: 1 1 auto')}>${note}</span></div>`;
+    }
+    function searchHead(n, one, many, what) {
+      var q = S.q.trim();
+      return html`<div style=${st('flex: none; display: flex; align-items: center; gap: var(--space-3); min-height: 56px')}>
+        <span class="section-title ell" style=${st('flex: 1 1 auto')}>${!q ? what : n === 0 ? 'Nothing matches "' + q + '"' : n + ' ' + (n === 1 ? one : many) + ' "' + q + '"'}</span>
+        <button type="button" class="sortbtn" onClick=${function () { act({ type: 'startSearchClose' }); }}>Close search</button></div>`;
+    }
+    var CARD = 'background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3)';
 
-    return html`<${React.Fragment}>
-      <div style=${st('flex: none; display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-5); background: var(--surface); border-bottom: 1px solid var(--line)')}>
-        <span style=${st('font: 600 22px/28px var(--font-ui)')} class="nowrap">Start a run</span>
-        <span class="body muted nowrap" style=${st('margin-left: var(--space-4)')}>Start labelling by</span>
-        <div role="tablist" aria-label="Start labelling by" style=${st('display: flex; gap: var(--space-1)')}>
-          <button type="button" role="tab" aria-selected="true" class="gtab gtab-on" style=${st('flex: none; padding: 0 var(--space-5); font-size: 16px')}>Batch</button>
-          <button type="button" role="tab" class="gtab" disabled title=${LATER} style=${st('flex: none; padding: 0 var(--space-5); font-size: 16px')}>Species</button>
-          <button type="button" role="tab" class="gtab" disabled title=${LATER} style=${st('flex: none; padding: 0 var(--space-5); font-size: 16px')}>Product</button>
-        </div>
+    // ---- the code card for "No batch"
+    function codeCard(cls) {
+      var code = R.noBatchCode(cls, now), t = new Date(now);
+      var next = R.noBatchCode(cls, new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1).getTime());
+      var n = done[code] ? done[code].n : 0;
+      return html`<div style=${st(CARD)}>
+        <span class="caption muted">Batch code on every label</span>
+        <span style=${st('font: 700 40px/44px var(--font-ui); font-variant-numeric: tabular-nums')}>${code}</span>
+        <span class="body">${clsName[cls]}, labelled on ${codeDate(now)}.${n ? ' ' + plural(n, 'pack', 'packs') + ' so far.' : ''}</span>
+        <span class="body">Every pack labelled this way today gets this code. Tomorrow the code is ${next}.</span>
+        <span class="body">The label carries no farm, breed or kill date, because none is known.</span>
+      </div>`;
+    }
+
+    // ---- left and right halves
+    var left, right, wide = false;
+    var runEnded = s.lastRun ? html`<span class="heading-sm">Run ended</span>
+      <span class="body">${plural(s.lastRun.n, 'pack', 'packs')} · ${kgTotal(s.lastRun.grams)} · ${plural(s.lastRun.products, 'product', 'products')}, from ${s.lastRun.code || 'the batch'}.</span>` : null;
+
+    if (by === 'batch') {
+      var older = S.list === 'older';
+      var mine = all.filter(function (e) { return e.live === !older; });
+      var bar = html`<div style=${st('flex: none; display: flex; align-items: center; gap: var(--space-1)')}>
+        ${listTab(S.list === 'live', 'In production', function () { act({ type: 'startList', list: 'live' }); })}
+        ${listTab(older, 'Older batches', function () { act({ type: 'startList', list: 'older' }); })}
         <div style=${st('flex-grow: 1')}></div>
-        <div style=${st('flex: 0 0 300px; display: flex')}><button type="button" class="sfield" disabled title=${LATER}>${Icon('search')}<span class="sfield-t">Search batches</span></button></div>
-        <button type="button" class="sortbtn" disabled title=${LATER}><span>Sort: Last labelled</span>${Icon('chevron-down')}</button>
-      </div>
-      <div style=${st('flex-grow: 1; min-height: 0; display: flex; gap: var(--space-4); padding: var(--space-3) var(--space-4)')}>
-        <div style=${st('flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)')}>
-          <div style=${st('flex: none; display: flex; align-items: center; gap: var(--space-1)')}>
-            <button type="button" class="gtab gtab-on" style=${st('flex: none; height: 48px; padding: 0 var(--space-5); font-size: 16px')}>In production</button>
-            <button type="button" class="gtab" disabled title=${LATER} style=${st('flex: none; height: 48px; padding: 0 var(--space-5); font-size: 16px')}>Older batches</button>
-            <div style=${st('flex-grow: 1')}></div>
-            <button type="button" class="gtab" disabled title=${LATER} style=${st('flex: none; height: 48px; padding: 0 var(--space-5); font-size: 16px')}>No batch</button>
+        ${listTab(isNone, 'No batch', function () { act({ type: 'startList', list: 'none' }); })}
+      </div>`;
+      if (S.searching) {
+        wide = true;
+        var hits = L.sorted(L.searchBatches(all, S.q, db.allPacks), 'last');
+        var ph = paged(rowsOf(hits), 6, S.page, isChosenRow);
+        left = html`${searchHead(hits.length, 'batch matches', 'batches match', 'Search all open batches')}
+          ${S.q.trim() ? null : html`<span class="body muted">Type a batch number, farm, species or product. Both lists are searched.</span>`}
+          <div style=${st('display: flex; flex-direction: column; gap: 6px')}>${ph.items.map(function (r) { return row(r); })}</div>
+          <div style=${st('flex-grow: 1')}></div>
+          ${hits.length ? pager(ph, '', 'listPage') : null}`;
+      } else if (isNone) {
+        left = html`${bar}
+          <div style=${st('flex: none; display: flex; align-items: baseline; gap: var(--space-3)')}><span class="heading-sm nowrap">1. Choose what you are labelling</span>
+            <span class="body muted ell" style=${st('flex: 1 1 auto')}>The station makes the code from this and today's date</span></div>
+          <div style=${st('flex-grow: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: var(--space-2)')}>
+            ${L.noBatchClasses(db.classes, db.allPacks).map(function (c) {
+              return html`<button key=${c.code} type="button" aria-pressed=${S.none === c.code} class=${'tile' + (S.none === c.code ? ' tile-on' : '')} onClick=${function () { act({ type: 'pickNone', cls: c.code }); }}>
+                <span class="tile-l"><span class="tile-name">${c.name}</span><span class="caption muted">${R.noBatchCode(c.code, now)}</span></span></button>`;
+            })}
           </div>
+          <span class="caption muted">Beef is not offered. Every beef pack must carry the batch that links it to its animals.</span>`;
+      } else {
+        var pg = paged(rowsOf(L.sorted(mine, S.sorts[S.list])), 6, S.page, isChosenRow);
+        left = html`${bar}
           <div style=${st('flex: none; display: flex; align-items: baseline; gap: var(--space-3)')}>
-            <span class="heading-sm nowrap">1. Choose the batch, then its sub-batch</span>
-            <span class="body muted ell" style=${st('flex: 1 1 auto')}>Labelled or opened in the last 7 days</span>
+            <span class="heading-sm nowrap">${older ? '1. Find an older batch' : '1. Choose the batch, then its sub-batch'}</span>
+            <span class="body muted ell" style=${st('flex: 1 1 auto')}>${older ? 'Open batches not in production' : 'Labelled or opened in the last 7 days'}</span>
           </div>
           <div style=${st('display: flex; flex-direction: column; gap: 6px')}>
-            ${rows.length === 0 ? html`<span class="body muted">No batch has been labelled or opened in the last 7 days.</span>` : shown.map(row)}
+            ${pg.items.length ? pg.items.map(function (r) { return row(r); }) : html`<span class="body muted">${older ? 'There are no older open batches.' : 'No batch has been labelled or opened in the last 7 days.'}</span>`}
           </div>
           <div style=${st('flex-grow: 1')}></div>
-          <div style=${st('flex: none; display: flex; align-items: center; gap: var(--space-3); min-height: 44px')}>
-            <span class="body muted" style=${st('flex-grow: 1')}>Page ${page + 1} of ${pages} · ${plural(db.entries.length, 'batch', 'batches')} in production</span>
-            ${Btn('Back', { disabled: page === 0, onClick: function () { act({ type: 'listPage', page: page - 1 }); } })}
-            ${Btn('Next page', { disabled: page >= pages - 1, onClick: function () { act({ type: 'listPage', page: page + 1 }); } })}
+          ${pager(pg, older ? plural(mine.length, 'older batch', 'older batches') : plural(mine.length, 'batch', 'batches') + ' in production', 'listPage')}`;
+      }
+      if (isNone) {
+        right = html`${head('No batch', 'Code made by the station')}
+          ${S.none ? codeCard(S.none) : html`<div style=${st(CARD)}><span class="body">Use this when a pack's batch is not known.</span><span class="body muted">Tap what you are labelling on the left. The station then shows the batch code it will put on every label.</span></div>`}`;
+      } else if (sel) {
+        var ids = {}, mineSel = done[sel.code] || { n: 0, by: {} };
+        Object.keys(sel.counts).forEach(function (id) { ids[id] = sel.counts[id][0]; });
+        Object.keys(mineSel.by).forEach(function (id) { ids[id] = (ids[id] || 0) + mineSel.by[id][0]; });
+        var soFar = Object.keys(ids).map(function (id) { return { name: db.packs[id] ? db.packs[id].name : 'A product no longer active', n: ids[id] }; })
+          .sort(function (a, b) { return b.n - a.n || byName(a, b); });
+        right = html`${head(sel.code, (sel.master ? 'Sub-batch of ' + sel.master + ' · ' : '') + sel.clsName)}
+          <div style=${st('flex-grow: 1; min-height: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); display: flex; flex-direction: column')}>
+            <span class="heading-sm">Labelled from this sub-batch so far</span>
+            ${soFar.length === 0 ? html`<span class="body muted" style=${st('margin-top: var(--space-3)')}>Nothing has been labelled from this sub-batch yet.</span>` : null}
+            ${soFar.slice(0, 6).map(function (p, i) {
+              return html`<div key=${i} class="row" style=${st('flex: 0 0 52px; min-height: 0; border-top: 1px solid var(--line); margin-top: var(--space-1)')}>
+                <span class="body ell" style=${st('flex: 1 1 auto')}>${p.name}</span><span class="heading-sm" style=${st('font-variant-numeric: tabular-nums')}>${p.n.toLocaleString('en-GB')}</span></div>`;
+            })}
+            <div style=${st('flex-grow: 1')}></div>
+            ${soFar.length ? html`<div class="row" style=${st('flex: none; border-top: 1px solid var(--line); padding-top: var(--space-2); margin-top: var(--space-1)')}>
+              <span class="body muted" style=${st('flex-grow: 1')}>${soFar.length > 6 ? 'and ' + plural(soFar.length - 6, 'more product', 'more products') : 'All products shown'}</span>
+              <span class="heading-sm nowrap">${plural(sel.labels + mineSel.n, 'pack', 'packs')}</span></div>` : null}
+          </div>`;
+      } else {
+        right = html`${head(older ? 'Older batches' : 'Choose a batch', older ? 'Look-up' : '')}
+          <div style=${st(CARD)}>
+            ${older ? html`<span class="body">Every open batch that is not in production, ${S.sorts.older === 'new' ? 'newest' : 'last labelled'} first.</span>
+                <span class="body">Search by batch number, farm or product.</span>
+                <span class="body">Start labelling an older batch and it moves back to "In production".</span>`
+              : html`${runEnded}<span class="body">Tap a batch on the left, then tap Start labelling.</span>
+                <span class="body muted">A batch with several sub-batches opens to show them.</span>`}
+          </div>`;
+      }
+    } else {
+      var pack = by === 'product' && S.packId ? db.packs[S.packId] : null;
+      if (by === 'species') {
+        left = html`${head('1. Choose the species', 'Species first, then made products, as the hub groups them')}
+          <div style=${st('flex-grow: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: var(--space-2)')}>
+            ${L.species(db.classes, all, db.allPacks).map(function (c) {
+              return html`<button key=${c.code} type="button" aria-pressed=${S.cls === c.code} class=${'tile' + (S.cls === c.code ? ' tile-on' : '')} onClick=${function () { act({ type: 'pickCls', cls: c.code }); }}>
+                <span class="tile-l"><span class="tile-name">${c.name}</span><span class="caption muted">${plural(c.n, 'open batch', 'open batches')}</span></span></button>`;
+            })}
           </div>
-        </div>
-        <div style=${st('flex: 0 0 420px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)')}>
-          <div style=${st('flex: none; display: flex; align-items: center; gap: var(--space-3); min-height: 48px')}>
-            <span class="section-title nowrap">${sel ? sel.code : 'No batch chosen yet'}</span>
-            <span class="body muted ell" style=${st('flex: 1 1 auto')}>${sel ? (sel.master ? 'Sub-batch of ' + sel.master + ' · ' : '') + sel.clsName : ''}</span>
+          <span class="caption muted">Anything with no open batch today is left out.</span>`;
+      } else {
+        var packs = L.startPacks(db.allPacks, S.sorts.product, done), total = packs.length;
+        if (S.searching) { wide = true; packs = L.searchPacks(packs, S.q); }
+        var per = packs.length > 12 ? 11 : 12;
+        var pp = paged(packs, per, S.page, function (p) { return p.id === S.packId; });
+        left = html`${S.searching ? searchHead(packs.length, 'product matches', 'products match', 'Search products')
+            : head('1. Choose the product', plural(total, 'product', 'products') + ', ' + (S.sorts.product === 'az' ? 'A to Z' : 'most used first'))}
+          ${S.searching && !S.q.trim() ? html`<span class="body muted">Type a few letters of the product name.</span>` : null}
+          <div style=${st('flex-grow: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: var(--space-2)')}>
+            ${pp.items.map(function (p) {
+              var on = p.id === S.packId;
+              var bad = p.target == null || p.max < p.target || p.min > p.target;
+              var none = L.batchesFor(all, p, db.allPacks).length === 0;
+              return html`<button key=${p.id} type="button" aria-pressed=${on} class=${'tile' + (on ? ' tile-on' : '')} onClick=${function () { act({ type: 'pickStartPack', id: p.id }); }}>
+                <span class="tile-l"><span class="tile-name">${p.name}</span>
+                ${bad ? html`<span class="caption" style=${st('color: var(--danger)')}>Weights need correcting</span>`
+                  : p.life == null ? html`<span class="caption" style=${st('color: var(--danger)')}>No shelf life in the hub</span>`
+                  : none ? html`<span class="caption" style=${st('font-weight: 600')}>No open batch</span>`
+                  : html`<span class="caption muted">${clsName[p.cls]}</span>`}</span></button>`;
+            })}
+            ${pp.pages > 1 ? html`<button type="button" class="tile tile-more" onClick=${function () { act({ type: 'listPage', page: (pp.page + 1) % pp.pages }); }}>
+              <span class="tile-l" style=${st('justify-content: center')}><span class="tile-name">${pp.page + 1 < pp.pages ? 'Next page' : 'First page'}</span><span class="caption muted">Page ${pp.page + 1} of ${pp.pages}</span></span>${Icon('arrow-right')}</button>` : null}
+          </div>`;
+      }
+      // step 2: the batches of that species, or the batches that product can come from
+      var about = by === 'species' ? (S.cls ? clsName[S.cls] : '') : (pack ? clsName[pack.cls] : '');
+      var from = by === 'species' ? all.filter(function (e) { return e.cls === S.cls; }) : pack ? L.batchesFor(all, pack, db.allPacks) : [];
+      if (!about) {
+        right = html`${head('2. Choose the batch, then its sub-batch', '')}
+          <div style=${st(CARD)}><span class="body">${by === 'species' ? 'Tap a species on the left first.' : 'Tap a product on the left first.'}</span>
+          <span class="body muted">${by === 'species' ? 'Its open batches then show here.' : 'The batches it can come from then show here. The run opens with that product already chosen.'}</span></div>`;
+      } else if (!from.length) {
+        right = html`${head('2. No open batch', about)}
+          ${pack.beef || pack.cls === 'BEE' ? html`<div style=${st(CARD)}><span class="heading-sm">This product needs a batch</span>
+              <span class="body">${pack.name} contains beef, so it cannot be labelled with "No batch". Open a batch for it in the hub first.</span></div>`
+            : S.none ? codeCard(S.none)
+            : html`<div style=${st(CARD)}><span class="body">No open batch in the hub offers ${pack.name}.</span>
+              <span class="body">You can label it with a code the station makes for today: <b>${R.noBatchCode(pack.cls, now)}</b>.</span>
+              ${Btn('Use No batch', { onClick: function () { act({ type: 'pickNone', cls: pack.cls }); } })}</div>`}`;
+      } else {
+        var live = from.filter(function (e) { return e.live; }), old = from.filter(function (e) { return !e.live; });
+        var side = S.side || (live.length ? 'live' : 'older');
+        var ps = paged(rowsOf(L.sorted(side === 'live' ? live : old, side === 'live' ? 'last' : 'new')), 5, S.sidePage, isChosenRow);
+        right = html`${head('2. Choose the batch, then its sub-batch', '')}
+          <div style=${st('flex: none; display: flex; gap: var(--space-1)')}>
+            ${listTab(side === 'live', 'In production (' + live.length + ')', function () { act({ type: 'side', side: 'live' }); }, !live.length)}
+            ${listTab(side === 'older', 'Older (' + old.length + ')', function () { act({ type: 'side', side: 'older' }); }, !old.length)}
           </div>
-          ${right}
-        </div>
+          <div style=${st('display: flex; flex-direction: column; gap: 6px')}>${ps.items.map(function (r) { return row(r, true); })}</div>
+          <div style=${st('flex-grow: 1')}></div>
+          ${ps.pages > 1 ? pager(ps, '', 'sidePage') : html`<span class="caption muted">${by === 'species' ? 'Open ' + about + ' batches.' : 'Only batches this product can come from are shown.'}</span>`}`;
+      }
+    }
+    if (S.searching) right = html`<${Keys} q=${S.q} digits=${true} onQ=${function (q) { act({ type: 'startQ', q: q }); }} onDone=${function () { act({ type: 'startSearchClose' }); }} />`;
+
+    // ---- the bar at the foot: what has been chosen
+    var ready = !!(sel || S.none);
+    var batchCell = S.none ? 'No batch · ' + clsName[S.none] : sel ? (sel.made ? 'No batch' : sel.master || 'Not under a batch') + ' · ' + sel.clsName : 'Not chosen yet';
+    var prodCell = by === 'product' ? (S.packId ? db.packs[S.packId].name : 'Not chosen yet') : 'Chosen on the next screen';
+    var why = by === 'species' && !S.cls ? 'Choose a species first' : by === 'product' && !S.packId ? 'Choose a product first' : isNone ? 'Choose what you are labelling first' : 'Choose a batch first';
+    var sorts = by === 'product' ? SORT_PRODUCT : SORT_BATCH, sortNow = by === 'product' ? S.sorts.product : S.sorts[S.list];
+    var sortLabel = (sorts.filter(function (o) { return o.id === sortNow; })[0] || {}).label;
+    var byBtn = function (id, label) {
+      return html`<button type="button" role="tab" aria-selected=${by === id} class=${'gtab' + (by === id ? ' gtab-on' : '')} style=${st('flex: none; padding: 0 var(--space-5); font-size: 16px')} onClick=${function () { act({ type: 'startBy', by: id }); }}>${label}</button>`;
+    };
+
+    return html`<${React.Fragment}>
+      <div style=${st('flex: none; display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-5); background: var(--surface); border-bottom: 1px solid var(--line); min-height: 80px; box-sizing: border-box')}>
+        <span style=${st('font: 600 22px/28px var(--font-ui)')} class="nowrap">Start a run</span>
+        <span class="body muted nowrap" style=${st('margin-left: var(--space-4)')}>Start labelling by</span>
+        <div role="tablist" aria-label="Start labelling by" style=${st('display: flex; gap: var(--space-1)')}>${byBtn('batch', 'Batch')}${byBtn('species', 'Species')}${byBtn('product', 'Product')}</div>
+        <div style=${st('flex-grow: 1')}></div>
+        ${by === 'species' ? null : html`<div style=${st('flex: 0 0 300px; display: flex')}><button type="button" class=${'sfield' + (S.searching ? ' sfield-on' : '')} aria-label=${by === 'product' ? 'Search products' : 'Search batches'}
+            onClick=${function () { if (!S.searching) act({ type: 'startSearch' }); }}>${Icon('search')}<span class="sfield-t">${S.searching ? (S.q || 'Type to search') : by === 'product' ? 'Search products' : 'Search batches'}</span></button></div>`}
+        ${by === 'species' || isNone || S.searching ? null : html`<div style=${st('position: relative; flex: none')}>
+          <button type="button" class="sortbtn" aria-haspopup="menu" aria-expanded=${S.sortOpen} onClick=${function () { act({ type: 'startSortOpen' }); }}><span>Sort: ${sortLabel}</span>${Icon('chevron-down')}</button>
+          ${S.sortOpen ? html`<div class="menu" role="menu" aria-label="Sort the list">${sorts.map(function (o) {
+            return html`<button key=${o.id} type="button" role="menuitem" class=${'menu-opt' + (sortNow === o.id ? ' menu-on' : '')} onClick=${function () { act({ type: 'startSort', sort: o.id }); }}><span>${o.label}</span>${sortNow === o.id ? Icon('check') : null}</button>`;
+          })}</div>` : null}</div>`}
+      </div>
+      <div style=${st('flex-grow: 1; min-height: 0; display: flex; gap: var(--space-4); padding: var(--space-3) var(--space-4)')}>
+        <div style=${st('flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)')}>${left}</div>
+        <div style=${st('flex: 0 0 ' + (wide ? 600 : 420) + 'px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)')}>${right}</div>
       </div>
       <div style=${st('height: 72px; flex: none; display: flex; align-items: center; gap: var(--space-6); padding: 0 var(--space-5); background: var(--surface); border-top: 1px solid var(--line)')}>
-        <div class="cell"><span class="caption muted">Batch</span><span class="section-title nowrap">${sel ? (sel.master ? sel.master + ' · ' + sel.clsName : 'Not under a batch · ' + sel.clsName) : 'Not chosen yet'}</span></div>
-        <div class="cell"><span class="caption muted">Sub-batch</span><span class="section-title nowrap">${sel ? sel.code : 'Not chosen yet'}</span></div>
-        <div class="cell"><span class="caption muted">Product</span><span class="section-title nowrap">Chosen on the next screen</span></div>
-        <div style=${st('flex-grow: 1')}></div>
-        ${Btn('Start labelling', { variant: 'primary', icon: 'play', disabled: !sel, reason: 'Choose a batch first', onClick: function () { act({ type: 'start' }); } })}
+        <div class="cell" style=${st('flex: none')}><span class="caption muted">Batch</span><span class="section-title nowrap">${batchCell}</span></div>
+        <div class="cell" style=${st('flex: none')}><span class="caption muted">Sub-batch</span><span class="section-title nowrap">${S.none ? R.noBatchCode(S.none, now) : sel ? sel.code : 'Not chosen yet'}</span></div>
+        <div class="cell" style=${st('flex: 1 1 auto')}><span class="caption muted">Product</span><span class="section-title ell">${prodCell}</span></div>
+        ${Btn('Start labelling', { variant: 'primary', icon: 'play', disabled: !ready, reason: why, onClick: function () { act({ type: 'start', at: Date.now() }); } })}
       </div>
     <//>`;
   }
@@ -245,6 +400,7 @@
     db.allPacks.forEach(function (p) { if (R.isFresh(p)) twin[p.product] = true; });
     // a pack that cannot be labelled on this setting, and why
     function off(p) {
+      if (R.needsBatch(p, sub)) return 'Beef needs a batch';
       if ((p.st || 'FR') === run.storage) return null;
       if (run.storage === 'CH') return twin[p.product] ? 'Frozen pack' : 'No fresh pack';
       return 'Fresh pack';
@@ -282,7 +438,9 @@
     // what can be labelled comes first; greyed-out products follow
     list = list.slice().sort(function (a, b) { return (off(a) ? 1 : 0) - (off(b) ? 1 : 0) || order(a, b); });
     var pages = list.length > 8 ? Math.ceil(list.length / 7) : 1;
-    var page = Math.min(run.page, pages - 1);
+    // a run started by product opens on the page that shows that product
+    var page = run.page == null ? Math.max(0, Math.floor(list.findIndex(function (p) { return p.id === run.packId; }) / 7)) : run.page;
+    page = Math.min(page, pages - 1);
     var items = pages > 1 ? list.slice(page * 7, page * 7 + 7) : list;
     return { sub: sub, all: all, groups: groups, showTabs: showTabs, tab: tab, list: list, items: items, pages: pages, page: page,
       empty: empty, count: count, grams: grams, off: off, fresh: offer.fresh,
@@ -409,20 +567,21 @@
   }
 
   function Keys(props) {
-    var q = props.q, act = props.act;
-    var key = function (ch) { return html`<button key=${ch} type="button" class="key" onClick=${function () { act({ type: 'q', q: q + ch }); }}>${ch.toUpperCase()}</button>`; };
+    var q = props.q, onQ = props.onQ;
+    var key = function (ch) { return html`<button key=${ch} type="button" class="key" onClick=${function () { onQ(q + ch); }}>${ch.toUpperCase()}</button>`; };
     return html`<div style=${st('flex-grow: 1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-3); display: flex; flex-direction: column; justify-content: center; gap: var(--space-2)')}>
+      ${props.digits ? html`<div class="krow">${'1234567890'.split('').map(key)}</div>` : null}
       <div class="krow">${'qwertyuiop'.split('').map(key)}</div>
-      <div class="krow">${'asdfghjkl'.split('').map(key)}<button type="button" class="key key-word" onClick=${function () { act({ type: 'q', q: q.slice(0, -1) }); }}>Delete</button></div>
-      <div class="krow">${'zxcvbnm'.split('').map(key)}<button type="button" class="key key-word" onClick=${function () { act({ type: 'q', q: q + ' ' }); }}>Space</button>
-        <button type="button" class="key key-done" onClick=${function () { act({ type: 'searchClose' }); }}>Done</button></div>
+      <div class="krow">${'asdfghjkl'.split('').map(key)}<button type="button" class=${'key key-word' + (props.digits ? ' key-wide' : '')} onClick=${function () { onQ(q.slice(0, -1)); }}>Delete</button></div>
+      <div class="krow">${'zxcvbnm'.split('').map(key)}<button type="button" class=${'key key-word' + (props.digits ? ' key-wide' : '')} onClick=${function () { onQ(q + ' '); }}>Space</button>
+        <button type="button" class="key key-done" onClick=${props.onDone}>Done</button></div>
     </div>`;
   }
 
   function RunScreen(props) {
     var s = props.s, db = props.db, act = props.act, run = s.run;
     var m = runModel(db, s), sub = m.sub;
-    var detail = m.note || [sub.type === 'Manual' ? 'Hand-made' : sub.farm, sub.breed, sub.killed ? 'killed ' + fmtDate(sub.killed, db.snapshot) : null].filter(Boolean).join(' · ');
+    var detail = m.note || (sub.made ? 'Code made by the station. No farm, breed or kill date.' : '') || [sub.type === 'Manual' ? 'Hand-made' : sub.farm, sub.breed, sub.killed ? 'killed ' + fmtDate(sub.killed, db.snapshot) : null].filter(Boolean).join(' · ');
     var hint = run.mode === 'auto' ? 'Tap once. Every steady pack prints as that product.' : 'Put a pack on, then tap its product to print.';
     var modeBtn = function (mode, label) {
       return html`<button type="button" aria-pressed=${run.mode === mode} class=${'gtab' + (run.mode === mode ? ' gtab-on' : '')} style=${st('flex: none; height: 48px; padding: 0 var(--space-4)')}
@@ -460,26 +619,14 @@
       </button>`;
     }
 
-    // A long product name must still fit its button: step the name's type down until it does.
-    React.useLayoutEffect(function () {
-      var sizes = [[20, 24], [17, 20], [15, 18], [13, 16]];
-      Array.prototype.forEach.call(document.querySelectorAll('.tile'), function (tile) {
-        var name = tile.querySelector('.tile-name'), left = tile.querySelector('.tile-l');
-        if (!name || !left) return;
-        for (var i = 0; i < sizes.length; i++) {
-          name.style.fontSize = i ? sizes[i][0] + 'px' : '';
-          name.style.lineHeight = i ? sizes[i][1] + 'px' : '';
-          if (left.scrollHeight <= left.clientHeight + 1 && tile.scrollHeight <= tile.clientHeight + 1) break;
-        }
-      });
-    });
+    useTileFit();
 
     var last = run.labels.slice(0, 3).map(function (l) { return R.kg(l.net) + ' kg at ' + fmtTime(l.at); }).join(' · ') || 'None yet';
 
     return html`<${React.Fragment}>
       <div style=${st('flex: none; display: flex; align-items: center; gap: var(--space-5); padding: var(--space-3) var(--space-5); background: var(--surface); border-bottom: 1px solid var(--line)')}>
         <div class="cell" style=${st('flex: none')}>
-          <span class="caption muted nowrap">${sub.master ? 'Sub-batch of ' + sub.master : (sub.type === 'Manual' ? 'Hand-made batch · ' : 'Batch · ') + sub.clsName}</span>
+          <span class="caption muted nowrap">${sub.master ? 'Sub-batch of ' + sub.master : (sub.made ? 'No batch · ' : sub.type === 'Manual' ? 'Hand-made batch · ' : 'Batch · ') + sub.clsName}</span>
           <span class="section-title nowrap">${sub.code}</span>
         </div>
         <span class="body muted det2" style=${st('flex: 0 1 auto')}>${detail}</span>
@@ -518,7 +665,7 @@
         <div style=${st('flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4)')}>
           <${WeightCard} s=${s} db=${db} act=${act} />
           <${Limits} s=${s} db=${db} />
-          ${run.searching ? html`<${Keys} q=${run.q} act=${act} />` : html`<${BoxCard} s=${s} act=${act} />`}
+          ${run.searching ? html`<${Keys} q=${run.q} onQ=${function (q) { act({ type: 'q', q: q }); }} onDone=${function () { act({ type: 'searchClose' }); }} />` : html`<${BoxCard} s=${s} act=${act} />`}
         </div>
       </div>
       <div style=${st('height: 64px; flex: none; display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-5); background: var(--surface); border-top: 1px solid var(--line)')}>
@@ -550,7 +697,7 @@
       ${s.ending ? html`<div class="overlay" role="dialog" aria-modal="true" aria-label="End this run"><div class="dialog">
         <span style=${st('font: 600 22px/28px var(--font-ui)')}>End this run?</span>
         <span class="body">${sub.code}: ${plural(run.n, 'pack', 'packs')} · ${kgTotal(run.grams)} · ${plural(run.order.length, 'product', 'products')} labelled in this run.</span>
-        <span class="body muted">Ending the run takes you back to the batch list. Changing batch also ends the run.</span>
+        <span class="body muted">Ending the run takes you back to Start a run. Changing batch also ends the run.</span>
         <div class="row" style=${st('justify-content: flex-end; gap: var(--space-3)')}>
           ${Btn('Keep labelling', { onClick: function () { act({ type: 'endCancel' }); } })}
           ${Btn('End run', { variant: 'primary', onClick: function () { act({ type: 'endConfirm' }); } })}
@@ -634,8 +781,8 @@
             })}</tbody></table>`}
         </div>
         <span class="small" style=${st('display: block; margin-top: 8px')}><b>Pretend for now:</b> the roll is set with the "Roll loaded" buttons, because there is no real printer to detect it. Label formats 8, 9 and 10 are three designs on one size of label, so every product here prints on the main roll. "A different size" stands in for any other roll, to show what happens when the wrong one is in. A product with no format in the hub is treated as format 8.
-          So that Fresh can be tried, Beef Ribeye Steak 190g, Beef Mince 400g and Pork Chipolata Sausages 400g have a made-up fresh pack here with a 7-day shelf life. The Christmas birds' fresh packs are switched off in the hub and switched on in this copy; they have no shelf life in the hub, so they are refused. Nothing is changed in the hub.</span>
-        <span class="small" style=${st('display: block; margin-top: 8px')}>Not built yet: starting by species or product, older batches, "No batch", boxes and pallets, find a label, sign in, picking the size by weight, bulk trim.</span>
+          So that Fresh can be tried, Beef Ribeye Steak 190g, Beef Mince 400g and Pork Chipolata Sausages 400g have a made-up fresh pack here with a 7-day shelf life. The Christmas birds' fresh packs are switched off in the hub and switched on in this copy; they have no shelf life in the hub, so they are refused. "No batch" leaves out 13 packs from other groups that contain beef; that list was made from their names, because most have no ingredients in the hub. Nothing is changed in the hub.</span>
+        <span class="small" style=${st('display: block; margin-top: 8px')}>Not built yet: marking a batch "in production" by hand, boxes and pallets, find a label, sign in, picking the size by weight, bulk trim.</span>
       </div>
     </div>`;
   }
@@ -655,8 +802,10 @@
     try {
       var s = saved || JSON.parse(window.localStorage.getItem(STORE_KEY) || 'null');
       if (!s || typeof s !== 'object' || !s.printer || !s.box) return M.init();
-      if (s.subId && !db.subs[s.subId]) return M.init();
-      if (s.run && (!db.subs[s.run.subId] || s.run.order.some(function (id) { return !db.packs[id]; }))) return M.init();
+      s.made = s.made || {}; s.started = s.started || {};
+      if (!s.start || !s.start.sorts || (s.start.packId && !db.packs[s.start.packId])) s.start = M.initStart();
+      if (s.subId && !M.subOf(db, s, s.subId)) return M.init();
+      if (s.run && (!M.subOf(db, s, s.run.subId) || s.run.order.some(function (id) { return !db.packs[id]; }))) return M.init();
       if (s.screen === 'run' && !s.run) return M.init();
       if (s.run && !s.run.storage) s.run.storage = 'FR';
       if (R.ROLLS.indexOf(s.roll) < 0) s.roll = R.DEFAULT_ROLL;
@@ -666,16 +815,18 @@
   }
 
   function App(props) {
-    var db = props.db;
-    var state = React.useState(function () { return load(db, props.saved); });
+    var hub = props.db;
+    var state = React.useState(function () { return load(hub, props.saved); });
     var s = state[0], setS = state[1];
+    // the hub's batches plus any "No batch" ones made here, for drawing
+    var db = React.useMemo(function () { return Object.assign({}, hub, { subs: Object.assign({}, hub.subs, s.made) }); }, [hub, s.made]);
     var soundState = React.useState(true);
     var ref = React.useRef(s); ref.current = s;
     var act = React.useCallback(function (a) {
-      var before = ref.current, after = M.step(db, before, a);
+      var before = ref.current, after = M.step(hub, before, a);
       if (soundState[0] && after.weigh && (after.weigh.kind === 'refused' || after.weigh.kind === 'roll') && after.weigh !== before.weigh) buzz();
       ref.current = after; setS(after);
-    }, [db, soundState[0]]);
+    }, [hub, soundState[0]]);
 
     React.useEffect(function () {
       try { window.localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) { /* works without it */ }
@@ -688,11 +839,13 @@
     React.useEffect(function () {
       function onKey(e) {
         var cur = ref.current;
-        if (!cur.run || !cur.run.searching || e.ctrlKey || e.metaKey || e.altKey) return;
+        var at = cur.screen === 'run' ? cur.run : cur.start, inRun = cur.screen === 'run';
+        if (!at || !at.searching || e.ctrlKey || e.metaKey || e.altKey) return;
         if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-        if (e.key === 'Escape') act({ type: 'searchClose' });
-        else if (e.key === 'Backspace') { e.preventDefault(); act({ type: 'q', q: cur.run.q.slice(0, -1) }); }
-        else if (/^[a-z0-9 ]$/i.test(e.key)) { e.preventDefault(); act({ type: 'q', q: cur.run.q + e.key.toLowerCase() }); }
+        var type = function (q) { e.preventDefault(); act({ type: inRun ? 'q' : 'startQ', q: q }); };
+        if (e.key === 'Escape') act({ type: inRun ? 'searchClose' : 'startSearchClose' });
+        else if (e.key === 'Backspace') type(at.q.slice(0, -1));
+        else if (/^[a-z0-9 ]$/i.test(e.key)) type(at.q + e.key.toLowerCase());
       }
       window.addEventListener('keydown', onKey);
       return function () { window.removeEventListener('keydown', onKey); };

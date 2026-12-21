@@ -103,3 +103,33 @@ Ben answered that the hub's formats 8, 9 and 10 are three designs all on the sam
 
 **Still not known.**
 1. The label sizes in mm, and whether the station can read the loaded roll's length back from the printer. [Check with WOMAG]
+
+## 21 Dec 2026: slice 2, the other ways to start a run
+
+Intent note approved by Ben the same day. Screens 1a to 1e.
+
+**What was built.**
+1. **Older batches:** the 49 open batches not in production, newest first, in pages. Starting one moves it to "In production".
+2. **Species:** pick a species, then one of its batches. Batches in production show first, older ones one tap away.
+3. **Product:** pick a product (most used first, or A to Z), then a batch it can come from. The run opens with that product chosen.
+4. **No batch:** pick what is being labelled and the station makes the code from the class and the date (POR-211226). The same code is used all day.
+5. **Search** on batches and on products, with the large letter keys and a row of numbers. **Sort** by last labelled or newest.
+6. Packs containing beef are greyed out on a "No batch" run ("Beef needs a batch"). A product with no open batch says so and offers "No batch", unless it contains beef.
+
+**How it was checked.**
+1. 100 logic checks pass (35 rules, 49 run logic, 16 lists), 29 of them new.
+2. Driven in a browser with no errors: every way of starting, search by number, farm and product, starting an older batch, Venison Mince and Venison Burgers printed with "No batch", Beef Burgers and Beef Rendang refused, reload in the middle of a "No batch" run, and state saved by the earlier version.
+3. Layout checked on every page of every list, each species, all 18 product pages and all 12 "No batch" groups: nothing overlaps, overflows or is cut off. The labelling screen's checks were run again and still pass. The page opens in the real viewer with no errors.
+
+**Differences from the intent note and drawings, and why.**
+1. 13 packs containing beef are left out of "No batch", not 12: Chilli Con Carne was added. [Assumed]
+2. Search on batches covers both lists at once and marks each result "In production" or "Older", so staff need not know which list a batch is on. [Suggested]
+3. The search keys have a row of numbers, because batch numbers need them. [Suggested]
+4. The batches beside a species or product are in two lists, "In production" and "Older", with a count on each. The drawing had one list and an "Older batches" button. [Suggested]
+5. A "No batch" code is listed only on its own day, so yesterday's code cannot be used by mistake. A code that was never printed is dropped. [Suggested]
+6. The heading "No batch chosen yet" now reads "Choose a batch", because it could be mistaken for the "No batch" button. [Suggested]
+
+**Not covered.**
+1. A "No batch" run left open past midnight keeps the code of the day it was started.
+2. Marking a batch "in production" by hand: the hub has no such tick yet.
+3. The origin wording a "No batch" label must carry for pork, lamb and poultry. [Rule; Check]
