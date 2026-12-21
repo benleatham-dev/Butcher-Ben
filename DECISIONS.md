@@ -226,3 +226,4 @@
 - Pork Tenderloins: "1 x 800g pack" / "(Serves 4–5)". Portions stay at 4, the same as the other "Serves 4–5" joints.
 - Mince and diced line 2 now says "total", e.g. "1.29kg total (Serves 10)" (Ben, 21 Dec).
 - Chicken Wings: "5 x 420g packs" / "(Serves 5–6)". Portions stay at 6.
+- Lamb Chops: "2 x 300g packs" / "(2–3 chops per pack)".
