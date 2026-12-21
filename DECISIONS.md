@@ -273,3 +273,4 @@
 - **Still in place:** marketing consent, nothing to people who have ordered, and the 14-day limit on repeat unfinished box emails.
 - **Undo:** turn Smart Sending back on for those four emails in Klaviyo.
 - **Known:** our own visitor tracker catches the checkout start for only some orders (29 of 74 since 6 Dec). Klaviyo's own "Checkout Started" is still being recorded, so the emails do not depend on it.
+- **Same evening, later (Ben):** the second unfinished box email ("BOX-BUILT 2 - 24 hr", "Good things come to those who check out") is off, because two reminders for building a box felt too pushy. It is set to draft in Klaviyo, not deleted; set it to live to bring it back. The 1 hour email stays on.
