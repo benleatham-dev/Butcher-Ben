@@ -265,3 +265,11 @@
 - Compare later: the share of people on Review who tap Checkout (21% before this change).
 - Pictures: mockups/review-date-*.png. Undo: revert theme PR 168.
 - Same day, later (theme PR 169): Ben shortened the line to "First free delivery date selected. Tap to change." If the date carries a charge it says "First available date selected" instead. Highlands and Isle of Wight customers still see their £6 surcharge at checkout.
+
+## 21 Dec 2026: Smart Sending off on the unfinished box and abandoned checkout emails (Klaviyo)
+
+- **Why:** Smart Sending skips an email if the person had another one from us recently. The welcome email goes out as soon as someone gives their email in the box builder, so the reminder an hour after building a box was skipped. Of 53 people who built a box between 18 and 21 Dec, 39 were held back this way and 3 got the email.
+- **Changed (Ben's OK, 21 Dec):** Smart Sending turned off on four live emails. Flow S5V5WS: "BOX-BUILT 1 - 1 hr" and "BOX-BUILT 2 - 24 hr". Flow Whhzq5: "1 - 30 min" and "2 - 48 hr - Founder email". Nothing else changed.
+- **Still in place:** marketing consent, nothing to people who have ordered, and the 14-day limit on repeat unfinished box emails.
+- **Undo:** turn Smart Sending back on for those four emails in Klaviyo.
+- **Known:** our own visitor tracker catches the checkout start for only some orders (29 of 74 since 6 Dec). Klaviyo's own "Checkout Started" is still being recorded, so the emails do not depend on it.
