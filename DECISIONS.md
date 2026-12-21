@@ -222,4 +222,4 @@
 - Burgers (5): "10 x 115g burgers" / "(2 per pack)".
 - Unsmoked Back Bacon: "4 packs of 8–10 rashers" / "220g per pack". Smoked Back and both streaky bacons are waiting on rasher counts.
 - Gammon steaks: "4 x 240g gammon steaks" / "(Packed individually)". Gammon joints: "1 x 920g joint" / "(Serves 4–5)".
-- Lamb Neck: "1 x 920g pack" / "(Serves 4)".
+- Lamb Neck: "1 x 920g pack" / "(Serves 3)", portions 3 (Ben, 21 Dec: "maybe serves 3").
