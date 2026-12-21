@@ -56,4 +56,5 @@
 | 21 Dec 2026 | Ben asked for a working prototype. It is the agreed first build step (pretend scale); it starts once the screens it is built from are signed off | Ben: "can we make a working portotype" |
 | 21 Dec 2026 | **Sign-off:** screens 1a to 1e (Start a run) and 2, 3 and 5 (Labelling run, search, under weight) are signed off for the first prototype | Ben chose 1 of: these screens, everything drawn, or not yet. Not signed off: 4, 4b, 6, 7, 8, 9 |
 | 21 Dec 2026 | With that sign-off these suggestions go into the prototype as drawn: product groups from the first-pass list in SCALE-GROUPS.md; "Next page" on a group over eight products; large letter keys for search; under weight is a hard stop with no print-anyway button | Listed to Ben with the sign-off question; he signed off knowing them. Each can still be changed after he has used the prototype |
-
+| 21 Dec 2026 | **Approval:** the intent note for prototype slice 1 (choose a batch in production, label packs with a pretend scale, end the run). Built as a private page, on a copy of hub data taken 21 Dec 2026, with nothing written to the hub and nothing printed | Ben: "yes" to "Build it like this?" |
+| 21 Dec 2026 | Slice 1 built and checked. Waiting for Ben to try it and say "go on" before slice 2 (the other ways to start a run) | Build rule: stop after each slice and report. See CHANGELOG.md |

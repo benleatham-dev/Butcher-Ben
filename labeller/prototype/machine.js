@@ -1,0 +1,147 @@
+// What the labeller does when something happens: a batch is chosen, a pack goes on the scale,
+// a product is tapped, a label is taken. No screen code here, so it can be checked in Node
+// (tools/test-machine.js). app.js draws whatever state this returns.
+(function (root) {
+  'use strict';
+  var R = (typeof module !== 'undefined' && module.exports) ? require('./rules.js') : root.LabellerRules;
+
+  var PACKAGING_G = 10; // [Assumed] the hub holds no packaging weights yet, so every pack uses 10 g
+
+  function init() {
+    return {
+      screen: 'start',
+      listPage: 0,
+      openMaster: null,
+      subId: null,
+      run: null,
+      scale: null,   // the pack on the pretend scale: { gross, done }
+      weigh: null,   // what the weight card says about that pack
+      printer: { mouth: null, waiting: null },
+      autoTake: true,
+      boxOn: true,
+      box: { no: 1, n: 0, grams: 0 },
+      seq: 0,
+      log: [],       // every label "printed" in this prototype, newest first
+      refPackId: null, // the product the pretend scale's quick buttons aim at
+      ending: false,
+      lastRun: null
+    };
+  }
+
+  function set(s, patch) { var o = {}; var k; for (k in s) o[k] = s[k]; for (k in patch) o[k] = patch[k]; return o; }
+  function setRun(s, patch) { return set(s, { run: set(s.run, patch) }); }
+  function labelNo(n) { var t = String(n); while (t.length < 6) t = '0' + t; return 'S1-' + t; }
+
+  function newRun(subId) {
+    return { subId: subId, mode: 'auto', packId: null, tab: null, page: 0, sort: 'az', sortOpen: false,
+      searching: false, q: '', stats: {}, order: [], labels: [], n: 0, grams: 0 };
+  }
+
+  // Weigh the pack on the scale as product packId and, if the rules allow, print its label.
+  function evaluate(db, s, packId, at, force) {
+    if (R.printerSlot(s.printer) === 'blocked') {
+      return set(s, { weigh: { kind: 'blocked', packId: packId } });
+    }
+    var pack = db.packs[packId];
+    var st = s.run.stats[packId] || { n: 0, grams: 0 };
+    var d = R.decide(pack, s.scale.gross, PACKAGING_G, st);
+    if (d.result === 'refuse') return set(s, { weigh: { kind: 'refused', packId: packId, d: d, avg: st.n ? st.grams / st.n : null } });
+    if (d.result === 'over' && !force) return set(s, { weigh: { kind: 'over', packId: packId, d: d } });
+
+    var slot = R.printerSlot(s.printer);
+    var sub = db.subs[s.run.subId];
+    var label = { no: labelNo(s.seq + 1), packId: packId, name: pack.name, net: d.net, gross: d.gross,
+      packaging: PACKAGING_G, batch: sub.code, at: at, box: s.boxOn ? s.box.no : null };
+    var stats = set(s.run.stats, {});
+    stats[packId] = { n: st.n + 1, grams: st.grams + d.net };
+    var order = s.run.order.indexOf(packId) < 0 ? s.run.order.concat([packId]) : s.run.order;
+    var printer = slot === 'mouth' ? { mouth: label, waiting: null } : { mouth: s.printer.mouth, waiting: label };
+    if (s.autoTake) printer = { mouth: null, waiting: null };
+    var next = setRun(s, { stats: stats, order: order, labels: [label].concat(s.run.labels).slice(0, 50),
+      n: s.run.n + 1, grams: s.run.grams + d.net });
+    return set(next, {
+      seq: s.seq + 1,
+      log: [label].concat(s.log).slice(0, 500),
+      printer: printer,
+      box: s.boxOn ? { no: s.box.no, n: s.box.n + 1, grams: s.box.grams + d.net } : s.box,
+      scale: { gross: s.scale.gross, done: true },
+      weigh: { kind: d.result === 'printLight' ? 'light' : (d.result === 'over' ? 'overPrinted' : 'printed'),
+        packId: packId, d: d, labelNo: label.no, avg: stats[packId].grams / stats[packId].n }
+    });
+  }
+
+  function step(db, s, a) {
+    switch (a.type) {
+      case 'reset': return init();
+
+      // ---- start screen
+      case 'listPage': return set(s, { listPage: a.page });
+      case 'openMaster': {
+        var open = s.openMaster === a.code ? null : a.code;
+        var only = a.subIds && a.subIds.length === 1 ? a.subIds[0] : null;
+        return set(s, { openMaster: open, subId: only && open ? only : s.subId });
+      }
+      case 'selectSub': return set(s, { subId: a.id });
+      case 'start':
+        if (!s.subId) return s;
+        return set(s, { screen: 'run', run: newRun(s.subId), scale: null, weigh: null, refPackId: null, ending: false, lastRun: null });
+
+      // ---- run screen: controls
+      case 'mode': {
+        if (!s.run || s.run.mode === a.mode) return s;
+        var m = setRun(s, { mode: a.mode, packId: null });
+        return set(m, { weigh: m.scale && !m.scale.done ? { kind: 'steady' } : null });
+      }
+      case 'tab': return setRun(s, { tab: a.tab, page: 0, sortOpen: false });
+      case 'page': return setRun(s, { page: a.page });
+      case 'sortOpen': return setRun(s, { sortOpen: !s.run.sortOpen });
+      case 'sort': return setRun(s, { sort: a.sort, sortOpen: false, page: 0 });
+      case 'searchOpen': return setRun(s, { searching: true, q: '', sortOpen: false, page: 0 });
+      case 'searchClose': return setRun(s, { searching: false, q: '', page: 0 });
+      case 'q': return setRun(s, { q: a.q.slice(0, 30), page: 0 });
+      case 'boxOn': return set(s, { boxOn: a.on });
+
+      case 'pickPack': {
+        var p = setRun(s, { searching: false, q: '', sortOpen: false });
+        p = set(p, { refPackId: a.id });
+        if (p.run.mode === 'auto') p = setRun(p, { packId: a.id });
+        if (p.scale && !p.scale.done) return evaluate(db, p, a.id, a.at, false);
+        if (p.run.mode === 'manual') return set(p, { weigh: { kind: 'manualNoPack', packId: a.id } });
+        return p;
+      }
+
+      // ---- pretend scale and printer
+      case 'putOn': {
+        if (!s.run) return s;
+        var q = set(s, { scale: { gross: a.gross, done: false }, weigh: { kind: 'steady' } });
+        if (q.run.mode === 'auto' && q.run.packId) return evaluate(db, q, q.run.packId, a.at, false);
+        return q;
+      }
+      case 'takeOff': return set(s, { scale: null, weigh: null });
+      case 'confirmOver':
+        if (!s.weigh || s.weigh.kind !== 'over' || !s.scale || s.scale.done) return s;
+        return evaluate(db, s, s.weigh.packId, a.at, true);
+      case 'takeLabel': {
+        if (!s.printer.mouth) return s;
+        var t = set(s, { printer: R.takeLabel(s.printer) });
+        if (t.weigh && t.weigh.kind === 'blocked' && t.scale && !t.scale.done) return evaluate(db, t, t.weigh.packId, a.at, false);
+        return t;
+      }
+      case 'autoTake': return set(s, { autoTake: a.on, printer: a.on ? { mouth: null, waiting: null } : s.printer });
+
+      // ---- ending a run
+      case 'endAsk': return set(s, { ending: true });
+      case 'endCancel': return set(s, { ending: false });
+      case 'endConfirm': {
+        var r = s.run;
+        return set(s, { screen: 'start', run: null, scale: null, weigh: null, ending: false, subId: null, openMaster: null, listPage: 0,
+          lastRun: r ? { subId: r.subId, n: r.n, grams: r.grams, products: r.order.length } : null });
+      }
+      default: return s;
+    }
+  }
+
+  var api = { init: init, step: step, PACKAGING_G: PACKAGING_G };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.LabellerMachine = api;
+})(typeof window !== 'undefined' ? window : this);

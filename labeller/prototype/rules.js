@@ -1,0 +1,103 @@
+// The weighing and printing rules of the labeller, with no screen code in them.
+// Used by app.js in the browser and by tools/test-rules.js in Node.
+// Every rule here comes from labeller/BRIEF.md, section 5 "Our rules" and section 6 "A labelling run".
+(function (root) {
+  'use strict';
+
+  var SCALE_STEP_G = 5; // [Assumed] 12 kg x 5 g platform, until the rating plate is seen
+  var SCALE_MIN_G = 100; // [Assumed] legal minimum load of a 5 g scale (20 steps)
+
+  function g(n) { return Math.round(n) + ' g'; }
+
+  // Decide what happens to one pack.
+  //   pack:  { target, min, max } in grams of meat
+  //   gross: grams on the scale, packaging included
+  //   packaging: grams taken off for the packaging
+  //   stats: { n, grams } for this product in this run so far (meat weight)
+  // Returns { result, net, ... } where result is one of:
+  //   'print'      print the label
+  //   'printLight' print the label; the pack is under its stated weight but the run average holds
+  //   'over'       over the maximum: warn, and print only after a tap
+  //   'refuse'     no label; reason says why
+  function decide(pack, gross, packaging, stats) {
+    var net = gross - packaging;
+    var out = { result: 'print', net: net, gross: gross, packaging: packaging };
+    if (pack.target == null || pack.min == null || pack.max == null) {
+      out.result = 'refuse'; out.reason = 'noWeights';
+      out.title = 'No label. This product has no weights set in the hub.';
+      out.body = 'Its stated weight, minimum and maximum must be filled in on the hub before it can be labelled.';
+      return out;
+    }
+    if (pack.max < pack.target || pack.min > pack.target) {
+      out.result = 'refuse'; out.reason = 'badWeights';
+      out.title = 'No label. This product\'s weights do not add up.';
+      out.body = 'The hub has a stated weight of ' + g(pack.target) + ', a minimum of ' + g(pack.min) + ' and a maximum of ' + g(pack.max) + '. They need correcting on the hub before it can be labelled.';
+      return out;
+    }
+    if (gross < SCALE_MIN_G) {
+      out.result = 'refuse'; out.reason = 'belowScaleMin';
+      out.title = 'No label. Too light for the scale.';
+      out.body = 'The scale cannot legally weigh anything under ' + g(SCALE_MIN_G) + '.';
+      return out;
+    }
+    if (net < pack.min) {
+      out.result = 'refuse'; out.reason = 'underMin';
+      out.title = 'No label. Under the minimum.';
+      out.body = 'This pack is ' + g(pack.min - net) + ' under the minimum of ' + g(pack.min) + '. Add meat and weigh it again, or put it aside.';
+      return out;
+    }
+    if (net < pack.target) {
+      var avgAfter = (stats.grams + net) / (stats.n + 1);
+      if (avgAfter < pack.target) {
+        out.result = 'refuse'; out.reason = 'averageLow';
+        out.title = 'No label. Under weight, and the run average is too low.';
+        out.body = 'This pack is ' + g(pack.target - net) + ' under ' + g(pack.target) + ', and the average would fall below ' + g(pack.target) + '. Add meat and weigh it again, or put it aside.';
+        return out;
+      }
+      out.result = 'printLight';
+      out.short = pack.target - net;
+      return out;
+    }
+    if (net > pack.max) {
+      out.result = 'over';
+      out.overBy = net - pack.max;
+      return out;
+    }
+    return out;
+  }
+
+  // Where a new label goes. printer = { mouth, waiting }, each a label or null.
+  // Returns 'mouth', 'waiting' or 'blocked' (a label is in the mouth and one is already waiting).
+  function printerSlot(printer) {
+    if (!printer.mouth) return 'mouth';
+    if (!printer.waiting) return 'waiting';
+    return 'blocked';
+  }
+
+  // Taking the label out of the printer's mouth lets the waiting one print.
+  function takeLabel(printer) {
+    return { mouth: printer.waiting || null, waiting: null };
+  }
+
+  // The pretend scale's quick buttons: a meat weight for each kind of pack, on the scale's steps.
+  function up(n) { return Math.ceil(n / SCALE_STEP_G) * SCALE_STEP_G; }
+  function down(n) { return Math.floor(n / SCALE_STEP_G) * SCALE_STEP_G; }
+  function sampleNet(pack, kind, rand) {
+    var r = rand == null ? Math.random() : rand;
+    if (kind === 'good') return Math.max(up(pack.target), Math.min(up(pack.target) + SCALE_STEP_G * Math.floor(r * 4), down(pack.max)));
+    if (kind === 'light') {
+      var w = down(pack.target - 1);
+      return w >= pack.min ? w : null; // null: no weight sits between the minimum and the stated weight
+    }
+    if (kind === 'under') return down(pack.min - 1);
+    if (kind === 'over') return up(pack.max + 1);
+    return null;
+  }
+
+  function kg(grams) { return (grams / 1000).toFixed(3); }
+
+  var api = { decide: decide, printerSlot: printerSlot, takeLabel: takeLabel, sampleNet: sampleNet, kg: kg, g: g,
+    SCALE_STEP_G: SCALE_STEP_G, SCALE_MIN_G: SCALE_MIN_G };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.LabellerRules = api;
+})(typeof window !== 'undefined' ? window : this);
