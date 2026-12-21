@@ -2,7 +2,7 @@
 
 Status: approved by Ben, 20 December 2026, including every [Suggested] point (section 11). Research in `RESEARCH.md`. Answers given on 20 December 2026.
 
-Sense check, 21 December 2026: open points are in `QUESTIONS.md`. This brief is unchanged until Ben answers them.
+Sense check, 21 December 2026: Ben's answers are written in below and dated. Points still open are in `QUESTIONS.md`.
 
 Tags: [Ben] Ben said so. [Rule] the law or the build process says so. [Code] read from the admin hub's code (`Butcher-Ben/admin-hub`, commit be69d7c). [Suggested] Claude's idea, not yet agreed. [Assumed] gap filled to keep going. [Check] to confirm with WOMAG or by looking.
 
@@ -10,15 +10,15 @@ Tags: [Ben] Ben said so. [Rule] the law or the build process says so. [Code] rea
 
 ## The brief on one screen
 
-1. **Purpose:** replace Centric on the WOMAG OCM-PRO with our own labeller, part of the admin hub, that labels packs, fills boxes and pallets, and puts packs away in the freezer. [Ben]
+1. **Purpose:** replace Centric on the WOMAG OCM-PRO with our own labeller that labels packs, fills boxes and pallets, and puts packs away in the freezer. It has two parts: a small program on the station PC (scale, printers, working offline) and pages in the admin hub. [Ben; two parts agreed 21 Dec 2026]
 2. **Why:** Centric is slow to print, hard to change labels in, confusing, unreliable, costly, fiddly to feed from the hub, and its API is too limited. [Ben]
 3. **Done when:** Ben signs off the checklist in section 9 at the station, and Centric is switched off. [Ben]
 4. **People:** two or three trained staff at the station, gloves on; anyone can do everything. [Ben]
-5. **Speed:** label out within about half a second of the weight settling, at least as fast as the old Avery. 500 to over 1,000 packs a day. [Ben; target Suggested]
+5. **Speed:** printing starts within 0.2 seconds of the steady weight, and the label is out at least as fast as the old Avery. 500 to over 1,000 packs a day. [Ben; target reworded 21 Dec 2026, because how long a label takes to come out depends on its length]
 6. **No prices on labels.** Weight only. Variable-weight and fixed-weight packs. [Ben]
 7. **Data:** the hub stays the master for products, batches, labels, boxes and pallets. The station keeps its own copy and keeps labelling when the internet (Starlink) drops. [Ben; Code]
 8. **First version:** labelling, boxes and pallets, finding and fixing labels, offline working, writing to the hub, and put-away scanning in the freezer (built last). As soon as possible. [Ben]
-9. **Before building:** WOMAG's written answer on keeping the station's trade approval, and how to read its scale and drive its printers. [Suggested]
+9. **Before the real scale and printers are connected:** answers from WOMAG (technical facts) and Trading Standards (the ruling) on keeping the station legal for trade. Everything else is built and tried first with a pretend scale and printer. [Ben, 21 Dec 2026]
 
 ---
 
@@ -80,6 +80,8 @@ How the labeller uses it [Suggested]:
 2. A product or batch appears on the station as soon as it's ready in the hub (e.g. active, with its label details complete).
 3. Every label, box and pallet is written straight into the hub's existing Labels, Warehouse Boxes and Pallets, so stock, Shopify adjustments and pack story pages keep working.
 4. The station keeps its own record of every label until the hub confirms it has it. [Ben: nothing lost if the internet drops]
+5. The station makes its own label numbers, in a format that can't clash with Centric's. Pack story links on packs already labelled keep working. [Ben, 21 Dec 2026]
+6. Screens say "Box" (the staff's word, and the hub's record is Warehouse Boxes); the agreed words list is updated to match. [Ben, 21 Dec 2026]
 
 ## 5. Rules
 
@@ -89,7 +91,7 @@ How the labeller uses it [Suggested]:
 
 **The law** [Rule]:
 
-- Name, net weight, dates, storage, business name and address, batch, and the oval health mark (UK + our approval number), because the cutting room is an approved establishment. [Ben confirmed approved]
+- Name, net weight, dates, storage, business name and address, batch, and the oval identification mark (UK + our approval number), because the cutting room is an approved establishment. [Ben confirmed approved]
 - Chilled packs: "Use by" = packing date + shelf life.
 - Frozen packs: "Frozen on" = packing date, because they're labelled fresh and blast-frozen the same day [Ben]; "Best before" = packing date + shelf life; "Do not refreeze once defrosted". [Wording Suggested]
 - Beef: reference code to the animal or batch; born, reared, slaughtered (with the abattoir's plant number) and cut in (with our approval number).
@@ -101,7 +103,8 @@ How the labeller uses it [Suggested]:
 
 **Our rules** [Suggested]:
 
-- Nothing prints below the scale's legal minimum or outside the pack's Min and Max weight: red screen, buzz, no label.
+- Nothing prints below the scale's legal minimum or below the pack's Min weight: red screen, buzz, no label.
+- Over the pack's Max weight: a warning, and a tap to confirm prints the label. An overweight pack is legal; it only gives meat away. [Ben, 21 Dec 2026]
 - Nothing prints without a batch.
 - Packaging weight: each pack has a packaging weight in grams, set in the hub. The station takes it off every weighing. Min, Max and the label use the meat weight. Gross, packaging and meat weights are all recorded. No label prints for a pack with no packaging weight set. [Ben, 21 Dec 2026]
   - Where packaging varies, the heaviest is used; packaging weights round up to the scale's step. [Rule; Suggested]
@@ -114,12 +117,13 @@ How the labeller uses it [Suggested]:
 **A labelling run** [Ben, unless marked]:
 
 1. Start either way round: batch first (then the products that can come from it) or product first (then the batches it can come from).
-   - "Can come from" = same species; manual batches show only their linked products. [Suggested]
+   - "Can come from" = same class (BEE, POR, SAU…), which is how the hub links products to batches; manual batches show only their linked products. [Suggested]
    - Products as large buttons, most-used first; batches newest first. [Suggested]
 2. Auto-print the moment the weight is steady.
    - Or tap to print: put a pack on, tap its product, the label prints. For mixed products from one batch. A switch on the run screen chooses which. [Ben, first message; missed from this brief until 20 Dec 2026]
 3. Weighing never waits for printing: the weight is locked when steady, the label is sent to the printer at once, and the pack can be lifted while it prints. Labels print in the order packs were weighed. [How: Suggested]
 4. The next label waits until the last one is taken from the printer's mouth.
+5. At most one label waits. If a third pack is put on while one label is waiting and one is in the printer's mouth, it isn't weighed and the screen says "Take the label". This stops labels queuing up and going on the wrong packs. [Ben, 21 Dec 2026]
 
 **Boxes and pallets** [Ben, unless marked]:
 
@@ -137,6 +141,7 @@ How the labeller uses it [Suggested]:
 5. Correct its product or batch, with a reason.
 6. Re-weigh it and print a new label.
    - For 5 and 6, the old label is voided and a new label with a new ID is printed and linked to it. [Suggested]
+   - The new label keeps the original packing, use-by, best-before and frozen-on dates. A correction never extends the shelf life. [Ben, 21 Dec 2026]
 
 **Put-away in the picking freezer** [Ben]:
 
@@ -182,7 +187,7 @@ How the labeller uses it [Suggested]:
 
 **First version** (all needed to switch Centric off) [Ben]:
 
-1. Labelling, both ways of starting, auto-print on steady weight.
+1. Labelling, both ways of starting; auto-print on steady weight, and tap-to-print.
 2. Boxes and pallets, with the Box button.
 3. Finding and fixing labels by scan.
 4. Working offline and catching up.
@@ -192,23 +197,25 @@ How the labeller uses it [Suggested]:
 - Built and signed off one page or tool at a time. [Rule: build process]
 - Timing: as soon as possible, no fixed date. [Ben]
 
-**Before anything is built** [Suggested]:
+**Before the real scale and printers are connected** [Ben, 21 Dec 2026]:
 
-1. WOMAG's written answer that our software, reading the approved weighing unit and never changing its weight, keeps the station legal for trade.
-2. How to read the Dini Argeo weighing unit (connection and message format) and drive both Honeywell printers (printer language, peel-and-present).
-3. Whether our software runs on the OCM-PRO's own PC or on a separate one.
+1. Packaging weight is being taken off on Centric (see section 3), so the labels are right before anyone is asked.
+2. WOMAG: the technical facts. The approval certificate, how to read the Dini Argeo weighing unit (connection and message format), how to drive both Honeywell printers (printer language, peel-and-present), and whether our program can run on the OCM-PRO's own PC.
+3. Trading Standards (North Yorkshire): the ruling that our software, reading the approved weighing unit and never changing its weight, keeps the station legal for trade; and whether the scale's step suits the fixed-weight packs.
+4. Everything else is built and tried first with a pretend scale and printer.
 
 **Testing** [Ben]:
 
 - Test on dummy packs, then switch over from Centric in one go.
+  - A test setting: labels made in it are marked Test, never count as stock and never change Shopify stock. [Ben, 21 Dec 2026]
   - Keep Centric installed, unused, for a few weeks after, as a way back. [Suggested]
 - Ben signs off at the station before the switch:
-  1. Labels out within half a second of the weight settling.
+  1. Printing starts within 0.2 seconds of the steady weight, and labels are out at least as fast as the old Avery.
   2. Every label design checked against the legal list.
   3. 200 dummy packs with no wrong labels (product, batch, weight, dates).
   4. Box and pallet counts match what's physically in them.
   5. Internet pulled mid-run: packing carries on, and every label reaches the hub after.
-  6. Every label shows correctly in the hub, in stock and on its pack story page.
+  6. Every label shows correctly in the hub and on its pack story page; test labels are marked Test and are not in stock.
 
 ## 10. Still needed (facts and photos, not decisions)
 
@@ -223,7 +230,7 @@ How the labeller uses it [Suggested]:
 
 Every point marked [Suggested] above. The main ones:
 
-1. Target: label out within half a second of the weight settling.
+1. Target: label out within half a second of the weight settling. (Reworded 21 Dec 2026; see the one-screen brief, point 5.)
 2. The station keeps its own copy of hub data and refreshes it by itself; no sending step.
 3. Labels, boxes and pallets written straight into the hub's existing records.
 4. Products and batches matched by species; products as large buttons, most-used first.

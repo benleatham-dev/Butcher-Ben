@@ -1,6 +1,18 @@
 # Open questions: labeller
 
-From the sense check of `BRIEF.md` on 21 December 2026. Nothing here has changed the brief yet; each point needs Ben's answer first.
+From the sense check of `BRIEF.md` on 21 December 2026.
+
+**Answered by Ben on 21 December 2026 and written into the brief:** A1, A3, A4, A5, A6, B1, B2, B3, B4, B7, B8, C1, C2, C3 (screens say "Box"), C4.
+
+**Still open:**
+
+1. A2: photo of the scale's rating plate, then Trading Standards on whether its step suits the fixed-weight packs.
+2. B5: put-away device, signal in the picking freezer, scanning the QR code on a phone. Asked when put-away is designed.
+3. B6: is there a scanner at the station that reads QR codes? Do staff cards exist?
+4. C5 and C6: noted, no change asked for.
+5. New, 21 Dec: Ben asked whether the scale can pick the size by weight (a 190 g ribeye or a 380 g sharing steak). Possible; first version or later is not decided.
+
+The tables below are the sense check as first written.
 
 Tags: [Code] read from the admin hub (commit be69d7c). [Rule] law or official guidance. [Suggested] Claude's idea. [Check] to confirm by looking or asking.
 

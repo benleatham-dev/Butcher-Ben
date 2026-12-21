@@ -1,6 +1,6 @@
 # Plan: Butcher Ben labeller
 
-Status: draft for Ben, 20 December 2026. Built only from the approved brief (`BRIEF.md`).
+Status: draft for Ben, 20 December 2026; updated 21 December 2026 after the sense check (packaging weight, holding the average, test setting, station-made label numbers). Built only from the approved brief (`BRIEF.md`).
 
 Tags: [Ben] Ben said so. [Rule] the law, the build process or the design system says so. [Code] read from the admin hub. [Suggested] Claude's idea, waiting for Ben's yes. [Assumed] a gap, to check.
 
@@ -12,7 +12,7 @@ Station pages run on the OCM-PRO touchscreen, with gloves, in the design system'
 
 | # | Page or tool | What it's for | Template | Device |
 |---|---|---|---|---|
-| 1 | **Station copy** (tool) | Keeps products, batches, label designs and open boxes on the station; refreshes itself from the hub. No sending step. | none | Station |
+| 1 | **Station copy** (tool) | Keeps products (with packaging weights), batches, label designs and open boxes on the station; refreshes itself from the hub. No sending step. Makes its own label numbers. Has a test setting. | none | Station |
 | 2 | **Sign in** | Scan a staff card, or tap a name and type a PIN. [Ben] | BadgeSignIn, with a PIN added (see risk 5) | Station |
 | 3 | **Start a run** | Choose batch then product, or product then batch. [Ben] | T15 steps, station size [Suggested] | Station |
 | 4 | **Labelling run** | Live weight; prints on steady weight, or when a product is tapped. Both ways. [Ben] | Custom working screen: no template shows a live weight with auto-print [Rule] | Station |
@@ -36,8 +36,8 @@ Station pages run on the OCM-PRO touchscreen, with gloves, in the design system'
 
 - Uses the hub's existing records: packs (variants), batches, Labels, Warehouse Boxes, Pallets. [Code]
 - Adds [Suggested, to check against the hub code before building]:
-  - pack: which label design;
-  - label: who printed it, scale reading, Void and its reason, the label it replaced;
+  - pack: which label design; packaging weight in grams [Ben];
+  - label: who printed it, gross, packaging and meat weights, Test or real, Void and its reason, the label it replaced;
   - box: single-product case or put-away box.
 - Links: batch → label → box → pallet; label → pack (variant). Put-away: label moves from box to box.
 
