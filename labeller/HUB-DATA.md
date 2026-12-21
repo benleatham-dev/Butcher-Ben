@@ -43,6 +43,8 @@ Products → Variants (packs) → Unit Lines → Units → Boxes (subscription b
 20. **Which batches are in use.** 18 sub-batches have had labels packed since 15 Dec 2026; the rest of the 77 have not. The busiest in the last week: UnsmokedBackBacon (437 labels, last 15 Dec), NOBATCH (256, 18 to 21 Dec), PorkChipolatas (99), SmokedStreakyBacon (65), 0000771707 Pork from Gaythorne Hall (64), PorkBreakfastBurgers (62). CHI-26-0004-01 was last labelled 20 Dec. The three beef batches were last labelled 30 Nov (BEE-26-0001-01, BEE-26-0003-01) and 9 Dec (BEE-26-0002-01). (Read 21 Dec 2026.) [Live]
 21. **Hand-made batches are one per product, not one per day's make.** The 53 hand-made sub-batches are named after a product (LeekChiveSausages, PorkChipolatas, SmokedBackBacon and so on) and were all created on 9 Dec 2026. Every pack of that product gets the same code whatever day it was made. [Live]
 22. **"No batch" is already in the hub.** A sub-batch coded "NOBATCH" (created 18 Dec 2026) has 256 labels packed between 18 and 21 Dec. "BEE-NOBATCH" and "POR-NOBATCH" were made the same day and have no labels. [Live]
+23. **What has been labelled "NOBATCH".** Of the 256 labels: Unsmoked Streaky Bacon 255g 92, Unsmoked Bacon Lardons 250g 52, Prune, Bacon and Onion Stuffing 500g 23, Christmas turkeys and turkey cuts 32, gammon joints 15, cockerels and chickens 10, lamb 7, Cumberland Sausages 3, beef 3 (Beef Wing Rib Roast 2kg and 3kg, Beef Sous Vide Lean Roast 575g), and 19 with no pack recorded. (Read 21 Dec 2026.) [Live]
+24. **Class codes.** Species: BEE, POR, CHI, LAM, MUT, TUR, GOO, VEN, GAM, with DUC reserved. Made meat: SAU, BUR, CUR, PRE, RDY, PIE, FAT, STK, BOX. The "No batch" code uses these. [Live]
 
 ## 3. Things found that need Ben's eye [Check]
 
@@ -57,4 +59,6 @@ Products → Variants (packs) → Unit Lines → Units → Boxes (subscription b
 9. Two products are entered twice: "Beef Short Rib" and "Chicken Drumsticks". The second record of each holds a larger pack (Beef Short Rib 1.2kg, Chicken Drumsticks 480g) with no Item SKU and no weight, and no labels. So the hub has 208 product records but 206 product names. (Found 21 Dec 2026.)
 10. 256 packs were labelled "NOBATCH" in four days (18 to 21 Dec 2026). Which products and species were they, and can they be traced back to a kill or a make if one had to be recalled? A recall of a "NOBATCH" pack means recalling everything with that code. (Found 21 Dec 2026.)
 11. Hand-made batches carry one code per product for ever (fact 21). A problem with one day's sausages could not be told apart from any other day's. Should made products get a new batch per make day? (Found 21 Dec 2026.)
+12. Two fresh beef joints (Beef Wing Rib Roast 2kg on 20 Dec, 3kg on 21 Dec) were labelled "NOBATCH". Beef must carry a code that links it to its animals. Can these two be traced and relabelled? (Found 21 Dec 2026.)
+13. 19 "NOBATCH" labels have no pack recorded against them. (Found 21 Dec 2026.)
 

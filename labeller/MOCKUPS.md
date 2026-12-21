@@ -8,10 +8,11 @@ Status: drawn, not signed off. Nothing is built until Ben says yes to each scree
 
 | No. | Screen | What it shows | Plan page |
 |---|---|---|---|
-| 1a | Start a run: batches in production | "Start labelling by" Batch, Species or Product, as three buttons that work in Play. Two lists [Ben, 21 Dec 2026]: "In production" and "Older batches", as two buttons. "In production" shows the batches labelled or opened in the last 7 days [Suggested]. Sub-batches are grouped under their batch [Ben, 21 Dec 2026]: tap a batch, then one of its sub-batches. A "No batch" button [Ben, 21 Dec 2026]; what it does is not agreed. A search and a sort. The chosen sub-batch shows what has been labelled from it so far | 3 |
+| 1a | Start a run: batches in production | "Start labelling by" Batch, Species or Product, as three buttons that work in Play. Two lists [Ben, 21 Dec 2026]: "In production" and "Older batches", as two buttons. "In production" shows the batches labelled or opened in the last 7 days [Suggested]. Sub-batches are grouped under their batch [Ben, 21 Dec 2026]: tap a batch, then one of its sub-batches. A "No batch" button [Ben, 21 Dec 2026], shown on 1e. A search and a sort. The chosen sub-batch shows what has been labelled from it so far | 3 |
 | 1b | Start a run: by species | Tap a species (the hub's classes), then one of its open batches | 3 |
 | 1c | Start a run: by product | Tap a product, then the batch it comes from. The run opens with that product already chosen | 3 |
 | 1d | Start a run: older batches | The look-up list: every open batch that is not in production, newest first, in pages, with the same search. Start labelling an older batch and it moves back to "In production" [Suggested] | 3 |
+| 1e | Start a run: no batch | Tap "No batch", then the class. The station makes the code from the class and today's date (POR-211226) [Ben, 21 Dec 2026]. Beef is not offered. Works in Play from 1a | 3 |
 | 2 | Labelling run: automatic, label printed | Layout B. Search bar and Sort button, then products in tabs by group, "This run" first. Each product button shows the packs labelled from this batch and their weight. A group over eight products gets a "Next page" button. Tabs, Sort and the Print switch work in Play | 4 |
 | 3 | Searching for a product | Large letter keys in place of the box card; results from every group. The keys work in Play | 4 |
 | 4 | Size picked by weight | Ribeye tapped once; a 385 g steak prints as the 380 g sharing steak. One box is open at a time [Ben, 21 Dec 2026], so both sizes go in it and the card counts each size [Ben, 21 Dec 2026] | 4 (second slice) |
@@ -59,7 +60,7 @@ Taken from the live hub on 21 Dec 2026 [Live]:
 11. On the start screen, species and made products with no open batch are hidden.
 12. A batch is "in production" if it was labelled or opened in the last 7 days; every other open batch is in "Older batches". Starting a run on an older batch moves it back. (This replaces the "Not under a batch" group, which Ben turned down on 21 Dec 2026 in favour of two lists and a "No batch" button.)
 13. Agreed 21 Dec 2026: counts on the product buttons are per sub-batch, because the sub-batch is what the label carries [Ben, answered "A", read as the first choice].
-14. What "No batch" prints (question put to Ben 21 Dec 2026, not answered yet).
+14. Agreed 21 Dec 2026: "No batch" prints a code the station makes from the class and the date, and is not offered for beef [Ben]. Still to agree: the code's exact form (POR-211226 as drawn), and what a "No batch" label says about farm and origin.
 15. Agreed 21 Dec 2026: with one box open at a time, sizes picked by weight both go in the open box, and the loop ticket lists each size [Ben].
 16. A box is a single-product case until "Make this a put-away box" is tapped in the box panel.
 17. One pallet is open at a time too, the same as boxes. [Assumed]

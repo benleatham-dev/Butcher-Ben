@@ -105,7 +105,9 @@ How the labeller uses it [Suggested]:
 
 - Nothing prints below the scale's legal minimum or below the pack's Min weight: red screen, buzz, no label.
 - Over the pack's Max weight: a warning, and a tap to confirm prints the label. An overweight pack is legal; it only gives meat away. [Ben, 21 Dec 2026]
-- Nothing prints without a batch. [Check: Ben asked on 21 Dec 2026 for a "No batch" function. This line stands until what "No batch" prints is agreed.]
+- Nothing prints without a batch code. [Rule]
+  - "No batch" [Ben, 21 Dec 2026]: where the packer does not pick a batch, the station makes the code from the class and the day's date, for example POR-211226. One tap, no searching. It is not offered for beef, which must carry the batch that links it to its animals. [Ben; Rule]
+  - A "No batch" label carries no farm, breed or kill date. Pork, lamb, goat and poultry labels must still say where the animal was reared and slaughtered, so that wording needs a fixed answer for "No batch" packs. [Rule; Check]
 - Packaging weight: each pack has a packaging weight in grams, set in the hub. The station takes it off every weighing. Min, Max and the label use the meat weight. Gross, packaging and meat weights are all recorded. No label prints for a pack with no packaging weight set. [Ben, 21 Dec 2026]
   - Where packaging varies, the heaviest is used; packaging weights round up to the scale's step. [Rule; Suggested]
 - Fixed-weight packs: the station shows green, amber or red against the target and keeps the average-system records from every weighing.
