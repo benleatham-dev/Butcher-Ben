@@ -36,3 +36,4 @@
 | 21 Dec 2026 | A first pass of the groups for all 206 product names is in SCALE-GROUPS.md, for Ben to correct. Nothing in it is agreed [Suggested] | Offered with choice 1; names read from the live hub |
 | 21 Dec 2026 | A class with eight or fewer products shows no tabs [Suggested, waiting for yes] | All its buttons fit on one page: Venison 8, Burgers 6, Wild game 6, Turkey 4, Pies 2, Goose 1 |
 | 21 Dec 2026 | The last product tab is called "Offal and trim". It holds offal, bones, skin and carcasses, and bulk trim | Ben: "offal and trim for bulk trin", read as: name it "Offal and trim" so bulk trim has a home. Whether bulk trim is labelled as a product is still to confirm; the hub has no trim product today [Live] |
+| 21 Dec 2026 | Bulk trim is its own product per species, variable weight with a target weight: the label shows the actual weight, the screen shows the target | Ben chose 1 of three "but with a target weight". What the target does is still open |

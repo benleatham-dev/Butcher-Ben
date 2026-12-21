@@ -109,6 +109,9 @@ How the labeller uses it [Suggested]:
 - Packaging weight: each pack has a packaging weight in grams, set in the hub. The station takes it off every weighing. Min, Max and the label use the meat weight. Gross, packaging and meat weights are all recorded. No label prints for a pack with no packaging weight set. [Ben, 21 Dec 2026]
   - Where packaging varies, the heaviest is used; packaging weights round up to the scale's step. [Rule; Suggested]
 - Fixed-weight packs: the station shows green, amber or red against the target and keeps the average-system records from every weighing.
+- Bulk trim: its own product for each species, under the "Offal and trim" tab. Variable weight with a target: the label shows the bag's actual meat weight, and the screen shows the target the packer is aiming for. [Ben, 21 Dec 2026]
+  - What the target does (a guide only, or a band the bag must fall in) is still to agree. The hub has no trim product and no variable-weight pack today. [Live]
+  - A bag must be within what the scale can weigh, taken as 12 kg until the rating plate is seen. [Assumed]
 - Fixed-weight packs, holding the average: a pack under its stated weight prints only if the run's average stays at or above the stated weight. Otherwise red, no label, and the screen says the pack is under weight and the average is too low. [Ben, 21 Dec 2026]
   - A run here means one product from one batch on one day. [Suggested]
 
