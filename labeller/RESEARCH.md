@@ -244,3 +244,37 @@ How to make it fast [Suggested]:
 - Not yet confirmed: that our program can read the measured length back from the printer, and how many labels a calibration feeds. [Check with WOMAG, or try on the printer]
 - What this means: the station can know the roll by its length without staff tapping anything, as long as no two of our roll sizes share a length. If two do, staff would have to say which one is loaded.
 
+## Connecting the scale and printer (21 Dec 2026)
+
+### The scale
+
+- WOMAG lists the OCM-PRO's standard weighing unit as the **Dini Argeo DFWK Hygienx**, with alibi memory and Ethernet, and an 18 inch touchscreen. [Market: WOMAG product page] Not confirmed that ours is the same. [Check: plate photo]
+- Dini Argeo's own page: RS232 connections are standard; Ethernet (ETHD) and alibi memory (ALMEM-1, up to 120,000 weighings) are optional boards. It describes ALMEM-1 as "for approved weight transmission to PC/PLC". [Market: diniargeo.com]
+- From the DFW technical manual, version 5 (same family; the DFWK's own manual still to be checked) [Check]:
+  - Every message starts with the state: `ST` steady, `US` unsteady, `OL` overload, `UL` underload.
+  - Message settings: on request; 8 times a second; or automatically when steady.
+  - `REXT` reads the net weight and the packaging weight. `TMAN` sets a packaging weight. `ZERO` zeroes.
+  - `PID` stores the weighing in alibi memory and sends back the state, gross weight, packaging weight and a record number. It refuses to store an unsteady weight.
+  - On an approved scale only some of the settings that decide how quickly the weight settles can be chosen.
+
+### The printer
+
+- PM45: up to 350 mm a second at 203 dpi, 300 mm a second at 300 dpi. Peel unit with label-taken sensor is an accessory. [Honeywell datasheet] The sensor makes the printer wait for a label to be removed before it prints the next. [PM45 user guide]
+- Takes jobs straight over the network (port 9100 by default). Languages: Fingerprint, Direct Protocol, ZSim (Zebra's ZPL), DPL, IPL. [PM45 user guide]
+- Not found: whether our program can read "label taken" and the measured label length back from the printer. The command manual was not reachable. [Check on the printer]
+
+### Time from steady weight to print starting (worked out, not measured)
+
+- Hearing that the weight is steady at 8 messages a second: 0 to 0.125 s.
+- `PID` reply, about 52 characters: about 0.055 s at 9,600 baud, about 0.005 s at 115,200. Which speeds the DFWK allows: [Check]
+- Our program: aim for under 0.01 s. The printer's own start-up time: [Check]
+- The label then takes about 0.3 s per 100 mm to come out.
+
+### What Centric is used for today [Live, read 21 Dec 2026]
+
+- 7,421 labels: 7,402 "In stock", 19 "Used or despatched". So packs are almost never scanned out, and the hub's "In stock" count only goes up. Shopify takes sales off its own figure. [Code: inventoryAdjust.ts]
+- 5,158 labels are in a box. None is on a pallet. No operator name is recorded on any label.
+- Busiest day: 1,127 labels (2 Dec 2026).
+- The hub already takes each label, change and deletion from Centric through one feed, with version numbers, so repeats and late messages do no harm. [Code: centricFeed.ts, centricLabels.ts]
+
+Sources: [WOMAG OCM-PRO](https://www.womag.co.uk/products/womag-w-ocm-weigh-price-labeller), [Dini Argeo DFWK Hygienx](https://www.diniargeo.com/dini-product/dfwk-hygienx-new-multifunctional-weight-indicator-for-industrial-industries-with-high-hygiene-requirements), [DFW technical manual v5](https://www.vetek.com/Dynamics/Documents/543cef61-c61d-4fdb-b350-f7d6b7fdb100/Technical%20Manual%20DFW%20V5%20ENG.pdf), [PM45 datasheet](https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/ppr/es-mx/public/products/printers/industrial/pm45-pm45c/sps-ppr-pm45-pm45c-industrial-printer-datasheet-en.pdf), [PM45 user guide](https://www.posnet.com.pl/files/products_download/608/sps-ppr-pm45-65-en-ug.pdf)
