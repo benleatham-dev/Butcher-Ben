@@ -140,7 +140,7 @@ How the labeller uses it [Suggested]:
 
 1. One box is open at a time at a station; the next box starts when the open one is finished. [Ben, 21 Dec 2026] A Boxes button on the labelling screen shows the open box and the finished ones: see what's in a box, add or remove packs, reprint its loop ticket.
 2. The same for pallets: see, add or remove boxes, close a pallet. [Suggested]
-3. When sizes are picked by weight, both sizes go in the one open box, and the screen counts each size in it. [Suggested, 21 Dec 2026. This replaces "one box open per size", which cannot hold now that one box is open at a time.]
+3. When sizes are picked by weight, both sizes go in the one open box, and the screen counts each size in it. The loop ticket lists each size and its count, like a put-away box, and the sizes are split into their cases at put-away. [Ben, 21 Dec 2026. This replaces "one box open per size".]
 4. A box is a single-product case unless it is made a put-away box. A different product labelled into a single-product case gets a warning and needs a tap to confirm. [Suggested]
 5. A put-away box's loop ticket lists each product and its count, in the order of the picking freezer. [Suggested]
 
