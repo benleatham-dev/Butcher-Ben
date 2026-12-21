@@ -238,3 +238,7 @@
 - Photo at the top of the panel capped (26% of screen height, 16% on short phones) so every dropdown button is in view when the panel opens.
 - Pictures: mockups/read-more-*.png
 - Undo: revert theme PR 164.
+
+## 21 Dec 2026: (i) panel heading says "About" (theme PR 165, live)
+- Heading above the product name changed from "Cooking & storage" to "About". Screen-reader label on the (i) button now "about this product".
+- Pictures: mockups/about-heading-*.png. Undo: revert theme PR 165.
