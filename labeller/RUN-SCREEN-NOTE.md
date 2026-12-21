@@ -83,7 +83,7 @@ Which option? 1. A  2. B  3. Combine them (say how)
 ## Added 21 December 2026: search, sort and pages
 
 - **Search bar** above the groups [Ben]. Tapping it swaps the box card for large letter keys (56 px), so the live weight stays in view [Suggested]. Results come from every group of the batch's species. Tapping a result chooses the product and closes the search. The Windows on-screen keyboard is not used: it would cover the product buttons. [Check on the station]
-- **Sort button** beside it [Ben]. Orders: A to Z and Most used [Ben, 21 Dec 2026; "Most in this batch" dropped]. A to Z is the standing order, so a button stays in the same place from day to day [Ben: "A to z is good"]. Whether the station remembers a changed order or goes back to A to Z at the next run is open. [Check]
+- **Sort button** beside it [Ben]. Orders: A to Z and Most used [Ben, 21 Dec 2026; "Most in this batch" dropped]. A to Z is the standing order, so a button stays in the same place from day to day [Ben: "A to z is good"]. A changed order lasts for that run only: every run starts in A to Z. [Ben, 21 Dec 2026]
 - **More than eight products in a group:** seven buttons and a "Next page" button in the eighth place. Steaks has 14 beef products in the hub. [Live; layout Suggested]
 - The product column is 600 px wide (was 560) so seven group buttons fit in one row.
 - "Change batch" opens Start a run (page 3).
