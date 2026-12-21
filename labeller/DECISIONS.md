@@ -29,3 +29,5 @@
 | 21 Dec 2026 | Run-screen drawings now use a real batch (BEE-26-0003-01, Old Hall Farm) and its real pack counts per product | Read from the live hub, read-only |
 | 21 Dec 2026 | The Print switch's second setting is called "Manual", not "Tap product" | Ben: "instead of tap product can we call it manual" |
 | 21 Dec 2026 | Product buttons sit in A to Z order unless Sort is changed | Ben: "A to z is good" |
+| 21 Dec 2026 | On Start a run, sub-batches are grouped under their batch: tap a batch to see its sub-batches, then tap one. A batch with one sub-batch is chosen in one tap [Suggested]. Sub-batches with no batch above them sit in one group at the foot of the list, "Not under a batch" [Suggested, waiting for yes] | Ben: "can we also group subbatches by batches". Hub has 5 batches with one sub-batch each and 72 sub-batches with no batch [Live] |
+| 21 Dec 2026 | The run screen names the sub-batch being labelled and the batch it belongs to ("Sub-batch of BEE-26-0003") [Suggested] | Follows from grouping sub-batches under batches |

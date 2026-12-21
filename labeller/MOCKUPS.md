@@ -8,7 +8,7 @@ Status: drawn, not signed off. Nothing is built until Ben says yes to each scree
 
 | No. | Screen | What it shows | Plan page |
 |---|---|---|---|
-| 1a | Start a run: by batch | "Start labelling by" Batch, Species or Product, as three buttons that work in Play. Open batches from the hub, with pages, a search and a sort. The chosen batch shows what has been labelled from it so far | 3 |
+| 1a | Start a run: by batch | "Start labelling by" Batch, Species or Product, as three buttons that work in Play. Sub-batches are grouped under their batch [Ben, 21 Dec 2026]: tap a batch, then one of its sub-batches. Sub-batches with no batch sit in a last group, "Not under a batch". A search and a sort. The chosen sub-batch shows what has been labelled from it so far | 3 |
 | 1b | Start a run: by species | Tap a species (the hub's classes), then one of its open batches | 3 |
 | 1c | Start a run: by product | Tap a product, then the batch it comes from. The run opens with that product already chosen | 3 |
 | 2 | Labelling run: automatic, label printed | Layout B. Search bar and Sort button, then products in tabs by group, "This run" first. Each product button shows the packs labelled from this batch and their weight. A group over eight products gets a "Next page" button. Tabs, Sort and the Print switch work in Play | 4 |
@@ -27,6 +27,7 @@ Status: drawn, not signed off. Nothing is built until Ben says yes to each scree
 - Packaging weight 10 g.
 - The groups (Mince, Diced, Steaks, Joints, Slow cook, Offal) are examples. How products are grouped is still open.
 - The 380 g sharing steak is not in the hub yet. Beef Ribeye Steak has only its 190 g size today.
+- Sub-batch BEE-26-0003-02 is invented, to show a batch with two sub-batches. In the hub every batch has one sub-batch today.
 - Today's run (174 packs, the last labels, box contents), Pallet 12 and Case F-12 are invented. The hub has no pallets yet.
 - The staff name is invented.
 
@@ -52,6 +53,8 @@ Taken from the live hub on 21 Dec 2026 [Live]:
 9. Agreed 21 Dec 2026: product buttons sit in A to Z order unless Sort is changed. Still to agree: "Most used" and "Most in this batch" as the other two orders.
 10. Searching uses large letter keys drawn by the labeller, placed where the box card is. The Windows on-screen keyboard would cover the product buttons.
 11. On the start screen, species and made products with no open batch are hidden.
+12. Sub-batches with no batch above them (69 open today) sit in one group at the foot of the batch list, "Not under a batch". A batch with one sub-batch is chosen in one tap.
+13. Counts on the product buttons stay per sub-batch, because the sub-batch is what the label carries. To agree: whether a whole-batch total is wanted as well.
 
 ## Brought into step with the live hub (21 Dec 2026)
 

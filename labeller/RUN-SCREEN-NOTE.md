@@ -86,5 +86,6 @@ Which option? 1. A  2. B  3. Combine them (say how)
 - **More than eight products in a group:** seven buttons and a "Next page" button in the eighth place. Steaks has 14 beef products in the hub. [Live; layout Suggested]
 - The product column is 600 px wide (was 560) so seven group buttons fit in one row.
 - "Change batch" opens Start a run (page 3).
+- The batch bar names the sub-batch being labelled and, above it, the batch it belongs to ("Sub-batch of BEE-26-0003"). A sub-batch with no batch shows its number alone. [Suggested, 21 Dec 2026]
 - The Print switch reads **Automatic** and **Manual** [Ben, 21 Dec 2026]. "Manual" replaces "Tap product" used in the sketches above: put a pack on, tap its product, it prints.
 - The Automatic / Manual switch is drawn as two large buttons (48 px high). The design system's own switch is desk size and too small for gloves. [Suggested]
