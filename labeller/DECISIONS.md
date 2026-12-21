@@ -13,3 +13,5 @@
 | 21 Dec 2026 | Fixed-weight packs: an under-weight pack prints only if the run's average stays at or above the stated weight | Ben: "1". The law needs the average at or above the stated weight; nobody has to watch a number |
 | 21 Dec 2026 | Eleven sense-check points agreed: original dates kept on corrected labels; Trading Standards asked as well as WOMAG; speed target reworded; station makes label numbers; test setting; station program plus hub pages; build with a pretend scale first; wording fixes; screens say "Box"; at most one label waiting; Max weight is a warning | Ben: "yes" to all eleven |
 | 21 Dec 2026 | Picking the size by weight is in the first version, built straight after the basic labelling screen; one open box per size | Ben: "1". Removes a tap on every change of size |
+| 21 Dec 2026 | Labelling run screen uses layout B: product buttons on the left, weight and box on the right | Ben: "1" (layout B, from `RUN-SCREEN-NOTE.md`) |
+| 21 Dec 2026 | Seven screens drawn (`MOCKUPS.md`). Not signed off yet. Nothing is built until Ben says yes to each screen | Ben: "draw the designs", then "1" (the screens) |
