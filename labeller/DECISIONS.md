@@ -10,3 +10,4 @@
 | 21 Dec 2026 | Brief sense-checked at Ben's request; 6 serious points, 8 gaps and 6 small corrections written to `QUESTIONS.md`. Brief not changed yet | Ben: "sense check the brief" |
 | 21 Dec 2026 | Fact recorded: packaging weight is not taken off labels today | Ben: "3" |
 | 21 Dec 2026 | Each pack gets a packaging weight in the hub; the station takes it off every weighing; no label without one | Ben: "1". The label must show the meat only |
+| 21 Dec 2026 | Fixed-weight packs: an under-weight pack prints only if the run's average stays at or above the stated weight | Ben: "1". The law needs the average at or above the stated weight; nobody has to watch a number |

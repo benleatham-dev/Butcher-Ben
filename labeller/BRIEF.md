@@ -106,6 +106,8 @@ How the labeller uses it [Suggested]:
 - Packaging weight: each pack has a packaging weight in grams, set in the hub. The station takes it off every weighing. Min, Max and the label use the meat weight. Gross, packaging and meat weights are all recorded. No label prints for a pack with no packaging weight set. [Ben, 21 Dec 2026]
   - Where packaging varies, the heaviest is used; packaging weights round up to the scale's step. [Rule; Suggested]
 - Fixed-weight packs: the station shows green, amber or red against the target and keeps the average-system records from every weighing.
+- Fixed-weight packs, holding the average: a pack under its stated weight prints only if the run's average stays at or above the stated weight. Otherwise red, no label, and the screen says the pack is under weight and the average is too low. [Ben, 21 Dec 2026]
+  - A run here means one product from one batch on one day. [Suggested]
 
 ## 6. Jobs
 
