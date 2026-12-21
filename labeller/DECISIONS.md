@@ -9,3 +9,4 @@
 | 20 Dec 2026 | Brief corrected: tap-to-print (pack on, tap product, label prints) added beside auto-print | Ben asked for both ways in his first message; the brief had left it out |
 | 21 Dec 2026 | Brief sense-checked at Ben's request; 6 serious points, 8 gaps and 6 small corrections written to `QUESTIONS.md`. Brief not changed yet | Ben: "sense check the brief" |
 | 21 Dec 2026 | Fact recorded: packaging weight is not taken off labels today | Ben: "3" |
+| 21 Dec 2026 | Each pack gets a packaging weight in the hub; the station takes it off every weighing; no label without one | Ben: "1". The label must show the meat only |
