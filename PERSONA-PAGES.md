@@ -1,16 +1,16 @@
 # Persona landing pages and photo briefs
 
-18 December 2026. Draft for Ben's sign-off. Nothing here is live.
+Written 18 December 2026, updated 21 December 2026. The three pages are on the live site as hidden pages: published, hidden from search engines, not linked from any menu, and no adverts point at them yet. The top photos are still stand-ins.
 
 Three landing pages for Meta ads, one for each kind of customer we are targeting. Every button goes to the first step of the box builder (pick your free meat), the same as the two pages already live.
 
-| Page | Who it is for | Proposed address | Headline |
+| Page | Who it is for | Address | Headline |
 |---|---|---|---|
 | 1 | Busy parents at teatime | /pages/family-dinners | "What's for tea?" Already sorted |
 | 2 | Busy professionals home late | /pages/easy-evenings | Home late. Dinner's already in. |
 | 3 | Food lovers who want the story | /pages/meat-with-a-story | Grown slowly. Butchered by hand. |
 
-The code is on branch `claude/persona-landing-pages` of the theme repo. The pages do not exist in the store yet.
+The code is on the theme repo's `main` branch, which is the live theme (commit 90f5bc5).
 
 ## What the reading said
 
@@ -60,7 +60,7 @@ Six new photos, two for each page. The three sets should look nothing like each 
 For every "photo 1" we need two versions from the same shoot, because the words sit in different places on a phone and on a computer:
 
 - **Wide version** for computers: at least 2400 pixels wide, with the subject in the right-hand half. The headline sits over the left half.
-- **Upright version** for phones: about 1100 by 1500 pixels, with the subject in the top half. The headline sits over the bottom.
+- **Upright version** for phones: about 1100 by 1500 pixels, with the subject in the top third. On phones the headline and button sit across the middle of the photo (changed 19 December so the button is not hidden by the cookie bar).
 
 "Photo 2" sits beside the list of worries or questions. Upright, about 1200 by 1500 pixels, with the subject in the middle: phones show a shorter slice from the centre of it.
 
@@ -104,4 +104,6 @@ Until the new photos arrive the top of each page uses an existing photo: the fla
 - Shopify's theme check reports nothing against the new or changed files.
 - Review quotes are word for word from Trustpilot.
 
-Not yet checked: a preview on a Shopify development theme, a real phone, and the phone-only version of the top photo (there is no upright photo to test it with yet).
+- 21 December, on the live site: all three pages load, show no errors, no sideways scrolling and no missing pictures at phone and computer size, show ten cuts and four answer rows, take the box price from Shopify (from £92), send every button to the box builder, and tell search engines not to list them. The two earlier landing pages still load without errors.
+
+Not yet checked: a real phone, and the phone-only version of the top photo (there is no upright photo to test it with yet).
