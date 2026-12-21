@@ -27,4 +27,5 @@
 | 21 Dec 2026 | "Species" on the start screen is the hub's Class list: its Species group first (Beef, Pork, Chicken, Lamb, Turkey and so on), then its Made meat group (Sausages, Cured and smoked, Ready meals and sous vide, Burgers, Prepared, Fats, Pies). Grocery classes are left out. Classes with no open batch are hidden [Suggested] | Hub Classes table has a Group on every class [Live] |
 | 21 Dec 2026 | A group with more than eight products shows seven and a "Next page" button in the eighth place | Beef steaks has 14 products in the hub [Live]; replaces the Next and Back suggestion |
 | 21 Dec 2026 | Run-screen drawings now use a real batch (BEE-26-0003-01, Old Hall Farm) and its real pack counts per product | Read from the live hub, read-only |
-
+| 21 Dec 2026 | The Print switch's second setting is called "Manual", not "Tap product" | Ben: "instead of tap product can we call it manual" |
+| 21 Dec 2026 | Product buttons sit in A to Z order unless Sort is changed | Ben: "A to z is good" |

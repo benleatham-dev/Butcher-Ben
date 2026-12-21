@@ -118,9 +118,9 @@ How the labeller uses it [Suggested]:
 
 1. Start either way round: batch first (then the products that can come from it) or product first (then the batches it can come from).
    - "Can come from" = same class (BEE, POR, SAU…), which is how the hub links products to batches; manual batches show only their linked products. [Suggested]
-   - Products as large buttons, most-used first; batches newest first. [Suggested]
+   - Products as large buttons in A to Z order, with a Sort button for other orders [Ben, 21 Dec 2026]; batches newest first. [Suggested]
 2. Auto-print the moment the weight is steady.
-   - Or tap to print: put a pack on, tap its product, the label prints. For mixed products from one batch. A switch on the run screen chooses which. [Ben, first message; missed from this brief until 20 Dec 2026]
+   - Or tap to print: put a pack on, tap its product, the label prints. For mixed products from one batch. A switch on the run screen chooses which; its two settings read "Automatic" and "Manual" [Ben, 21 Dec 2026]. [Ben, first message; missed from this brief until 20 Dec 2026]
 3. Weighing never waits for printing: the weight is locked when steady, the label is sent to the printer at once, and the pack can be lifted while it prints. Labels print in the order packs were weighed. [How: Suggested]
 4. The next label waits until the last one is taken from the printer's mouth.
 5. At most one label waits. If a third pack is put on while one label is waiting and one is in the printer's mouth, it isn't weighed and the screen says "Take the label". This stops labels queuing up and going on the wrong packs. [Ben, 21 Dec 2026]
