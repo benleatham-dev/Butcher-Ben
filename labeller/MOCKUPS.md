@@ -25,7 +25,7 @@ Status: drawn, not signed off. Nothing is built until Ben says yes to each scree
 - Screen size 1366 × 768 (about 15 inch, landscape). The OCM-PRO's real size is not confirmed.
 - Scale step 5 g, so every weight shown is a multiple of 5 g.
 - Packaging weight 10 g.
-- The groups (Mince, Diced, Steaks, Joints, Slow cook, Offal) are examples. How products are grouped is still open.
+- The groups (Mince, Diced, Steaks, Joints, Slow cook, Offal) are a first pass. Ben chose broad groups set once per product in the hub (21 Dec 2026); which product sits in which group is in SCALE-GROUPS.md and is not yet agreed.
 - The 380 g sharing steak is not in the hub yet. Beef Ribeye Steak has only its 190 g size today.
 - Sub-batch BEE-26-0003-02 is invented, to show a batch with two sub-batches. In the hub every batch has one sub-batch today.
 - Today's run (174 packs, the last labels, box contents), Pallet 12 and Case F-12 are invented. The hub has no pallets yet.

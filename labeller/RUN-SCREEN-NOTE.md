@@ -78,6 +78,7 @@ Which option? 1. A  2. B  3. Combine them (say how)
 - A group with more than eight products gets Next and Back buttons. No scrolling, because of gloves. [Suggested]
 - The design system's tabs are desk size, too small for gloves. The group tabs are drawn as large buttons (56 px high) from the design system's colours and spacing. Worth adding a touch-size tab to the design system later. [Check]
 - Where the group names come from is open. The hub's "Scale Group ID" is only a number sent to the old Avery scales, with no name, and the hub's own help page says scale groups are not in the hub yet. The hub also has a "Cut Type" text field on each unit, from Shopify. Either a short named list of groups is added to the hub, or Cut Type is used. [Check]
+- Settled 21 Dec 2026: broad groups, set once per product in the hub [Ben]. The hub needs a new "Scale group" choice field on Products to hold it [Code]. The first pass of the groups is in SCALE-GROUPS.md [Suggested].
 
 ## Added 21 December 2026: search, sort and pages
 

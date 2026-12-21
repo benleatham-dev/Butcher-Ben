@@ -51,4 +51,5 @@ Products → Variants (packs) → Unit Lines → Units → Boxes (subscription b
 6. Batch 0000771706 is classed Lamb, but its breed is "oxford sandy and black" (a pig) and its farm is Gaythorne Hall, the same as pork batch 0000771707 killed the same day. It has 12 labels. Probably pork entered as lamb. (Found 21 Dec 2026.)
 7. 346 labels carry the scale SKU `SAU-PIGBL-00000-FR-R`, a variable-weight code, although no live pack has a 00000 SKU. (Found 21 Dec 2026.)
 8. 14 kill-sheet sub-batches (Beef 7, Pork 3, Lamb 2, Chicken 1, no class 1) have no batch above them, so they cannot be grouped under a batch on the labeller until they are linked in the hub. The 53 hand-made sub-batches (sausages, bacon, ready meals and so on) have none either. Should they have one? (Found 21 Dec 2026.)
+9. Two products are entered twice: "Beef Short Rib" and "Chicken Drumsticks". The second record of each holds a larger pack (Beef Short Rib 1.2kg, Chicken Drumsticks 480g) with no Item SKU and no weight, and no labels. So the hub has 208 product records but 206 product names. (Found 21 Dec 2026.)
 
