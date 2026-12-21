@@ -129,8 +129,10 @@ How the labeller uses it [Suggested]:
 4. The next label waits until the last one is taken from the printer's mouth.
 5. At most one label waits. If a third pack is put on while one label is waiting and one is in the printer's mouth, it isn't weighed and the screen says "Take the label". This stops labels queuing up and going on the wrong packs. [Ben, 21 Dec 2026]
 6. Picking the size by weight: choose a product once (e.g. Ribeye) and each pack gets the size its meat weight fits, such as a 190 g ribeye or a 380 g sharing steak. [Ben, 21 Dec 2026]
-   - Uses each size's Min and Max from the hub; the ranges of sizes in a group must not overlap. [Rule of the design]
-   - A pack that fits no size is refused, and the screen says its weight and the sizes available. [Suggested]
+   - A pack gets the largest size it reaches: each size runs from its own Min up to the next size's Min. The hub's ranges do not join up (Topside 1 kg ends at 1,200 g and 1.5 kg starts at 1,477 g), so a pack in between takes the smaller size. [Ben, 21 Dec 2026]
+   - A pack over its size's Max still prints, with the same warning as any pack over Max. [Follows from the Max rule]
+   - Two sizes whose Min is the same, or within one scale step, cannot be told apart and are flagged before the run starts (Boneless Leg of Pork 1.44 kg and 1.45 kg today). [Suggested; Live]
+   - A pack below the smallest size is refused, and the screen says its weight and the sizes available. [Suggested]
    - The chosen size shows in large type. Holding the average applies to each size separately. [Suggested]
    - All sizes in a group use the same label size. Sizes of one hub product are grouped automatically. [Suggested]
 

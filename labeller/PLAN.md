@@ -28,7 +28,7 @@ Station pages run on the OCM-PRO touchscreen, with gloves, in the design system'
 
 1. **Run, automatic:** sign in → batch → product → pack on → steady → label prints → lift and stick, next pack already settling → … → End run. [Ben]
 2. **Run, Manual (tap to print):** sign in → batch → pack on → tap its product → label prints. For mixed products from one batch. [Ben, first message]
-3. **Run, size by weight:** sign in → batch → Ribeye → pack on → steady → the station picks the size the weight fits and prints it; a pack that fits no size is refused. [Ben]
+3. **Run, size by weight:** sign in → batch → Ribeye → pack on → steady → the station gives the pack the largest size its weight reaches and prints it; a pack below the smallest size is refused. [Ben, 21 Dec 2026]
 4. **Box:** tap Box on → every label goes into that case → Box off → Print box label (loop ticket, second printer). With Pallet on, each finished box goes on the pallet. [Ben]
 5. **Fix:** Find a label → scan pack → Reprint, Void, Move, Correct or Re-weigh. Correct and Re-weigh void the old label and print a new one with a new ID. [Ben; Suggested]
 6. **Put-away:** scan freezer case → scan packs → each moves from its put-away box to that case. [Ben]
