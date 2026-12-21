@@ -164,7 +164,7 @@ How the labeller uses it [Suggested]:
 **Label rolls** [Ben, unless marked]:
 
 1. Rolls are swapped rarely: most products use one main size, and the few others are labelled together.
-2. When a roll is changed, staff tap the size now loaded; if a product needs a different size, the station says which roll to load instead of printing. [Suggested]
+2. The printer detects the roll loaded; staff choose nothing. If a product needs a different size, the station says which roll to load instead of printing. A tap-to-choose appears only if the printer cannot tell two rolls apart. [Ben, 21 Dec 2026; reading the size back from the printer still to Check]
 
 **When things fail:**
 
