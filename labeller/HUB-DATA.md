@@ -35,6 +35,7 @@ Products → Variants (packs) → Unit Lines → Units → Boxes (subscription b
 12. **Batch codes on labels are mixed.** 7,022 labels carry text codes ("BEE-26-0001-01", "UnsmokedStreakyBacon"), 239 carry "NOBATCH", 112 carry numbers. Every label links to a sub-batch record all the same. Of 77 sub-batches, 53 are type "Manual" and many are named after a product ("BeefBourguignon"); 19 are from kill sheets ("POR-26-0005-001"). The batch "part" field is not used. [Live]
 13. **Not recorded today:** who printed the label (operator empty on all), the frozen-on date (empty on all), and the pallet. 5,158 of 7,373 labels are in a box. [Live]
 14. **How busy a day is.** Busiest day 1,127 labels (2 Dec, chicken, 3 products). Beef days: 964 labels across 20 products, 803 across 24, 580 across 9. So a beef day uses 20 or more products; a chicken day uses 3 to 5. [Live]
+15. **Which batch a label counts in.** Each label has two batch links: the batch number printed on it, and "Counts In Batch", which follows a number that has been wrapped into another batch. The hub already totals packs per batch ("Packs" on each sub-batch and master batch) but has no count per product within a batch. The count on the scale's product buttons should use "Counts In Batch". [Code: `batches.ts`, `batchWrap.ts`]
 
 ## 3. Things found that need Ben's eye [Check]
 
