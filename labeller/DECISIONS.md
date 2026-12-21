@@ -31,3 +31,4 @@
 | 21 Dec 2026 | Product buttons sit in A to Z order unless Sort is changed | Ben: "A to z is good" |
 | 21 Dec 2026 | On Start a run, sub-batches are grouped under their batch: tap a batch to see its sub-batches, then tap one. A batch with one sub-batch is chosen in one tap [Suggested]. Sub-batches with no batch above them sit in one group at the foot of the list, "Not under a batch" [Suggested, waiting for yes] | Ben: "can we also group subbatches by batches". Hub has 5 batches with one sub-batch each and 72 sub-batches with no batch [Live] |
 | 21 Dec 2026 | The run screen names the sub-batch being labelled and the batch it belongs to ("Sub-batch of BEE-26-0003") [Suggested] | Follows from grouping sub-batches under batches |
+| 21 Dec 2026 | The count on each product button is for the sub-batch being labelled, not the whole batch | Ben answered "A" to the three choices; read as the first choice (sub-batch, as drawn). To be corrected if he meant otherwise |

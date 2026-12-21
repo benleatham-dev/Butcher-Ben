@@ -54,7 +54,7 @@ Taken from the live hub on 21 Dec 2026 [Live]:
 10. Searching uses large letter keys drawn by the labeller, placed where the box card is. The Windows on-screen keyboard would cover the product buttons.
 11. On the start screen, species and made products with no open batch are hidden.
 12. Sub-batches with no batch above them (69 open today) sit in one group at the foot of the batch list, "Not under a batch". A batch with one sub-batch is chosen in one tap.
-13. Counts on the product buttons stay per sub-batch, because the sub-batch is what the label carries. To agree: whether a whole-batch total is wanted as well.
+13. Agreed 21 Dec 2026: counts on the product buttons are per sub-batch, because the sub-batch is what the label carries [Ben, answered "A", read as the first choice].
 
 ## Brought into step with the live hub (21 Dec 2026)
 
