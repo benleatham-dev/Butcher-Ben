@@ -286,3 +286,12 @@
   - To be added by Ben or Sam in Klaviyo's editor, on both the 15% and 20% sides: straight after the 1-day delay that follows email 1, add a split "Received Email at least once since starting this flow, where Flow is Whhzq5 or S5V5WS". Yes: wait 1 day, then join the existing "opened" split. No: go straight to it.
   - Not in place yet.
 - **Undo:** remove the "Launch welcome flow 1, last 4 days" rule from both emails, and set BOX-BUILT 2 to draft if it should be off.
+
+## 22 Dec 2026: emails in dark mode, and email fonts (Klaviyo, test stage, nothing live changed)
+
+- **Problem:** in dark mode, see-through pictures (logo, headings) lose their dark lettering. 19 of the 27 live automated emails need the fix.
+- **Approach:** save our cream (#FBF7EF) behind the logo and heading pictures, and add the "light only" setting. No separate white version: the Gmail app cannot swap pictures, and white lettering could end up on cream.
+- **Fonts (Ben):** tidy the footer, but leave other font choices alone because they may be intentional. Load our fonts in the email so Apple Mail shows them; Gmail always shows Georgia and Arial instead.
+- **Test copy:** template Ycjpkf, "TEST dark mode - Abandoned checkout 1", not in any flow. It now uses the same footer as the other emails, plus the phone number the old footer had.
+- **Waiting for:** Ben to check the test on his phone before live email RNkJB5 is changed, then the other 18.
+- **Pictures:** `mockups/emails-dark-mode-solid-pictures.png`, `mockups/emails-footer-now-and-after.png`.
