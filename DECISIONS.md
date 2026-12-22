@@ -282,5 +282,7 @@
   - "2 - 48 hr - Founder email" ("Meat me back at the checkout?"), flow Whhzq5.
   - "BOX-BUILT 2 - 24 hr" ("Good things come to those who check out"), flow S5V5WS. Also set back to live; it had been in draft since the evening of 21 Dec.
 - **Not changed:** the first reminders (30 minutes after starting checkout, 1 hour after building a box) still go to everyone who qualifies. The welcome flow is untouched.
-- **Turned down:** delaying welcome email 2 for people who had a reminder.
+- **Corrected later on 22 Dec:** this entry first said Ben had turned down delaying welcome email 2. He wants that delay. Anyone who has had a reminder email waits 1 more day before the second welcome email, so the two never land together.
+  - To be added by Ben or Sam in Klaviyo's editor, on both the 15% and 20% sides: straight after the 1-day delay that follows email 1, add a split "Received Email at least once since starting this flow, where Flow is Whhzq5 or S5V5WS". Yes: wait 1 day, then join the existing "opened" split. No: go straight to it.
+  - Not in place yet.
 - **Undo:** remove the "Launch welcome flow 1, last 4 days" rule from both emails, and set BOX-BUILT 2 to draft if it should be off.
