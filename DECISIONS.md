@@ -287,12 +287,14 @@
   - Not in place yet.
 - **Undo:** remove the "Launch welcome flow 1, last 4 days" rule from both emails, and set BOX-BUILT 2 to draft if it should be off.
 
-## 22 Dec 2026: emails in dark mode, and email fonts (Klaviyo, test stage, nothing live changed)
+## 22 Dec 2026: emails in dark mode, and email fonts (Klaviyo, checkout email 1 live)
 
 - **Problem:** in dark mode, see-through pictures (logo, headings) lose their dark lettering. 19 of the 27 live automated emails need the fix.
 - **Approach:** save our cream (#FBF7EF) behind the logo and heading pictures, and add the "light only" setting. No separate white version: the Gmail app cannot swap pictures, and white lettering could end up on cream.
 - **Fonts (Ben):** tidy the footer, but leave other font choices alone because they may be intentional. Load our fonts in the email so Apple Mail shows them; Gmail always shows Georgia and Arial instead.
 - **Test copy:** template Ycjpkf, "TEST dark mode - Abandoned checkout 1", not in any flow. It now uses the same footer as the other emails, plus the phone number the old footer had.
-- **Product names in the basket (Ben):** not bold. They are in Cormorant Garamond, weight 500 instead of 600. IM Fell would need semi-bold, but it is not used there. Ready, not yet in Klaviyo. Picture: `mockups/emails-product-titles-not-bold.png`.
-- **Waiting for:** Ben to check the test on his phone before live email RNkJB5 is changed, then the other 18.
+- **Product names in the basket (Ben):** IM Fell at normal weight, not bold. IM Fell has one weight, so semi-bold came out smudged, and would have made Gmail's stand-in (Georgia) heavy again.
+- **Live 22 Dec (Ben's OK):** abandoned checkout email 1 (RNkJB5) updated and checked with a sample basket. Picture: `mockups/emails-checkout-1-live-22-dec.png`.
+- **Undo:** paste `email-backups/RNkJB5-abandoned-checkout-1-before-22-dec.html` back into template RNkJB5.
+- **Still to do:** the other 18 emails, once Ben says yes.
 - **Pictures:** `mockups/emails-dark-mode-solid-pictures.png`, `mockups/emails-footer-now-and-after.png`.
