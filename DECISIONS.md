@@ -274,3 +274,13 @@
 - **Undo:** turn Smart Sending back on for those four emails in Klaviyo.
 - **Known:** our own visitor tracker catches the checkout start for only some orders (29 of 74 since 6 Dec). Klaviyo's own "Checkout Started" is still being recorded, so the emails do not depend on it.
 - **Same evening, later (Ben):** the second unfinished box email ("BOX-BUILT 2 - 24 hr", "Good things come to those who check out") is off, because two reminders for building a box felt too pushy. It is set to draft in Klaviyo, not deleted; set it to live to bring it back. The 1 hour email stays on.
+
+## 22 Dec 2026: second reminder emails skip people getting the welcome emails (Klaviyo)
+
+- **Why (Ben):** someone new needs persuading more than a second nudge to check out, so the welcome emails take priority over the second reminder.
+- **Changed (Ben's OK, 22 Dec):** one extra rule on two emails: do not send if the person has had any email from "Launch welcome flow 1" (WkfNqq) in the last 4 days. Four days because the longest gap between welcome emails is 3 days.
+  - "2 - 48 hr - Founder email" ("Meat me back at the checkout?"), flow Whhzq5.
+  - "BOX-BUILT 2 - 24 hr" ("Good things come to those who check out"), flow S5V5WS. Also set back to live; it had been in draft since the evening of 21 Dec.
+- **Not changed:** the first reminders (30 minutes after starting checkout, 1 hour after building a box) still go to everyone who qualifies. The welcome flow is untouched.
+- **Turned down:** delaying welcome email 2 for people who had a reminder.
+- **Undo:** remove the "Launch welcome flow 1, last 4 days" rule from both emails, and set BOX-BUILT 2 to draft if it should be off.
