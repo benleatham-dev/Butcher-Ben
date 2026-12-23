@@ -318,3 +318,12 @@
 - **Before figures (8 to 23 Dec, ad visitors):** 2,062 people, 26% opened the builder, 15 box orders (0.7%). Compare on orders after about a week.
 - **Status:** live 23 Dec (theme pull request 182). Undo: revert it, or empty "Extra line" in the theme editor.
 - **Picture:** `mockups/farm-page-price.png`.
+
+## 23 Dec 2026: "Start with Ben's picks" on Fill your box (DESIGN ONLY)
+- **Why:** from 21 Dec 16:28 to 23 Dec, 91 of 207 people who reached Fill your box (44%) picked no cut.
+- **Ben:** "Yes" to mock-ups.
+- **Drawn:** a panel above the cuts, only while the box is empty. One tap fills the box; the panel then lists the picks, each with an × to take it out, and "Empty my box and choose my own". Option A has photos and names; Option B is a slim line with a button.
+- **Medium box:** whole chicken, chicken breasts, beef mince, ribeye steaks, chicken thighs, diced beef (the six cuts most people picked).
+- **To handle in the build:** hide the floating basket while the box is empty (it covers the button on small phones); skip the "Upgrade?" pop-up after the tap; leave out any sold-out cut and use a stand-in; record taps so we can measure it.
+- **Status:** waiting for Ben to choose A or B and confirm the cuts for each size.
+- **Pictures:** `mockups/bens-picks-phone.png`, `mockups/bens-picks-computer.png`.
