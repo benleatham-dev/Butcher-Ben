@@ -309,5 +309,5 @@
 ## 23 Dec 2026: "Saving £16", not "Save £16"
 - **Ben:** "Can it also say in the choose your box saving 16 not save".
 - **Done:** the green line by Fill your box says "Saving £16 + free meat". Lettering slightly tighter on narrow phones so it fits. The "Save 10% + free meat" label over the week options is unchanged.
-- **Status:** built on theme branch `ben/saving-wording`, NOT live. Waiting for Ben's yes.
+- **Status:** live 23 Dec on Ben's yes (theme pull request 181). Undo: revert that pull request.
 - **Picture:** `mockups/saving-wording.png`.
