@@ -311,3 +311,10 @@
 - **Done:** the green line by Fill your box says "Saving £16 + free meat". Lettering slightly tighter on narrow phones so it fits. The "Save 10% + free meat" label over the week options is unchanged.
 - **Status:** live 23 Dec on Ben's yes (theme pull request 181). Undo: revert that pull request.
 - **Picture:** `mockups/saving-wording.png`.
+
+## 23 Dec 2026: box price at the top of the Know Your Farm page
+- **Ben:** "Ok definitely enact 3" (show the price at the top of the main advert page).
+- **Done:** "Boxes from £92, free standard delivery" above the button. "Free standard delivery", not "delivery included", because Saturday, morning and Highlands deliveries cost extra. The price follows the box product.
+- **Before figures (8 to 23 Dec, ad visitors):** 2,062 people, 26% opened the builder, 15 box orders (0.7%). Compare on orders after about a week.
+- **Status:** live 23 Dec (theme pull request 182). Undo: revert it, or empty "Extra line" in the theme editor.
+- **Picture:** `mockups/farm-page-price.png`.
