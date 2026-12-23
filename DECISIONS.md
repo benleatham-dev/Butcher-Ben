@@ -305,3 +305,9 @@
 - **Changes an earlier choice:** the "No free ... with a box bought once" and "No saving or free meat" lines were grey since 19 Dec; now black.
 - **Status:** live 23 Dec on Ben's yes (theme pull request 180). Undo: revert that pull request.
 - **Pictures:** `mockups/important-text-black-phone.png`, `-computer.png`, `-other-steps.png`.
+
+## 23 Dec 2026: "Saving £16", not "Save £16"
+- **Ben:** "Can it also say in the choose your box saving 16 not save".
+- **Done:** the green line by Fill your box says "Saving £16 + free meat". Lettering slightly tighter on narrow phones so it fits. The "Save 10% + free meat" label over the week options is unchanged.
+- **Status:** built on theme branch `ben/saving-wording`, NOT live. Waiting for Ben's yes.
+- **Picture:** `mockups/saving-wording.png`.
