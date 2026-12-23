@@ -303,5 +303,5 @@
 - **Ben:** grey is hard to read on the choices and the Buy once price; "if it is really important information, it should be in black".
 - **Rule:** prices, number of choices, pack sizes, how often, delivery dates and charges, and terms are black. Labels, captions and help text stay grey.
 - **Changes an earlier choice:** the "No free ... with a box bought once" and "No saving or free meat" lines were grey since 19 Dec; now black.
-- **Status:** built on theme branch `ben/important-text-black`, NOT live. Waiting for Ben's yes.
+- **Status:** live 23 Dec on Ben's yes (theme pull request 180). Undo: revert that pull request.
 - **Pictures:** `mockups/important-text-black-phone.png`, `-computer.png`, `-other-steps.png`.
