@@ -369,3 +369,8 @@
 - **Before figures, 21 to 24 Dec:** 128 people reached Review, 29 tapped Checkout (23%), 19 ordered. Compare after a week or two.
 - **Same release:** the "our range" link on the meat boxes page opened an empty page; it now opens the designed range page.
 - **Phones, too big (Ben, 24 Dec):** "too big on mobile. Takes too much space". Now two short lines on phones, live 24 Dec (theme PR 196). Computers unchanged. Picture: mockups/checkout-review-phone-smaller.jpg
+
+## 24 Dec 2026: Review says "Skip, pause or cancel" (LIVE, theme PR 197)
+- **Ben:** "Yeah, change it." Review now matches the landing pages: "Skip, pause or cancel any time before cut-off" (was "Pause, change or cancel anytime").
+- **Phone bar:** "Skip, pause or cancel any time", without "before cut-off", so it stays on one line. The full line is under the Checkout button.
+- **Not changed:** Choose your box still says "Pause, change or cancel anytime".
