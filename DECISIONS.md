@@ -328,11 +328,11 @@
 - **Status:** waiting for Ben to choose A or B and confirm the cuts for each size.
 - **Pictures:** `mockups/bens-picks-phone.png`, `mockups/bens-picks-computer.png`.
 
-## 24 Dec 2026: "Fill it for me" replaces "Start with Ben's picks" (BUILT, NOT LIVE)
+## 24 Dec 2026: "Fill it for me" replaces "Start with Ben's picks" (LIVE)
 - **Ben on the picks panel:** "way too big and clumsy, and it takes up way too much of the screen... a button that says fill it for me is sensible, but what it should do is just open the cart with a random pick of items."
 - **Built:** a small button beside Filter, so it takes no extra height. One tap fills the empty places and opens the box panel, where each cut can be taken out.
 - **Rules on the random pick:** beef and chicken always in (unless a filter rules them out), meats take turns, no cut twice, about a quarter best cuts at most, ticked filters kept, earlier picks kept. Not shown on Gift a box, Edit my box, or once the box is full.
 - **Tested:** 480 fills across the four sizes: all full, no repeats, every box had beef and chicken. Checked at 320, 360, 390, 768 and 1440 wide.
 - **Measured by:** taps recorded as a button click, section `bb_fill_step`.
-- **Status:** branch `ben/fill-it-for-me` in the theme, waiting for Ben's yes.
+- **Status:** live 24 Dec 2026, theme pull request 187 (Ben: "Yes").
 - **Pictures:** `mockups/fill-it-for-me-phone.png`, `mockups/fill-it-for-me-computer.png`.
