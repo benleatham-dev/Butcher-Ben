@@ -357,3 +357,4 @@
 - **Address:** /pages/meat-boxes. **Google title:** Meat Boxes Delivered | Choose Every Cut | Butcher Ben
 - **Stop rule suggested:** if we're not in the top 20 for "meat box" by the end of March 2027, no more SEO work on it.
 - **Built on** theme branch `ben/meat-box-page`, not live. Pictures: mockups/meat-boxes-phone.jpg, mockups/meat-boxes-computer.jpg
+- **Photo:** Ben, 24 Dec: stop using the photo of the box on the doorstep, "it looks terrible" (`bb-hiw-doorstep-box.jpg`). Taken off this page and replaced with the chicken in a pot. Still showing live at the top of Easy Evenings and as the default picture when a page is shared; waiting for Ben's yes to replace both.
