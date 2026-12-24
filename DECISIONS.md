@@ -374,3 +374,11 @@
 - **Ben:** "Yeah, change it." Review now matches the landing pages: "Skip, pause or cancel any time before cut-off" (was "Pause, change or cancel anytime").
 - **Phone bar:** "Skip, pause or cancel any time", without "before cut-off", so it stays on one line. The full line is under the Checkout button.
 - **Not changed:** Choose your box still says "Pause, change or cancel anytime".
+
+## 24 Dec 2026: Inner page headings line up, menu on the right (MOCK-UP, waiting for Ben)
+- **Ben:** the gap above the heading differs between pages and "all move about"; the menu should stay on the right, near Get Started, on large screens too.
+- **Was (computer):** heading 130px below the menu on The Farms, 87 on Our Range, 112 on How It Works, 263 on Recipes. **Now:** 130 on all, with The Farms as the pattern. Also Sourcing, Press, Contact, Delivery and the other information pages, Defrosting, Our Meat, Site map.
+- **New small labels:** Our Range "The butcher's block" (not "On the block": that is the next heading down the page); How It Works "Meat boxes made easy".
+- **Recipes:** Ben's drawing moves from above the heading to the sides, like the other pages, on wide screens only.
+- **Left alone:** Ben's Ethos (title over a photo) and Gifting (its own layout).
+- **Theme branch** `ben/consistent-headings`. Pictures: mockups/headings-computer.jpg, headings-phone.jpg, menu-right-large-screen.jpg
