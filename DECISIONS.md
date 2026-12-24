@@ -358,3 +358,10 @@
 - **Stop rule suggested:** if we're not in the top 20 for "meat box" by the end of March 2027, no more SEO work on it.
 - **Status:** live 24 Dec 2026, theme pull request 192 (Ben: "Yeah, change that or use the other one, the box on the doorstep that looks much better"). Pictures: mockups/meat-boxes-phone.jpg, mockups/meat-boxes-computer.jpg
 - **Photo:** Ben, 24 Dec: stop using the photo of the box on the doorstep, "it looks terrible" (`bb-hiw-doorstep-box.jpg`). Taken off this page and replaced with the chicken in a pot. Easy Evenings and the default picture for shared links now use the How It Works doorstep photo, which Ben prefers (theme pull request 193, live 24 Dec). Three backups use the sirloin photo.
+
+## 24 Dec 2026: Trustpilot review beside Checkout (MOCK-UP, waiting for Ben)
+- **What:** on Review, a customer's words (Matthew, Leeds) with our live Trustpilot score. Two lines, no link, so it takes nobody away from Checkout.
+- **Computer:** under Checkout and the guarantee, above the subscription wording. Checkout does not move.
+- **Phone, option A:** just above "What you pay"; the bar at the bottom does not change. **Option B:** the same, plus the score as one extra line in the bar, which makes it about 21px taller.
+- **Score:** 4.6 in the pictures is a sample. The site fetches the real one, and hides it if it can't.
+- **Built on** theme branch `ben/checkout-review` (option A), not live. Pictures: mockups/checkout-review-phone.jpg, mockups/checkout-review-computer.jpg
