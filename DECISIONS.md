@@ -350,3 +350,10 @@
 - **New title:** `Butcher Ben | Regenerative British Meat Boxes Delivered`
 - **Last recorded title (10 Nov):** `Butcher Ben | Regenerative British Meat, Delivered`
 - **Where:** Shopify, Online Store > Preferences. Saved by Ben, 24 Dec 2026 (his word; not checked on the live page). The description stays as it was.
+
+## 24 Dec 2026: Meat boxes page for Google (MOCK-UP, waiting for Ben)
+- **Ben:** "Let's maybe look at launching a Meatbox page." The builder keeps the name "Build your box" (Ben: "forget it").
+- **Why:** "meat box" gets about 2,400 UK searches a month and we have no page about it that Google can show. Sites weaker than ours are already in the top 12 results.
+- **Address:** /pages/meat-boxes. **Google title:** Meat Boxes Delivered | Choose Every Cut | Butcher Ben
+- **Stop rule suggested:** if we're not in the top 20 for "meat box" by the end of March 2027, no more SEO work on it.
+- **Built on** theme branch `ben/meat-box-page`, not live. Pictures: mockups/meat-boxes-phone.jpg, mockups/meat-boxes-computer.jpg
