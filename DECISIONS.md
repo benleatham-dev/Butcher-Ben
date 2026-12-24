@@ -375,7 +375,7 @@
 - **Phone bar:** "Skip, pause or cancel any time", without "before cut-off", so it stays on one line. The full line is under the Checkout button.
 - **Not changed:** Choose your box still says "Pause, change or cancel anytime".
 
-## 24 Dec 2026: Inner page headings line up, menu on the right (MOCK-UP, waiting for Ben)
+## 24 Dec 2026: Inner page headings line up, menu on the right (LIVE, theme PR 198)
 - **Ben:** the gap above the heading differs between pages and "all move about"; the menu should stay on the right, near Get Started, on large screens too.
 - **Was (computer):** heading 130px below the menu on The Farms, 87 on Our Range, 112 on How It Works, 263 on Recipes. **Now:** 130 on all, with The Farms as the pattern. Also Sourcing, Press, Contact, Delivery and the other information pages, Defrosting, Our Meat, Site map.
 - **New small labels:** Our Range "The butcher's block" (not "On the block": that is the next heading down the page); How It Works "Meat boxes made easy".
