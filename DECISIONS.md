@@ -336,3 +336,11 @@
 - **Measured by:** taps recorded as a button click, section `bb_fill_step`.
 - **Status:** live 24 Dec 2026, theme pull request 187 (Ben: "Yes").
 - **Pictures:** `mockups/fill-it-for-me-phone.png`, `mockups/fill-it-for-me-computer.png`.
+
+## 24 Dec 2026: dead code tidy-up and speed check (READY, NOT LIVE)
+- **Ben:** clear out dead code, change nothing on the live site, break nothing. How is site speed?
+- **Speed, real visitors, last 14 days (Shopify):** phones 0.9s to show the main content (Google's "good" is under 2.5s). Slow desktop figures are mostly on old addresses with no taps or clicks; only about 1 in 10 desktop visits is from the UK. No speed work needed.
+- **Removed:** unused map library, one unused picture, about 145 unused style rules, two unused functions.
+- **Kept on purpose:** farm, ethos and recipe pictures that look unused but are found by name as the page loads; Horizon's own files; the Christmas home section.
+- **Checked:** remaining style rules identical and in the same order; 16 box builder screens match element by element; no open pull request uses anything removed. Account pages not compared on screen.
+- **Status:** theme branch `ben/tidy-dead-code`, waiting for Ben's yes.
