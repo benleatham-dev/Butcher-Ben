@@ -368,4 +368,4 @@
 - **Final version:** Ben chose option A, with changes: five stars, a longer quote underneath ("I've tried so many online meat suppliers and this is without doubt the best!"), more branded, and the subscription wording lower down. On computers that wording now sits below the review. Its words are unchanged and it must stay on the page. Picture: mockups/checkout-review-live.jpg
 - **Before figures, 21 to 24 Dec:** 128 people reached Review, 29 tapped Checkout (23%), 19 ordered. Compare after a week or two.
 - **Same release:** the "our range" link on the meat boxes page opened an empty page; it now opens the designed range page.
-- **Phones, too big (Ben, 24 Dec):** "too big on mobile. Takes too much space". Smaller two-line version ready on theme branch `ben/review-phone-smaller`, waiting for his yes. Picture: mockups/checkout-review-phone-smaller.jpg
+- **Phones, too big (Ben, 24 Dec):** "too big on mobile. Takes too much space". Now two short lines on phones, live 24 Dec (theme PR 196). Computers unchanged. Picture: mockups/checkout-review-phone-smaller.jpg
