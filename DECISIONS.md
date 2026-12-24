@@ -344,3 +344,9 @@
 - **Kept on purpose:** farm, ethos and recipe pictures that look unused but are found by name as the page loads; Horizon's own files; the Christmas home section.
 - **Checked:** remaining style rules identical and in the same order; 16 box builder screens match element by element; no open pull request uses anything removed. Account pages not compared on screen.
 - **Status:** live 24 Dec 2026, theme pull request 190 (Ben: "yes").
+
+## 24 Dec 2026: home page title for Google (AGREED, NOT YET CHANGED)
+- **Ben:** "change it to Butcher Ben, regenerative British meat boxes delivered."
+- **New title:** `Butcher Ben | Regenerative British Meat Boxes Delivered`
+- **Last recorded title (10 Nov):** `Butcher Ben | Regenerative British Meat, Delivered`
+- **Where:** Shopify, Online Store > Preferences. Shopify gives us no way to change this one from here, so Ben needs to paste it in. The description stays as it is.
