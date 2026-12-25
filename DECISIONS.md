@@ -382,3 +382,9 @@
 - **Recipes:** Ben's drawing moves from above the heading to the sides, like the other pages, on wide screens only.
 - **Left alone:** Ben's Ethos (title over a photo) and Gifting (its own layout).
 - **Theme branch** `ben/consistent-headings`. Pictures: mockups/headings-computer.jpg, headings-phone.jpg, menu-right-large-screen.jpg
+
+## 25 Dec 2026: Home page "3 steps": second sentence on its own line (MOCK-UP, waiting for Ben)
+- **Ben:** the second sentence was split across two lines and confusing; it should start on a new line after the full stop.
+- **Found:** new lines typed in the theme editor were ignored by this section. They now show.
+- **Suggested:** step 1 reads "4 choices in a Small, 10 in an Extra Large." (was "up to 10") so it fits one line on computers. Phones: a small gap between the two sentences, because the columns are too narrow for one line each.
+- **Theme branch** `ben/steps-lines`. Picture: mockups/home-steps-lines.jpg
