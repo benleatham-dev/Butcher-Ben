@@ -383,8 +383,9 @@
 - **Left alone:** Ben's Ethos (title over a photo) and Gifting (its own layout).
 - **Theme branch** `ben/consistent-headings`. Pictures: mockups/headings-computer.jpg, headings-phone.jpg, menu-right-large-screen.jpg
 
-## 25 Dec 2026: Home page "3 steps": second sentence on its own line (MOCK-UP, waiting for Ben)
+## 25 Dec 2026: Home page "3 steps": second sentence on its own line (LIVE, theme PR 199)
 - **Ben:** the second sentence was split across two lines and confusing; it should start on a new line after the full stop.
 - **Found:** new lines typed in the theme editor were ignored by this section. They now show.
 - **Suggested:** step 1 reads "4 choices in a Small, 10 in an Extra Large." (was "up to 10") so it fits one line on computers. Phones: a small gap between the two sentences, because the columns are too narrow for one line each.
+- **Not centred:** Ben asked for the words centred, then said no. They stay on the left on computers.
 - **Theme branch** `ben/steps-lines`. Picture: mockups/home-steps-lines.jpg
