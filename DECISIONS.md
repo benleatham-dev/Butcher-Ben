@@ -389,3 +389,11 @@
 - **Suggested:** step 1 reads "4 choices in a Small, 10 in an Extra Large." (was "up to 10") so it fits one line on computers. Phones: a small gap between the two sentences, because the columns are too narrow for one line each.
 - **Not centred:** Ben asked for the words centred, then said no. They stay on the left on computers.
 - **Theme branch** `ben/steps-lines`. Picture: mockups/home-steps-lines.jpg
+
+## 26 Dec 2026: scratch card on Review (BUILT, NOT LIVE, waiting for Ben)
+- **Ben:** asked how to improve the conversion rate; on offering the 15% at Review: "with one we'd want to do it with the scratch card".
+- **What:** a slim line on Review, "15% off your first box", opens the same scratch card for anyone who hasn't claimed. Claiming takes the 15% off today's total there and then. Phones: top of the page. Computers: above the total.
+- **Not shown to:** box customers, one-off boxes, or anyone already on a leaflet, door-to-door or other offer. The card still never opens by itself in the builder.
+- **Corrected:** Ben was first told people who tap "Build your box" quickly miss the card. Wrong: that tap opens the card first. Those without the code have mostly closed it (it then stays away for 7 days) or landed straight on the builder.
+- **Before figures, 21 to 26 Dec:** 608 people at Fill your box, 279 added no cut, 202 reached Review, 37 tapped Checkout (18%), about 25 ordered. 19 of 22 subscription orders used SCRATCH15.
+- **Theme branch** `ben/review-scratch-card`. Pictures: mockups/review-scratch-card-phone.jpg, review-scratch-card-computer.jpg
