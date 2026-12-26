@@ -397,4 +397,5 @@
 - **Corrected:** Ben was first told people who tap "Build your box" quickly miss the card. Wrong: that tap opens the card first. Those without the code have mostly closed it (it then stays away for 7 days) or landed straight on the builder.
 - **Before figures, 21 to 26 Dec:** 608 people at Fill your box, 279 added no cut, 202 reached Review, 37 tapped Checkout (18%), about 25 ordered. 19 of 22 subscription orders used SCRATCH15.
 - **Wording (Ben):** "dont reveal in the link that they will save 15%, call it scratch to save". The line says "Scratch to save". Final picture: mockups/review-scratch-to-save-final.png
+- **Wording changed same day (Ben, LIVE, theme PR 218):** "Scratch to save?" with the link "Scratch my card".
 - **Theme branch** `ben/review-scratch-card`. Pictures: mockups/review-scratch-card-phone.jpg, review-scratch-card-computer.jpg
