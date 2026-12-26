@@ -399,3 +399,8 @@
 - **Wording (Ben):** "dont reveal in the link that they will save 15%, call it scratch to save". The line says "Scratch to save". Final picture: mockups/review-scratch-to-save-final.png
 - **Wording changed same day (Ben, LIVE, theme PR 218):** "Scratch to save?" with the link "Scratch my card".
 - **Theme branch** `ben/review-scratch-card`. Pictures: mockups/review-scratch-card-phone.jpg, review-scratch-card-computer.jpg
+
+## 26 Dec 2026: Subscribe button for one-time boxes on Review (BUILT, NOT LIVE, waiting for Ben)
+- **Ben:** "Could we have a button if someone's on a one-time purchase offering them to subscribe and say, save".
+- **What:** where subscribers see "Scratch to save?", one-time buyers see "Save £16 a box" (the real saving for their size), their free meat if they picked one, and a Subscribe button. It asks how often first, then switches the box without leaving Review. The scratch card line then appears if they can have it.
+- **Theme branch** `ben/review-subscribe-button`. Pictures: mockups/review-subscribe-phone.jpg, review-subscribe-computer.jpg
