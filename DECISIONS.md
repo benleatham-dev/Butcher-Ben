@@ -428,3 +428,4 @@
 - **DRAFT, not live** (theme branch ben/what-is-a-choice): opens with "Each cut you pick is one choice"; three cuts with photo, packs and servings read from the products; then how many choices the picked box has. Taken out: the paragraph on portions and the "up to" count. Picture: mockups/what-is-a-choice-popup-2026-12-27.png.
 - **Ben:** say it costs the same amount, not that it comes in a set amount. Now "Each cut you pick is one choice, and every choice costs the same amount." The last line about the box price is gone, as it repeated this. Picture: mockups/what-is-a-choice-popup-2026-12-27-v2.png.
 - **Ben:** "make it say costs the same amount and comes in a set size". Now "Each cut you pick is one choice. Every choice costs the same amount and comes in a set size." Picture: mockups/what-is-a-choice-popup-2026-12-27-v3.png.
+- **Ben:** "drop the bottom line about how many to pick". Gone. Picture: mockups/what-is-a-choice-popup-2026-12-27-v4.png.
