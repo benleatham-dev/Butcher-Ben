@@ -421,3 +421,8 @@
 ## Line under Premium cuts (27 Dec 2026)
 - **Ben:** a line under Premium cuts in the extras: "Fancy something special?" (he typed "Fancy something for special?"; read as a slip).
 - **LIVE 27 Dec, Ben's OK** (theme PR 222). Picture: mockups/premium-cuts-line-2026-12-27.png.
+
+## "What is a choice?" pop-up (27 Dec 2026)
+- **Ben:** it could be made more clear.
+- **Found:** it needed scrolling on a phone, and its servings were typed in: mince 8 (the product says 9), whole chicken 4 (the product says 4–5).
+- **DRAFT, not live** (theme branch ben/what-is-a-choice): opens with "Each cut you pick is one choice"; three cuts with photo, packs and servings read from the products; then how many choices the picked box has. Taken out: the paragraph on portions and the "up to" count. Picture: mockups/what-is-a-choice-popup-2026-12-27.png.
