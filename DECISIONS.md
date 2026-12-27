@@ -420,4 +420,4 @@
 
 ## Line under Premium cuts (27 Dec 2026)
 - **Ben:** a line under Premium cuts in the extras: "Fancy something special?" (he typed "Fancy something for special?"; read as a slip).
-- **DRAFT, not live** (theme branch ben/premium-cuts-line). Picture: mockups/premium-cuts-line-2026-12-27.png.
+- **LIVE 27 Dec, Ben's OK** (theme PR 222). Picture: mockups/premium-cuts-line-2026-12-27.png.
