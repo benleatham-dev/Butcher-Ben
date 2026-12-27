@@ -410,10 +410,10 @@
 - **LIVE, same OK:** removed the rule that skipped anyone sent a welcome email in the last 4 days. It had blocked all 10 people due this email since 18 Dec. The door-to-door (D2D-) code rule stays.
 - **Ben:** the guarantee is one short line, not the focus, and pages don't need so much detail: "If something's not right, we'll put it right."
 - **Found:** the 48-hour limit has been on the site since the first version (6 Oct 2026). No record of who decided it. Policies unchanged.
-- **DRAFT, not live:** the shorter wording on 14 pages (theme branch ben/shorter-guarantee). Waiting for Ben's yes.
+- **LIVE 27 Dec, Ben's OK:** the shorter wording on 14 pages (theme PR 221). The policies, Terms, Delivery, My account and corporate gifting still say 48 hours.
 - **Undo the email:** old wording, subject and rules are in email-backups/XKFbxm-abandoned-checkout-2-before-27-dec.json.
 
 ## Review line and saved-box offer (27 Dec 2026)
 - **Ben:** "can we remove the before cut off from skip pause or cancel any time on the review page. also the pickup where you left off box could be smaller".
-- **DRAFT, not live** (theme branch ben/review-line-smaller-resume): "Skip, pause or cancel any time" beside Checkout and in the Subscribe panel. The subscription wording box keeps "any time before the cut-off".
+- **LIVE 27 Dec, Ben's OK** (theme PR 220): "Skip, pause or cancel any time" beside Checkout and in the Subscribe panel. The subscription wording box keeps "any time before the cut-off".
 - Saved-box offer: one slim line, "Medium box saved, 5 of 6 picked", a Carry on button and a Start again link. 62px tall on a normal phone, was 174px. Picture: mockups/saved-box-smaller-and-review-line-2026-12-27.png.
