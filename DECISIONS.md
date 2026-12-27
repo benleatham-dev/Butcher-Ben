@@ -404,3 +404,11 @@
 - **Ben:** "Could we have a button if someone's on a one-time purchase offering them to subscribe and say, save".
 - **What:** where subscribers see "Scratch to save?", one-time buyers see "Save £16 a box" (the real saving for their size), their free meat if they picked one, and a Subscribe button. It asks how often first, then switches the box without leaving Review. The scratch card line then appears if they can have it.
 - **Theme branch** `ben/review-subscribe-button`. Pictures: mockups/review-subscribe-phone.jpg, review-subscribe-computer.jpg
+
+## Second abandoned checkout email and shorter guarantee wording (27 Dec 2026)
+- **LIVE, Ben's OK 27 Dec:** flow Whhzq5, email "2 - 48 hr - Founder email" (template XKFbxm). New wording: reassures people instead of asking what went wrong. Subject "Still thinking it over?", preview "Your box is saved if you'd like it."
+- **LIVE, same OK:** removed the rule that skipped anyone sent a welcome email in the last 4 days. It had blocked all 10 people due this email since 18 Dec. The door-to-door (D2D-) code rule stays.
+- **Ben:** the guarantee is one short line, not the focus, and pages don't need so much detail: "If something's not right, we'll put it right."
+- **Found:** the 48-hour limit has been on the site since the first version (6 Oct 2026). No record of who decided it. Policies unchanged.
+- **DRAFT, not live:** the shorter wording on 14 pages (theme branch ben/shorter-guarantee). Waiting for Ben's yes.
+- **Undo the email:** old wording, subject and rules are in email-backups/XKFbxm-abandoned-checkout-2-before-27-dec.json.

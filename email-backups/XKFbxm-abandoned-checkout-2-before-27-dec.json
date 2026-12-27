@@ -1,0 +1,195 @@
+{
+ "template": {
+  "id": "XKFbxm",
+  "name": "Butcher Ben — Abandoned Checkout 4: Founder note from Ben (plain text)",
+  "editor_type": "SYSTEM_DRAGGABLE",
+  "html": "<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:v=\"urn:schemas-microsoft-com:vml\">\n<head>\n<title>\n</title>\n<!--[if !mso]><!-->\n<meta content=\"IE=edge\" http-equiv=\"X-UA-Compatible\"/>\n<!--<![endif]-->\n<meta content=\"text/html; charset=utf-8\" http-equiv=\"Content-Type\"/>\n<meta content=\"width=device-width, initial-scale=1\" name=\"viewport\"/>\n<!--[if mso]>\n        <noscript>\n        <xml>\n        <o:OfficeDocumentSettings>\n          <o:AllowPNG/>\n          <o:PixelsPerInch>96</o:PixelsPerInch>\n        </o:OfficeDocumentSettings>\n        </xml>\n        </noscript>\n        <![endif]-->\n<!--[if lte mso 11]>\n        <style type=\"text/css\" data-inliner=\"ignore\">\n          .mj-outlook-group-fix { width:100% !important; }\n        </style>\n        <![endif]-->\n<!--[if !mso]><!--><!--<![endif]-->\n<style>a:not([name]) {color:#222;text-decoration:underline}\na:link {color:#222;text-decoration:underline}\na:visited {color:#222;text-decoration:underline}\na:active {color:#222;text-decoration:underline}\na:hover {color:#222;text-decoration:underline}</style><style>@import url(https://static-forms.klaviyo.com/fonts/api/v1/RtFGxg/custom_fonts.css);\n#outlook a {\n    padding: 0\n    }\nbody {\n    margin: 0;\n    padding: 0;\n    -webkit-text-size-adjust: 100%;\n    -ms-text-size-adjust: 100%\n    }\ntable, td {\n    border-collapse: collapse;\n    mso-table-lspace: 0;\n    mso-table-rspace: 0\n    }\nimg {\n    border: 0;\n    line-height: 100%;\n    outline: none;\n    text-decoration: none;\n    -ms-interpolation-mode: bicubic\n    }\np {\n    display: block;\n    margin: 13px 0\n    }\n@media only screen and (min-width: 480px) {\n    .mj-column-per-100 {\n        width: 100% !important;\n        max-width: 100%\n        }\n    }\n.moz-text-html .mj-column-per-100 {\n    width: 100% !important;\n    max-width: 100%\n    }\n@media only screen and (max-width: 480px) {\n    div.kl-row.colstack div.kl-column {\n        display: block !important;\n        width: 100% !important\n        }\n    }\n@media only screen and (max-width: 480px) {\n    .component-wrapper .mob-no-spc {\n        padding-left: 0 !important;\n        padding-right: 0 !important\n        }\n    }\nimg {\n    border: 0;\n    height: auto;\n    line-height: 100%;\n    outline: none;\n    text-decoration: none;\n    max-width: 100%\n    }\n.root-container {\n    background-repeat: repeat !important;\n    background-size: auto !important;\n    background-position: left top !important\n    }\n.root-container-spacing {\n    padding-top: 50px !important;\n    padding-bottom: 20px !important;\n    font-size: 0 !important\n    }\n.content-padding {\n    padding-left: 0 !important;\n    padding-right: 0 !important\n    }\n.content-padding.kl-first {\n    padding-top: 0 !important\n    }\n.content-padding.kl-last {\n    padding-bottom: 0 !important\n    }\n@media only screen and (max-width: 480px) {\n    td.mobile-only {\n        display: table-cell !important\n        }\n    div.mobile-only {\n        display: block !important\n        }\n    table.mobile-only {\n        display: table !important\n        }\n    .desktop-only {\n        display: none !important\n        }\n    }\n@media only screen and (max-width: 480px) {\n    .table-mobile-only {\n        display: table-cell !important;\n        max-height: none !important\n        }\n    .table-mobile-only.block {\n        display: block !important\n        }\n    .table-mobile-only.inline-block {\n        display: inline-block !important\n        }\n    .table-desktop-only {\n        max-height: 0 !important;\n        display: none !important;\n        mso-hide: all !important;\n        overflow: hidden !important\n        }\n    }\np {\n    margin-left: 0;\n    margin-right: 0;\n    margin-top: 0;\n    margin-bottom: 0;\n    padding-bottom: 1em\n    }\n@media only screen and (max-width: 480px) {\n    body.mce-content-body, /* NOTE: needed for internal tinymce styles */.kl-text > div, .kl-table-subblock > div, .kl-split-subblock > div {\n        font-size: 16px !important;\n        line-height: 1.3 !important\n        }\n    }\nh1 {\n    color: #222;\n    font-family: Helvetica, Arial, sans-serif;\n    font-size: 24px;\n    font-style: normal;\n    font-weight: 400;\n    line-height: 1.1;\n    letter-spacing: 0;\n    margin: 0;\n    margin-bottom: 20px;\n    text-align: left\n    }\n@media only screen and (max-width: 480px) {\n    h1 {\n        font-size: 40px !important;\n        line-height: 1.3 !important\n        }\n    }\nh2 {\n    color: #222;\n    font-family: Helvetica, Arial, sans-serif;\n    font-size: 20px;\n    font-style: normal;\n    font-weight: 700;\n    line-height: 1.1;\n    letter-spacing: 0;\n    margin: 0;\n    margin-bottom: 16px;\n    text-align: left\n    }\n@media only screen and (max-width: 480px) {\n    h2 {\n        font-size: 32px !important;\n        line-height: 1.1 !important\n        }\n    }\nh3 {\n    color: #222;\n    font-family: Helvetica, Arial, sans-serif;\n    font-size: 18px;\n    font-style: normal;\n    font-weight: 700;\n    line-height: 1.1;\n    letter-spacing: 0;\n    margin: 0;\n    margin-bottom: 12px;\n    text-align: left\n    }\n@media only screen and (max-width: 480px) {\n    h3 {\n        font-size: 24px !important;\n        line-height: 1.1 !important\n        }\n    }\nh4 {\n    color: #222;\n    font-family: Helvetica, Arial, sans-serif;\n    font-size: 16px;\n    font-style: normal;\n    font-weight: 400;\n    line-height: 1.1;\n    letter-spacing: 0;\n    margin: 0;\n    margin-bottom: 9px;\n    text-align: left\n    }\n@media only screen and (max-width: 480px) {\n    h4 {\n        font-size: 18px !important;\n        line-height: 1.1 !important\n        }\n    }\n@media only screen and (max-width: 480px) {\n    .root-container {\n        width: 100% !important\n        }\n    .root-container-spacing {\n        padding: 10px !important\n        }\n    .content-padding {\n        padding-left: 0 !important;\n        padding-right: 0 !important\n        }\n    .content-padding.kl-first {\n        padding-top: 0 !important\n        }\n    .content-padding.kl-last {\n        padding-bottom: 0 !important\n        }\n    .kl-column > .component-wrapper {\n        padding-left: 0 !important;\n        padding-right: 0 !important;\n        width: unset !important\n        }\n    .kl-text {\n        padding-right: 18px !important;\n        padding-left: 18px !important\n        }\n    }</style></head>\n<body style=\"word-spacing:normal;background-color:#FFFFFF;\">\n<!-- TRACKING_PIXEL_TOP -->\n<div class=\"root-container\" id=\"root-container\" style=\"background-color:#FFFFFF;\">\n<div class=\"root-container-spacing\">\n<table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"kl-section\" role=\"presentation\" style=\"background:#FFFFFF;background-color:#FFFFFF;width:100%;\">\n<tbody>\n<tr>\n<td>\n<!--[if mso | IE]><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"kl-section-outlook\" style=\"width:600px;\" width=\"600\" bgcolor=\"#FFFFFF\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n<div style=\"margin:0px auto;max-width:600px;\">\n<table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"width:100%;\">\n<tbody>\n<tr>\n<td style=\"direction:ltr;font-size:0px;padding:0px;text-align:center;\">\n<!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"\" style=\"width:600px;\" width=\"600\" bgcolor=\"#FFFFFF\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n<div style=\"background:#FFFFFF;background-color:#FFFFFF;margin:0px auto;border-radius:0px 0px 0px 0px;max-width:600px;\">\n<table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#FFFFFF;background-color:#FFFFFF;width:100%;border-radius:0px 0px 0px 0px;\">\n<tbody>\n<tr>\n<td style=\"direction:ltr;font-size:0px;padding:20px 0;padding-bottom:24px;padding-left:0px;padding-right:0px;padding-top:24px;text-align:center;\">\n<!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><![endif]-->\n<div class=\"content-padding kl-first kl-last\">\n<!--[if true]><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"600\" style=\"width:600px;direction:ltr\"><tr><![endif]-->\n<div class=\"kl-row colstack\" style=\"display:table;table-layout:fixed;width:100%;\">\n<!--[if true]><td style=\"vertical-align:top;width:600px;\"><![endif]-->\n<div class=\"kl-column\" style=\"display:table-cell;vertical-align:top;width:100%;\">\n<div class=\"mj-column-per-100 mj-outlook-group-fix component-wrapper\" style=\"font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;\">\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"width:100%;\" width=\"100%\">\n<tbody>\n<tr>\n<td class=\"\" style=\"vertical-align:top;padding-top:0px;padding-right:24px;padding-bottom:0px;padding-left:24px;\">\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"\" width=\"100%\">\n<tbody>\n<tr>\n<td align=\"left\" class=\"kl-text\" style=\"font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;\">\n<div style=\"font-family:Helvetica, Arial, sans-serif;font-size:16px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.5;text-align:left;color:#222222;\"><div><p>Hi {{ first_name|default:'there' }},</p><p>It's Ben here, the founder of Butcher Ben.</p><p>Looks like you got as far as checkout the other day but didn't quite finish, so I wanted to drop you a quick note and make sure nothing went wrong.</p><p>If something put you off, whether it was the price, the subscription, delivery or something else entirely, I'd genuinely love to know. Just hit reply. It comes straight to us.</p><p>I grew up in the Yorkshire Dales, trained as a chef, and started Butcher Ben because eating really good meat should be a lot easier than it is. So if there's anything stopping you, I want to hear about it.</p><p style=\"padding-bottom:0\">And if you just got distracted (it happens to the best of us), your box is saved right here:<br/><a href=\"{{ event.extra.responsive_checkout_url }}\" rel=\"noopener noreferrer nofollow\" style=\"color:#222; text-decoration:underline\" target=\"_blank\"><span>Finish my box →</span></a></p></div></div>\n</td>\n</tr>\n</tbody>\n</table>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div class=\"mj-column-per-100 mj-outlook-group-fix component-wrapper\" style=\"font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;\">\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"width:100%;\" width=\"100%\">\n<tbody>\n<tr>\n<td class=\"\" style=\"vertical-align:top;padding-top:0px;padding-right:24px;padding-bottom:24px;padding-left:24px;\">\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"\" width=\"100%\">\n<tbody>\n<tr>\n<td align=\"left\" class=\"kl-text\" style=\"font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;\">\n<div style=\"font-family:Helvetica, Arial, sans-serif;font-size:16px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.5;text-align:left;color:#222222;\"><p style=\"padding-bottom:0\">Thanks for considering us,<br/>Ben<br/>Founder, Butcher Ben</p></div>\n</td>\n</tr>\n</tbody>\n</table>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div class=\"mj-column-per-100 mj-outlook-group-fix component-wrapper\" style=\"font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;\">\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"width:100%;\" width=\"100%\">\n<tbody>\n<tr>\n<td class=\"\" style=\"vertical-align:top;padding-top:12px;padding-right:24px;padding-bottom:0px;padding-left:24px;\">\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"\" width=\"100%\">\n<tbody>\n<tr>\n<td align=\"left\" class=\"kl-text\" style=\"font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;\">\n<div style=\"font-family:Helvetica, Arial, sans-serif;font-size:12px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.5;text-align:left;color:#888888;\"><p style=\"padding-bottom:0\">Don't want these emails? {% unsubscribe %}<br/>{{ organization.name }}, {{ organization.full_address }}</p></div>\n</td>\n</tr>\n</tbody>\n</table>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n</div>\n<!--[if true]></td><![endif]-->\n</div>\n<!--[if true]></tr></table><![endif]-->\n</div>\n<!--[if mso | IE]></table><![endif]-->\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n<!--[if mso | IE]></td></tr></table></table><![endif]-->\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n<!--[if mso | IE]></td></tr></table><![endif]-->\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n</div>\n<!-- TRACKING_PIXEL_BOTTOM -->\n</body>\n</html>",
+  "text": null,
+  "amp": null,
+  "created": "2026-12-03T16:57:49+00:00",
+  "updated": "2026-12-03T16:57:50+00:00",
+  "definition": {
+   "body": {
+    "properties": {
+     "id": "root-container",
+     "css_class": "bodyTable"
+    },
+    "styles": {
+     "background_color": "#FFFFFF",
+     "width": 600
+    },
+    "id": "30faec0d079847d982554b0ac6766896",
+    "sections": [
+     {
+      "content_type": "section",
+      "type": "section",
+      "data": {
+       "properties": {},
+       "display_options": {},
+       "styles": {
+        "background_color": "#FFFFFF",
+        "inner_padding_bottom": 24,
+        "inner_padding_left": 0,
+        "inner_padding_right": 0,
+        "inner_padding_top": 24
+       }
+      },
+      "id": "a63510128bb041ba9f738ecf06adc6ed",
+      "data_id": "707368450cbf4a83bb3df8c712314ac6",
+      "rows": [
+       {
+        "data": {
+         "styles": {
+          "column_layout": "1-column-full-width"
+         }
+        },
+        "id": "527f5c089a23431abe926f091feb2451",
+        "data_id": "00042d19a87146b2a1af76893f734888",
+        "columns": [
+         {
+          "id": "7e9590677b2d41d5a87cea66765cfcbd",
+          "data_id": "67ed9a8c07af4490b504af35ef2cb1c3",
+          "data": {},
+          "blocks": [
+           {
+            "content_type": "block",
+            "type": "text",
+            "data": {
+             "content": "<div><p>Hi {{ first_name|default:'there' }},</p><p>It's Ben here, the founder of Butcher Ben.</p><p>Looks like you got as far as checkout the other day but didn't quite finish, so I wanted to drop you a quick note and make sure nothing went wrong.</p><p>If something put you off, whether it was the price, the subscription, delivery or something else entirely, I'd genuinely love to know. Just hit reply. It comes straight to us.</p><p>I grew up in the Yorkshire Dales, trained as a chef, and started Butcher Ben because eating really good meat should be a lot easier than it is. So if there's anything stopping you, I want to hear about it.</p><p>And if you just got distracted (it happens to the best of us), your box is saved right here:<br><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"{{ event.extra.responsive_checkout_url }}\"><span>Finish my box →</span></a></p></div>",
+             "display_options": {},
+             "styles": {
+              "block_padding_bottom": 0,
+              "block_padding_left": 24,
+              "block_padding_right": 24,
+              "block_padding_top": 0
+             }
+            },
+            "id": "98a074eea1ea4b509157d43c384a1d7d",
+            "data_id": "d04e35e44a894833afecd61217fda344"
+           },
+           {
+            "content_type": "block",
+            "type": "text",
+            "data": {
+             "content": "<p>Thanks for considering us,<br>Ben<br>Founder, Butcher Ben</p>",
+             "display_options": {},
+             "styles": {
+              "block_padding_bottom": 24,
+              "block_padding_left": 24,
+              "block_padding_right": 24,
+              "block_padding_top": 0
+             }
+            },
+            "id": "154f73346f5044169724a8c80e675360",
+            "data_id": "fd58f37324db477ca20d7c48e30fba11"
+           },
+           {
+            "content_type": "block",
+            "type": "text",
+            "data": {
+             "content": "<p>Don't want these emails? {% unsubscribe %}<br>{{ organization.name }}, {{ organization.full_address }}</p>",
+             "display_options": {},
+             "styles": {
+              "block_padding_bottom": 0,
+              "block_padding_left": 24,
+              "block_padding_right": 24,
+              "block_padding_top": 12,
+              "color": "#888888",
+              "font_size": 12
+             }
+            },
+            "id": "908d7d2f8ce64e798b8b6fa6e113b6b3",
+            "data_id": "53e5d3f3bc8f46a682e392c5faa9eb32"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "styles": [
+    {
+     "style_type": "base-styles",
+     "properties": {},
+     "styles": {
+      "content_background_color": "#FFFFFF"
+     },
+     "id": "4212090e32cb492a80975bb08a577c0f"
+    },
+    {
+     "style_type": "text-styles",
+     "styles": {
+      "color": "#222222",
+      "font_family": "Helvetica, Arial, sans-serif",
+      "font_size": 16,
+      "line_height": 1.5,
+      "mobile_font_size": 16,
+      "text_align": "left"
+     },
+     "id": "4614fba7d6ac463db69b60f8050164d2"
+    },
+    {
+     "style_type": "link-styles",
+     "styles": {
+      "color": "#222222",
+      "text_decoration": "underline"
+     },
+     "id": "7ea1e42880f4474db91e5471f90d5862"
+    },
+    {
+     "style_type": "heading-1-styles",
+     "styles": {
+      "color": "#222222",
+      "font_family": "Helvetica, Arial, sans-serif",
+      "font_size": 24
+     },
+     "id": "505707c95a2e459b9e3b3693ec70570d"
+    },
+    {
+     "style_type": "heading-2-styles",
+     "styles": {
+      "color": "#222222",
+      "font_family": "Helvetica, Arial, sans-serif",
+      "font_size": 20
+     },
+     "id": "ab5bdd5de9a143df96e11ed1e084aebf"
+    },
+    {
+     "style_type": "heading-3-styles",
+     "styles": {
+      "color": "#222222",
+      "font_family": "Helvetica, Arial, sans-serif",
+      "font_size": 18
+     },
+     "id": "c5078d9d03254249b572febf636fd321"
+    },
+    {
+     "style_type": "heading-4-styles",
+     "styles": {
+      "color": "#222222",
+      "font_family": "Helvetica, Arial, sans-serif",
+      "font_size": 16
+     },
+     "id": "6fa4bdd348f546c88845c17116122d9e"
+    },
+    {
+     "style_type": "mobile-styles",
+     "properties": {},
+     "styles": {},
+     "id": "628cf269954d445a809e79cc2390e38f"
+    }
+   ],
+   "id": "61beb3cb076a4492b0a71dcfdf36c935",
+   "template_id": "XKFbxm"
+  }
+ },
+ "flow_email": {
+  "subject": "Meat me back at  the checkout?",
+  "preview": "Ben here, did something go wrong at checkout? ",
+  "flow": "Whhzq5",
+  "action": "127586549",
+  "filters": "no D2D- code in 3 days; no welcome flow (WkfNqq) email in 4 days"
+ }
+}
