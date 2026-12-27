@@ -417,3 +417,7 @@
 - **Ben:** "can we remove the before cut off from skip pause or cancel any time on the review page. also the pickup where you left off box could be smaller".
 - **LIVE 27 Dec, Ben's OK** (theme PR 220): "Skip, pause or cancel any time" beside Checkout and in the Subscribe panel. The subscription wording box keeps "any time before the cut-off".
 - Saved-box offer: one slim line, "Medium box saved, 5 of 6 picked", a Carry on button and a Start again link. 62px tall on a normal phone, was 174px. Picture: mockups/saved-box-smaller-and-review-line-2026-12-27.png.
+
+## Line under Premium cuts (27 Dec 2026)
+- **Ben:** a line under Premium cuts in the extras: "Fancy something special?" (he typed "Fancy something for special?"; read as a slip).
+- **DRAFT, not live** (theme branch ben/premium-cuts-line). Picture: mockups/premium-cuts-line-2026-12-27.png.
