@@ -426,3 +426,4 @@
 - **Ben:** it could be made more clear.
 - **Found:** it needed scrolling on a phone, and its servings were typed in: mince 8 (the product says 9), whole chicken 4 (the product says 4–5).
 - **DRAFT, not live** (theme branch ben/what-is-a-choice): opens with "Each cut you pick is one choice"; three cuts with photo, packs and servings read from the products; then how many choices the picked box has. Taken out: the paragraph on portions and the "up to" count. Picture: mockups/what-is-a-choice-popup-2026-12-27.png.
+- **Ben:** say it costs the same amount, not that it comes in a set amount. Now "Each cut you pick is one choice, and every choice costs the same amount." The last line about the box price is gone, as it repeated this. Picture: mockups/what-is-a-choice-popup-2026-12-27-v2.png.
