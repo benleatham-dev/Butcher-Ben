@@ -566,3 +566,6 @@
 ## Price line above Checkout on phones, not bold (28 Dec 2026)
 - **Ben:** unbold the IM Fell in the Review bar on mobile. "Today £93 + delivery" goes to the normal weight, same size. The same bar shows on the free meat and add ons steps, so it changes there too. Theme branch ben/unbold-review-price. **Not live, waiting for OK.** Picture: mockups/review-price-not-bold-2026-12-28.png.
 - **LIVE 28 Dec 2026** (Ben: "Yes."), theme PR 249.
+
+## Body text one step back down (28 Dec 2026)
+- **Ben, after seeing 600 live:** too thick, go one thickness down on the Cormorant Garamond. Now 500, still one step thicker than it was at the start of the evening (400). Totals and key words stay bold. 108 comparisons, nothing cut off. Theme branch ben/body-text-one-step-down. **Not live, waiting for OK.** Pictures: mockups/body-text-one-step-down-2026-12-28-computer.png and -phone.png.
