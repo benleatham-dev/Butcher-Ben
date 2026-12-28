@@ -497,3 +497,4 @@
 - **Ben:** mock up step 2 as "over 50 cuts" (was "over 150 products"). Checked in Shopify: 51 box cuts live, plus 2 premium extras.
 - "Over 150" is also in 7 other places: the home page FAQ, How it works (twice), Better value meat (twice), Know your farm (twice). Draft changes them all, and takes "oven-ready meals" out of that FAQ answer because none can be chosen today.
 - Theme branch ben/over-50-cuts. **Not live, waiting for OK.** Pictures: mockups/home-over-50-cuts-2026-12-28-phone.png and -computer.png.
+- **Ben's OK: "yes, put over 50 cuts live".** Merged 28 Dec 2026 (theme PR 241), all eight places, "oven-ready meals" out of the FAQ answer.
