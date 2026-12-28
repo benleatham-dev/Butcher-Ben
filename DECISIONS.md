@@ -447,3 +447,8 @@
 - **LIVE 28 Dec, Ben's "yes"** (theme PR 228): capitals, slightly smaller heading, italic delivered line, lines a little lower, no exclamation mark.
 - **Ben:** change the banner button to "Get Started". **LIVE 28 Dec, Ben's OK** (theme PR 229). Pictures: mockups/home-hero-28dec-get-started-computer.png and -phone.png.
 - **Ben:** the button is a bit big on mobile. Now 138 x 41 (was 159 x 45); tablets and computers unchanged. **LIVE 28 Dec, Ben's OK** (theme PR 230). Picture: mockups/home-hero-28dec-button-phone.png.
+
+## Review: "What you pay" line removed (28 Dec 2026)
+- **Ben:** get rid of the "What you pay" line on Review so the Trustpilot review can move up.
+- Checkout, and on computers the review under it, sit 31px higher (35px on phones). On phones the review was already above the prices, so it stays put. Prices unchanged; checked with and without the scratch card, buy once, and no free meat.
+- Theme branch ben/review-no-what-you-pay. **Not live, waiting for OK.** Pictures: mockups/review-no-what-you-pay-2026-12-28-computer.png and -phone.png.
