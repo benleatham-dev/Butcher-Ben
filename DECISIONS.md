@@ -464,5 +464,5 @@
 - **LIVE 28 Dec, Ben's OK** (theme PR 235). Pictures: mockups/free-meat-own-line-2026-12-28-phone.png and -computer.png.
 
 ## Home banner: heading slightly bigger on phones (28 Dec 2026)
-- **Ben:** main hero text slightly bigger on mobile, then "5% more". 37px, was 32px. Computers and tablets unchanged.
-- Theme branch ben/hero-phone-heading. **Not live, waiting for OK.** Picture: mockups/hero-phone-heading-2026-12-28.png.
+- **Ben:** main hero text slightly bigger on mobile. Tried 5% more on top, then "go with the 10% bigger": 35px, was 32px. Computers and tablets unchanged.
+- **LIVE 28 Dec, Ben's OK** (theme PR 236). Picture: mockups/hero-phone-heading-2026-12-28.png.
