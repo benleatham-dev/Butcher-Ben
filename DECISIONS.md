@@ -481,3 +481,5 @@
 - **Mock-up, nothing built or live:** the scrolling strip becomes three facts; "3 steps to exceptional meat" becomes "Exceptional meat, made easy" with three photo cards; the steps shrink to one line above the button.
 - **Range number:** the site says over 150 products. About 52 are set up for boxes today. The mock-up says 50+. Ben to confirm.
 - Pictures: mockups/home-value-stack-2026-12-28-phone.png and -computer.png.
+- **Ben, after seeing it:** don't copy their layout, take the point they're making. Photo-card version dropped.
+- **Ben's line:** "We're here to make meat genuinely easy." Now the heading of How it works. Same drawings and layout; steps read One Shop, Sorted / No Mystery Box / No Waiting In. Theme branch ben/home-meat-genuinely-easy. **Not live, waiting for OK.** Pictures: mockups/home-meat-genuinely-easy-2026-12-28-phone.png and -computer.png.
