@@ -539,3 +539,5 @@
 ## Bigger logo on tablets (28 Dec 2026)
 - **Ben:** make the Butcher Ben logo on tablet a bit bigger. Upright 58 to 67px tall (was 46 to 60), on its side 53px (was 42). Phones and laptops from 1280px wide stay as they are; small windows of 1000 to 1279px on a computer get the bigger logo too.
 - Theme branch ben/tablet-logo-bigger. **Not live, waiting for OK.** Pictures: mockups/tablet-logo-bigger-2026-12-28-upright.png and -sideways.png.
+- **LIVE 28 Dec 2026** (Ben: "yes, put both live"): bigger tablet logo, theme PR 245; "Exceptional meat in 3 easy steps" on the seven pages, theme PR 246.
+- Ben also edited the home page points in the Shopify editor at 23:20 on 28 Dec ("Our ‘Easy’ Promise", "Competitively priced" on one line, and longer traceable wording). His wording stands.
