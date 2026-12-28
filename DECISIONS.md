@@ -440,3 +440,4 @@
 - **Ben:** move "Delivered from" and everything above it up a bit. Up 24px on computers; the offer line and button stay put; phones and tablets unchanged. **LIVE 28 Dec, Ben's OK** (theme PR 227). Picture: mockups/home-hero-28dec-computer-v3.png.
 - **Ben asked to see** a capital on each word. Two options shown, nothing changed: heading only, or heading and both lines under it. Pictures: mockups/home-hero-28dec-capitals-computer.png and -phone.png.
 - **Ben:** try italics on the delivered line. Theme branch ben/hero-price-italic. **Not live, waiting for OK.** Pictures: mockups/home-hero-28dec-italic-computer.png and -phone.png.
+- **Ben:** likes the capitals. Built: capitals on the heading, with the italic delivered line, same branch. **Not live, waiting for OK.** Pictures: mockups/home-hero-28dec-capitals-italic-computer.png and -phone.png.
