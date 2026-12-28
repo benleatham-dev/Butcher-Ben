@@ -565,3 +565,4 @@
 
 ## Price line above Checkout on phones, not bold (28 Dec 2026)
 - **Ben:** unbold the IM Fell in the Review bar on mobile. "Today £93 + delivery" goes to the normal weight, same size. The same bar shows on the free meat and add ons steps, so it changes there too. Theme branch ben/unbold-review-price. **Not live, waiting for OK.** Picture: mockups/review-price-not-bold-2026-12-28.png.
+- **LIVE 28 Dec 2026** (Ben: "Yes."), theme PR 249.
