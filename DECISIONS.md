@@ -474,3 +474,10 @@
 ## Review heading: short wording on one-time boxes only (28 Dec 2026)
 - **Ben:** the shorter heading was only meant for one-time boxes. Regular boxes: "Your medium box, every 4 weeks". One-time boxes: "Your medium box" (was "One medium box").
 - **LIVE 28 Dec, Ben's OK** (theme PR 238). Picture: mockups/review-heading-regular-and-one-time-2026-12-28.png.
+
+## Home page: value first, Grüns style (28 Dec 2026)
+- **Ben:** look at how Grüns stack value and get to the value proposition sooner; use our "How it works" section the same way.
+- **What Grüns do** (gruns.co, seen 28 Dec 2026): three plain numbers under the first button (60+ ingredients, 21 vitamins, 6g fibre), then one headline on ease and three photo cards: taste, ease, what you get. No numbered steps in that spot.
+- **Mock-up, nothing built or live:** the scrolling strip becomes three facts; "3 steps to exceptional meat" becomes "Exceptional meat, made easy" with three photo cards; the steps shrink to one line above the button.
+- **Range number:** the site says over 150 products. About 52 are set up for boxes today. The mock-up says 50+. Ben to confirm.
+- Pictures: mockups/home-value-stack-2026-12-28-phone.png and -computer.png.
