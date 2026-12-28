@@ -456,4 +456,4 @@
 
 ## Review heading: "Your medium box, every 4 weeks" (28 Dec 2026)
 - **Ben:** "can we also call it Your medium box, every 4 weeks" (was "A medium box every 4 weeks"). Size and weeks follow what they picked. One-time boxes still say "One medium box".
-- Theme branch ben/review-title-your-box. **Not live, waiting for OK.** Pictures: mockups/review-your-medium-box-2026-12-28-phone.png and -computer.png.
+- **LIVE 28 Dec, Ben's OK** (theme PR 233). Pictures: mockups/review-your-medium-box-2026-12-28-phone.png and -computer.png.
