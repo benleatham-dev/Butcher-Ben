@@ -443,3 +443,4 @@
 - **Ben:** likes the capitals. Built: capitals on the heading, with the italic delivered line, same branch. **Not live, waiting for OK.** Pictures: mockups/home-hero-28dec-capitals-italic-computer.png and -phone.png.
 - **Ben:** "ok slightly lower the brilliant boxes block". The two lines under the heading are 10px lower (5px on phones); nothing else moves. Built with the heading capitals and italic delivered line. **Not live yet.** Pictures: mockups/home-hero-28dec-final-computer.png and -phone.png.
 - **Ben:** "remove the !" from the free meat line. Done on the same branch; the final pictures are updated. **Not live yet.**
+- **Ben:** "ever so slightly shrink the hero main text". Heading 68px to 64px on computers, 34px to 32px on phones. Same branch, final pictures updated. **Not live yet.** Pictures: mockups/home-hero-28dec-heading-size-computer.png and -phone.png.
