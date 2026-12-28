@@ -466,3 +466,7 @@
 ## Home banner: heading slightly bigger on phones (28 Dec 2026)
 - **Ben:** main hero text slightly bigger on mobile. Tried 5% more on top, then "go with the 10% bigger": 35px, was 32px. Computers and tablets unchanged.
 - **LIVE 28 Dec, Ben's OK** (theme PR 236). Picture: mockups/hero-phone-heading-2026-12-28.png.
+
+## Home banner: text in line with the logo (28 Dec 2026)
+- **Ben:** align it to the same point left as the logo. The whole block (heading, lines, button, and the Trustpilot box on phones) moves 8px left on phones. Tablets and small laptops line up too; computers 1280px and wider already did.
+- Theme branch ben/hero-line-up-with-logo. **Not live, waiting for OK.** Picture: mockups/hero-in-line-with-logo-2026-12-28.png.
