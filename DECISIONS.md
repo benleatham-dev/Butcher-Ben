@@ -547,3 +547,4 @@
 - Stay lighter on purpose: switched-off buttons, steps not reached yet, example text inside form boxes, comparison table dashes. Brown labels such as "How it works" unchanged. The reps' Doorstep page unchanged.
 - Checked: 2,407 pieces of text on the page layouts, old against new, none harder to read; box builder drawn on a phone. The account pages were checked in the code only, not drawn.
 - Theme branch ben/darker-grey-text. **Not live, waiting for OK.** Pictures: mockups/one-darker-grey-2026-12-28-computer.png and -phone.png.
+- **Ben:** a touch lighter than the darkest, "one shade lighter", but one consistent colour. Now #46403A everywhere, about 9 to 1 on our cream, halfway between #3A3530 and today's three steps text (#514A43). Text that was already #3A3530 moves to it too, so it really is one colour. **Not live, waiting for OK.** Pictures: mockups/one-grey-a-shade-lighter-2026-12-28-computer.png and -phone.png.
