@@ -526,3 +526,7 @@
 - **Ben:** tighter looks funny on desktop, go back there; keep it smaller on mobile. Done: first size and gap from 768px wide up, smaller and tighter below. **Not live, waiting for OK.** Pictures: mockups/home-why-butcher-ben-final-2026-12-28-computer.png and -phone.png.
 - **Ben:** change the How it works heading to "Exceptional meat in 3 easy steps". Drafted on the same theme branch, home page only (seven other pages still say 3 or Three steps to exceptional meat). **Not live, waiting for OK.** Pictures: mockups/home-3-easy-steps-2026-12-28-computer.png and -phone.png.
 - **LIVE 28 Dec 2026** (Ben: "yes, put both live"), theme PR 243: "Exceptional meat in 3 easy steps" heading, and "Exceptional meat at exceptional value" under "Why Butcher Ben?".
+
+## Home page: four points in two short paragraphs (28 Dec 2026)
+- **Ben:** break each of the four points into two paragraphs, after "we really mean it", "genuinely great prices", "meat comes from" and "nutrient dense soils". Words unchanged.
+- In the Shopify editor, a new line in the text box now starts a new paragraph. Theme branch ben/value-points-two-paragraphs. **Not live, waiting for OK.** Pictures: mockups/home-points-two-paragraphs-2026-12-28-computer.png and -phone.png.
