@@ -461,4 +461,4 @@
 
 ## Free meat step: "You can change your choice anytime." on its own line (28 Dec 2026)
 - **Ben:** drop it onto another line. Words unchanged. The sentence above is split evenly on phones. The cards and button sit 26px lower on most phones and on computers.
-- Theme branch ben/free-meat-own-line. **Not live, waiting for OK.** Pictures: mockups/free-meat-own-line-2026-12-28-phone.png and -computer.png.
+- **LIVE 28 Dec, Ben's OK** (theme PR 235). Pictures: mockups/free-meat-own-line-2026-12-28-phone.png and -computer.png.
