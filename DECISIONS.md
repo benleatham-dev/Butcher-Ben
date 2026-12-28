@@ -432,7 +432,7 @@
 
 ## Home page banner: "Big on flavour. Low on effort." (28 Dec 2026)
 - **Ben:** make the banner look like his approved picture (design done in Claude chat, handed over with a patch).
-- Applied exactly as handed over, on theme branch ben/home-hero-big-on-flavour. **Not live, waiting for Ben's OK.**
+- Applied exactly as handed over, theme PR 225. **LIVE 28 Dec, Ben's OK.**
 - Checked at 320, 344, 360, 390, 430, 768, 1024, 1280 and 1440 wide; the other slides are unchanged.
 - The £92 is typed in. It matches the Small regular box today.
 - Pictures: mockups/home-hero-28dec-phone.png, mockups/home-hero-28dec-computer.png.
