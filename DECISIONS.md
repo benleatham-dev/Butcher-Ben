@@ -458,3 +458,7 @@
 - **Ben:** "can we also call it Your medium box, every 4 weeks" (was "A medium box every 4 weeks"). Size and weeks follow what they picked. One-time boxes still say "One medium box".
 - **LIVE 28 Dec, Ben's OK** (theme PR 233). Pictures: mockups/review-your-medium-box-2026-12-28-phone.png and -computer.png.
 - **Ben, later the same day:** just "Your medium box". How often it comes still shows in the delivery date box, the price box and the subscription note. **LIVE 28 Dec, Ben's OK** (theme PR 234). Pictures: mockups/review-your-medium-box-short-2026-12-28-phone.png and -computer.png.
+
+## Free meat step: "You can change your choice anytime." on its own line (28 Dec 2026)
+- **Ben:** drop it onto another line. Words unchanged. The sentence above is split evenly on phones. The cards and button sit 26px lower on most phones and on computers.
+- Theme branch ben/free-meat-own-line. **Not live, waiting for OK.** Pictures: mockups/free-meat-own-line-2026-12-28-phone.png and -computer.png.
