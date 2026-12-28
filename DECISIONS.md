@@ -554,3 +554,9 @@
 - **Ben:** the text in "We make great meat genuinely easy" looks a different size to "Exceptional meat in 3 easy steps". He was right: on computers 16.8px against 17.9 to 20px, and bolder and blacker. Both are now 18px on computers, same weight, black. On phones the size already matched, so only the steps' colour and weight change.
 - Also changes the landing pages that use the same sections. Headings untouched.
 - Theme branch ben/match-home-small-text. **Not live, waiting for OK.** Pictures: mockups/home-small-text-match-2026-12-28-computer.png and -phone.png.
+
+## Body text one weight thicker, whole site (28 Dec 2026)
+- **Ben:** a lot of the Cormorant Garamond is in a light grey that is really hard to read. The new grey was already live on it; the rest of the problem was the thin weight (400). It now shows at 500, the weight already under the four home page points. Colour and sizes stay the same.
+- How: the thin versions are no longer loaded, so nothing can use them. The reps' Doorstep page is unchanged.
+- Checked: 108 before and after comparisons (phone and computer), nothing cut off or overflowing. Account pages not drawn.
+- Same theme branch as the home page small text match (ben/match-home-small-text). **Not live, waiting for OK.** Pictures: mockups/thicker-body-text-2026-12-28-computer.png and -phone.png.
