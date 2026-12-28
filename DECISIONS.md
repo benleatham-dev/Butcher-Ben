@@ -444,3 +444,5 @@
 - **Ben:** "ok slightly lower the brilliant boxes block". The two lines under the heading are 10px lower (5px on phones); nothing else moves. Built with the heading capitals and italic delivered line. **Not live yet.** Pictures: mockups/home-hero-28dec-final-computer.png and -phone.png.
 - **Ben:** "remove the !" from the free meat line. Done on the same branch; the final pictures are updated. **Not live yet.**
 - **Ben:** "ever so slightly shrink the hero main text". Heading 68px to 64px on computers, 34px to 32px on phones. Same branch, final pictures updated. **Not live yet.** Pictures: mockups/home-hero-28dec-heading-size-computer.png and -phone.png.
+- **LIVE 28 Dec, Ben's "yes"** (theme PR 228): capitals, slightly smaller heading, italic delivered line, lines a little lower, no exclamation mark.
+- **Ben:** change the banner button to "Get Started". Built on theme branch ben/hero-get-started. **Not live, waiting for OK.** Pictures: mockups/home-hero-28dec-get-started-computer.png and -phone.png.
