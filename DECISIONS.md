@@ -437,4 +437,5 @@
 - The £92 is typed in. It matches the Small regular box today.
 - Pictures: mockups/home-hero-28dec-phone.png, mockups/home-hero-28dec-computer.png.
 - **Ben:** on desktop, put "Delivered from just £92." on a second line and move the rest down a bit. Tablets too; phones unchanged. **LIVE 28 Dec, Ben's OK** (theme PR 226). Picture: mockups/home-hero-28dec-computer-v2.png.
-- **Ben:** move "Delivered from" and everything above it up a bit. Up 24px on computers; the offer line and button stay put; phones and tablets unchanged. Theme branch ben/hero-words-up. **Not live, waiting for OK.** Picture: mockups/home-hero-28dec-computer-v3.png.
+- **Ben:** move "Delivered from" and everything above it up a bit. Up 24px on computers; the offer line and button stay put; phones and tablets unchanged. **LIVE 28 Dec, Ben's OK** (theme PR 227). Picture: mockups/home-hero-28dec-computer-v3.png.
+- **Ben asked to see** a capital on each word. Two options shown, nothing changed: heading only, or heading and both lines under it. Pictures: mockups/home-hero-28dec-capitals-computer.png and -phone.png.
