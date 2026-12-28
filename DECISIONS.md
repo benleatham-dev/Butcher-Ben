@@ -571,3 +571,7 @@
 - **Ben, after seeing 600 live:** too thick, go one thickness down on the Cormorant Garamond. Now 500, still one step thicker than it was at the start of the evening (400). Totals and key words stay bold. 108 comparisons, nothing cut off. Theme branch ben/body-text-one-step-down. **Not live, waiting for OK.** Pictures: mockups/body-text-one-step-down-2026-12-28-computer.png and -phone.png.
 - **LIVE 28 Dec 2026**, theme PR 250 (Ben: "just put the thinner text live and we'll see whether that makes a difference"): thinner text only, same grey.
 - Set aside: the grey one shade lighter (#514A43), including the text under the four points and three steps going from black to grey. Ben asked for it because the text clashes slightly with the headings, then chose to see the thinner text first. Theme branch ben/grey-one-shade-lighter, not live.
+
+## Softer grey text, slightly darker headings (28 Dec 2026)
+- **Ben, with the thinner text live:** a very marginal shade lighter on the grey, and a very marginal shade darker on the IM Fell. Grey #46403A to #4C453F (about 8.5 to 1 on cream, still easy to read). IM Fell headings #1A1714 to #0E0C0A, so nearly pure black. The text under the four points and three steps goes from black to the same grey, as that is where it competed with the headings most. Buttons and other black text unchanged.
+- Replaces the set-aside version (#514A43). Theme branch ben/grey-one-shade-lighter. **Not live, waiting for OK.** Pictures: mockups/softer-grey-darker-headings-2026-12-28-computer.png and -phone.png.
