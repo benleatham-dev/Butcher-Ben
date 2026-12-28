@@ -517,3 +517,8 @@
 - **Ben:** dry-aged isn't true for chicken, so go back. Traceable point: "Know exactly where your meat comes from. Every cut traces back to a named regenerative farm and a native breed." **Not live, waiting for OK.** Pictures: mockups/home-points-every-cut-2026-12-28-computer.png and -phone.png.
 - **Ben:** add "small". Traceable point: "Know exactly where your meat comes from. Every cut traces back to a small, named regenerative farm and a native breed." **Not live, waiting for OK.** Pictures: mockups/home-points-small-farm-2026-12-28-computer.png and -phone.png.
 - **Ben:** add "ethically reared". Traceable point: "Know exactly where your meat comes from. Every cut traces back to a small, named regenerative farm and an ethically reared native breed." **Not live, waiting for OK.** Pictures: mockups/home-points-ethically-reared-2026-12-28-computer.png and -phone.png.
+- **LIVE 28 Dec 2026** (Ben: "yes, put it all live"), theme PR 242: price and traceable wording, two-line titles, top-line alignment and darker text, with the last two also on the nine pages that share the section. Checked against Shopify's live theme.
+
+## Home page: line under "Why Butcher Ben?" (28 Dec 2026)
+- **Ben:** make "Exceptional meat at exceptional value" the subheading under "Why Butcher Ben?".
+- **Draft:** added on the home page only; How it works uses the same table and is unchanged. Theme branch ben/why-butcher-ben-subheading. **Not live, waiting for OK.** Pictures: mockups/home-why-butcher-ben-subheading-2026-12-28-computer.png and -phone.png.
