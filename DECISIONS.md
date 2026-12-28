@@ -436,3 +436,4 @@
 - Checked at 320, 344, 360, 390, 430, 768, 1024, 1280 and 1440 wide; the other slides are unchanged.
 - The £92 is typed in. It matches the Small regular box today.
 - Pictures: mockups/home-hero-28dec-phone.png, mockups/home-hero-28dec-computer.png.
+- **Ben:** on desktop, put "Delivered from just £92." on a second line and move the rest down a bit. Done on theme branch ben/hero-price-second-line (tablets too; phones unchanged). **Not live, waiting for OK.** Picture: mockups/home-hero-28dec-computer-v2.png.
