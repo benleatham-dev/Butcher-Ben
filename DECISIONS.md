@@ -498,3 +498,8 @@
 - "Over 150" is also in 7 other places: the home page FAQ, How it works (twice), Better value meat (twice), Know your farm (twice). Draft changes them all, and takes "oven-ready meals" out of that FAQ answer because none can be chosen today.
 - Theme branch ben/over-50-cuts. **Not live, waiting for OK.** Pictures: mockups/home-over-50-cuts-2026-12-28-phone.png and -computer.png.
 - **Ben's OK: "yes, put over 50 cuts live".** Merged 28 Dec 2026 (theme PR 241), all eight places, "oven-ready meals" out of the FAQ answer.
+
+## Home page: short value points, no detailed claims (28 Dec 2026)
+- **Ben:** the text under the four points is too long, technical and legalistic. The home page is for a concise value prop; detailed claims belong on other pages.
+- **Draft:** one short line each. The 'Easy' Promise: Pick it, freeze it, cook it when you like. / Competitively priced: Free meat in every regular box. / Fully traceable: Named farm and breed on every pack. / Packed with flavour: Native breeds, grown slowly.
+- Theme branch ben/home-short-points. **Not live, waiting for OK.** Pictures: mockups/home-short-points-2026-12-28-phone.png and -computer.png.
