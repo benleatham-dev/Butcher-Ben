@@ -490,3 +490,4 @@
 - **Ben:** the heading needs to be punchier, like Grüns'. Three options shown, with "genuinely easy" in italics: A "Great meat, made genuinely easy." B "We made great meat genuinely easy." (recommended) C "Great meat. Genuinely easy." Waiting for his pick. Pictures: mockups/home-heading-options-2026-12-28-phone.png and -computer.png.
 - **Ben picked B: "We made great meat *genuinely easy.*"** Merged 28 Dec 2026 (theme PR 239) with the new section order, the order of the four points and the small-phone banner fix.
 - **Ben asked for "We're making" instead of "We made".** Theme branch ben/home-were-making. **Not live, waiting for OK.** Picture: mockups/home-heading-were-making-2026-12-28.png.
+- **Ben then suggested "We make great meat genuinely easy."** Same branch, replaces "We're making". **Not live, waiting for OK.** Picture: mockups/home-heading-we-make-2026-12-28.png.
