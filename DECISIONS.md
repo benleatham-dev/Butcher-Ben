@@ -446,3 +446,4 @@
 - **Ben:** "ever so slightly shrink the hero main text". Heading 68px to 64px on computers, 34px to 32px on phones. Same branch, final pictures updated. **Not live yet.** Pictures: mockups/home-hero-28dec-heading-size-computer.png and -phone.png.
 - **LIVE 28 Dec, Ben's "yes"** (theme PR 228): capitals, slightly smaller heading, italic delivered line, lines a little lower, no exclamation mark.
 - **Ben:** change the banner button to "Get Started". **LIVE 28 Dec, Ben's OK** (theme PR 229). Pictures: mockups/home-hero-28dec-get-started-computer.png and -phone.png.
+- **Ben:** the button is a bit big on mobile. Now 138 x 41 (was 159 x 45); tablets and computers unchanged. Theme branch ben/hero-button-smaller-phone. **Not live, waiting for OK.** Picture: mockups/home-hero-28dec-button-phone.png.
