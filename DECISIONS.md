@@ -560,3 +560,4 @@
 - How: the thin versions are no longer loaded, so nothing can use them. The reps' Doorstep page is unchanged.
 - Checked: 108 before and after comparisons (phone and computer), nothing cut off or overflowing. Account pages not drawn.
 - Same theme branch as the home page small text match (ben/match-home-small-text). **Not live, waiting for OK.** Pictures: mockups/thicker-body-text-2026-12-28-computer.png and -phone.png.
+- **Ben, after seeing four thicknesses side by side** (mockups/cormorant-weights-2026-12-28.png): go two steps thicker (600), not one. Totals and emphasised words go to bold (700) so they still stand out. Checked again: 108 comparisons, nothing cut off. **Not live, waiting for OK.** Pictures: mockups/body-text-two-steps-thicker-2026-12-28-computer.png and -phone.png.
