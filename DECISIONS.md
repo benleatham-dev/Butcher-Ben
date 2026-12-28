@@ -483,3 +483,4 @@
 - Pictures: mockups/home-value-stack-2026-12-28-phone.png and -computer.png.
 - **Ben, after seeing it:** don't copy their layout, take the point they're making. Photo-card version dropped.
 - **Ben's line:** "We're here to make meat genuinely easy." Now the heading of How it works. Same drawings and layout; steps read One Shop, Sorted / No Mystery Box / No Waiting In. Theme branch ben/home-meat-genuinely-easy. **Not live, waiting for OK.** Pictures: mockups/home-meat-genuinely-easy-2026-12-28-phone.png and -computer.png.
+- **Heading changed by Ben:** "We're here to make great meat genuinely easy." Same branch also makes the two banner lines slightly smaller on phones under 360px wide, so they fit (mockups/home-banner-small-phone-2026-12-28.png). **Not live, waiting for OK.**
