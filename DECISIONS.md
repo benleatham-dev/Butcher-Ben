@@ -549,3 +549,8 @@
 - Theme branch ben/darker-grey-text. **Not live, waiting for OK.** Pictures: mockups/one-darker-grey-2026-12-28-computer.png and -phone.png.
 - **Ben:** a touch lighter than the darkest, "one shade lighter", but one consistent colour. Now #46403A everywhere, about 9 to 1 on our cream, halfway between #3A3530 and today's three steps text (#514A43). Text that was already #3A3530 moves to it too, so it really is one colour. **Not live, waiting for OK.** Pictures: mockups/one-grey-a-shade-lighter-2026-12-28-computer.png and -phone.png.
 - **LIVE 28 Dec 2026** (Ben: "yes, put it live"), theme PR 247.
+
+## Home page small text: four points and three steps match (28 Dec 2026)
+- **Ben:** the text in "We make great meat genuinely easy" looks a different size to "Exceptional meat in 3 easy steps". He was right: on computers 16.8px against 17.9 to 20px, and bolder and blacker. Both are now 18px on computers, same weight, black. On phones the size already matched, so only the steps' colour and weight change.
+- Also changes the landing pages that use the same sections. Headings untouched.
+- Theme branch ben/match-home-small-text. **Not live, waiting for OK.** Pictures: mockups/home-small-text-match-2026-12-28-computer.png and -phone.png.
