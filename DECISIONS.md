@@ -562,3 +562,6 @@
 - Same theme branch as the home page small text match (ben/match-home-small-text). **Not live, waiting for OK.** Pictures: mockups/thicker-body-text-2026-12-28-computer.png and -phone.png.
 - **Ben, after seeing four thicknesses side by side** (mockups/cormorant-weights-2026-12-28.png): go two steps thicker (600), not one. Totals and emphasised words go to bold (700) so they still stand out. Checked again: 108 comparisons, nothing cut off. **Not live, waiting for OK.** Pictures: mockups/body-text-two-steps-thicker-2026-12-28-computer.png and -phone.png.
 - **LIVE 28 Dec 2026** (Ben: "yes, put both live"), theme PR 248: thicker body text and the home page small text match.
+
+## Price line above Checkout on phones, not bold (28 Dec 2026)
+- **Ben:** unbold the IM Fell in the Review bar on mobile. "Today £93 + delivery" goes to the normal weight, same size. The same bar shows on the free meat and add ons steps, so it changes there too. Theme branch ben/unbold-review-price. **Not live, waiting for OK.** Picture: mockups/review-price-not-bold-2026-12-28.png.
