@@ -522,3 +522,4 @@
 ## Home page: line under "Why Butcher Ben?" (28 Dec 2026)
 - **Ben:** make "Exceptional meat at exceptional value" the subheading under "Why Butcher Ben?".
 - **Draft:** added on the home page only; How it works uses the same table and is unchanged. Theme branch ben/why-butcher-ben-subheading. **Not live, waiting for OK.** Pictures: mockups/home-why-butcher-ben-subheading-2026-12-28-computer.png and -phone.png.
+- **Ben:** a little tighter to the heading and slightly smaller. Gap 12px to 4px; size about 12% smaller. **Not live, waiting for OK.** Pictures: mockups/home-why-butcher-ben-tighter-2026-12-28-computer.png and -phone.png.
