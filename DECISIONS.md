@@ -457,4 +457,4 @@
 ## Review heading: "Your medium box, every 4 weeks" (28 Dec 2026)
 - **Ben:** "can we also call it Your medium box, every 4 weeks" (was "A medium box every 4 weeks"). Size and weeks follow what they picked. One-time boxes still say "One medium box".
 - **LIVE 28 Dec, Ben's OK** (theme PR 233). Pictures: mockups/review-your-medium-box-2026-12-28-phone.png and -computer.png.
-- **Ben, later the same day:** just "Your medium box". How often it comes still shows in the delivery date box, the price box and the subscription note. Theme branch ben/review-title-short. **Not live, waiting for OK.** Pictures: mockups/review-your-medium-box-short-2026-12-28-phone.png and -computer.png.
+- **Ben, later the same day:** just "Your medium box". How often it comes still shows in the delivery date box, the price box and the subscription note. **LIVE 28 Dec, Ben's OK** (theme PR 234). Pictures: mockups/review-your-medium-box-short-2026-12-28-phone.png and -computer.png.
