@@ -492,3 +492,8 @@
 - **Ben asked for "We're making" instead of "We made".** Theme branch ben/home-were-making. **Not live, waiting for OK.** Picture: mockups/home-heading-were-making-2026-12-28.png.
 - **Ben then suggested "We make great meat genuinely easy."** Same branch, replaces "We're making". **Not live, waiting for OK.** Picture: mockups/home-heading-we-make-2026-12-28.png.
 - **Ben's OK: "We make great meat *genuinely easy.*"** Merged 28 Dec 2026 (theme PR 240).
+
+## Range size: "over 50 cuts" (28 Dec 2026)
+- **Ben:** mock up step 2 as "over 50 cuts" (was "over 150 products"). Checked in Shopify: 51 box cuts live, plus 2 premium extras.
+- "Over 150" is also in 7 other places: the home page FAQ, How it works (twice), Better value meat (twice), Know your farm (twice). Draft changes them all, and takes "oven-ready meals" out of that FAQ answer because none can be chosen today.
+- Theme branch ben/over-50-cuts. **Not live, waiting for OK.** Pictures: mockups/home-over-50-cuts-2026-12-28-phone.png and -computer.png.
