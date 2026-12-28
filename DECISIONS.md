@@ -577,3 +577,4 @@
 - Replaces the set-aside version (#514A43). Theme branch ben/grey-one-shade-lighter. **Not live, waiting for OK.** Pictures: mockups/softer-grey-darker-headings-2026-12-28-computer.png and -phone.png.
 - **Ben:** a minute shade darker on the Cormorant. Grey now #49433D, between live (#46403A) and the last mock-up (#4C453F). Headings as before, #0E0C0A. **Not live, waiting for OK.** Picture: mockups/grey-a-touch-darker-2026-12-28.png.
 - **Ben:** and a tiny shade darker on the IM Fell. Headings now #080706, practically pure black, so there is no room to go darker. **Not live, waiting for OK.** Pictures: mockups/final-grey-and-headings-2026-12-28-computer.png and -phone.png.
+- **Ben:** in between the last two on the IM Fell. Headings now #0B0A08. Grey stays #49433D. **Not live, waiting for OK.** Picture: mockups/heading-shades-2026-12-28.png.
