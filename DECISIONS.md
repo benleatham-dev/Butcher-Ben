@@ -503,3 +503,4 @@
 - **Ben:** the text under the four points is too long, technical and legalistic. The home page is for a concise value prop; detailed claims belong on other pages.
 - **Draft:** one short line each. The 'Easy' Promise: Pick it, freeze it, cook it when you like. / Competitively priced: Free meat in every regular box. / Fully traceable: Named farm and breed on every pack. / Packed with flavour: Native breeds, grown slowly.
 - Theme branch ben/home-short-points. **Not live, waiting for OK.** Pictures: mockups/home-short-points-2026-12-28-phone.png and -computer.png.
+- **Ben:** a little longer than that is fine, but plain value prop, no price comparisons; the Easy Promise line is right; lose "the fields it grazed". Now: Exceptional meat at a fair price, with free meat in every regular box. / Know exactly where it's from. The farm and breed are on every pack. / Native breeds, grown slowly, for meat that really tastes of something. **Not live, waiting for OK.**
