@@ -530,3 +530,4 @@
 ## Home page: four points in two short paragraphs (28 Dec 2026)
 - **Ben:** break each of the four points into two paragraphs, after "we really mean it", "genuinely great prices", "meat comes from" and "nutrient dense soils". Words unchanged.
 - In the Shopify editor, a new line in the text box now starts a new paragraph. Theme branch ben/value-points-two-paragraphs. **Not live, waiting for OK.** Pictures: mockups/home-points-two-paragraphs-2026-12-28-computer.png and -phone.png.
+- **LIVE 28 Dec 2026** (Ben: "do the two paragraph version"), theme PR 244.
