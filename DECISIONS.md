@@ -575,3 +575,4 @@
 ## Softer grey text, slightly darker headings (28 Dec 2026)
 - **Ben, with the thinner text live:** a very marginal shade lighter on the grey, and a very marginal shade darker on the IM Fell. Grey #46403A to #4C453F (about 8.5 to 1 on cream, still easy to read). IM Fell headings #1A1714 to #0E0C0A, so nearly pure black. The text under the four points and three steps goes from black to the same grey, as that is where it competed with the headings most. Buttons and other black text unchanged.
 - Replaces the set-aside version (#514A43). Theme branch ben/grey-one-shade-lighter. **Not live, waiting for OK.** Pictures: mockups/softer-grey-darker-headings-2026-12-28-computer.png and -phone.png.
+- **Ben:** a minute shade darker on the Cormorant. Grey now #49433D, between live (#46403A) and the last mock-up (#4C453F). Headings as before, #0E0C0A. **Not live, waiting for OK.** Picture: mockups/grey-a-touch-darker-2026-12-28.png.
