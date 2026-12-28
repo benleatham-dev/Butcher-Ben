@@ -569,3 +569,5 @@
 
 ## Body text one step back down (28 Dec 2026)
 - **Ben, after seeing 600 live:** too thick, go one thickness down on the Cormorant Garamond. Now 500, still one step thicker than it was at the start of the evening (400). Totals and key words stay bold. 108 comparisons, nothing cut off. Theme branch ben/body-text-one-step-down. **Not live, waiting for OK.** Pictures: mockups/body-text-one-step-down-2026-12-28-computer.png and -phone.png.
+- **LIVE 28 Dec 2026**, theme PR 250 (Ben: "just put the thinner text live and we'll see whether that makes a difference"): thinner text only, same grey.
+- Set aside: the grey one shade lighter (#514A43), including the text under the four points and three steps going from black to grey. Ben asked for it because the text clashes slightly with the headings, then chose to see the thinner text first. Theme branch ben/grey-one-shade-lighter, not live.
