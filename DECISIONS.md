@@ -429,3 +429,10 @@
 - **Ben:** say it costs the same amount, not that it comes in a set amount. Now "Each cut you pick is one choice, and every choice costs the same amount." The last line about the box price is gone, as it repeated this. Picture: mockups/what-is-a-choice-popup-2026-12-27-v2.png.
 - **Ben:** "make it say costs the same amount and comes in a set size". Now "Each cut you pick is one choice. Every choice costs the same amount and comes in a set size." Picture: mockups/what-is-a-choice-popup-2026-12-27-v3.png.
 - **Ben:** "drop the bottom line about how many to pick". Gone. Picture: mockups/what-is-a-choice-popup-2026-12-27-v4.png.
+
+## Home page banner: "Big on flavour. Low on effort." (28 Dec 2026)
+- **Ben:** make the banner look like his approved picture (design done in Claude chat, handed over with a patch).
+- Applied exactly as handed over, on theme branch ben/home-hero-big-on-flavour. **Not live, waiting for Ben's OK.**
+- Checked at 320, 344, 360, 390, 430, 768, 1024, 1280 and 1440 wide; the other slides are unchanged.
+- The £92 is typed in. It matches the Small regular box today.
+- Pictures: mockups/home-hero-28dec-phone.png, mockups/home-hero-28dec-computer.png.
