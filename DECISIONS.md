@@ -441,3 +441,4 @@
 - **Ben asked to see** a capital on each word. Two options shown, nothing changed: heading only, or heading and both lines under it. Pictures: mockups/home-hero-28dec-capitals-computer.png and -phone.png.
 - **Ben:** try italics on the delivered line. Theme branch ben/hero-price-italic. **Not live, waiting for OK.** Pictures: mockups/home-hero-28dec-italic-computer.png and -phone.png.
 - **Ben:** likes the capitals. Built: capitals on the heading, with the italic delivered line, same branch. **Not live, waiting for OK.** Pictures: mockups/home-hero-28dec-capitals-italic-computer.png and -phone.png.
+- **Ben:** "ok slightly lower the brilliant boxes block". The two lines under the heading are 10px lower (5px on phones); nothing else moves. Built with the heading capitals and italic delivered line. **Not live yet.** Pictures: mockups/home-hero-28dec-final-computer.png and -phone.png.
