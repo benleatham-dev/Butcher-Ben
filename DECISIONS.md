@@ -473,4 +473,4 @@
 
 ## Review heading: short wording on one-time boxes only (28 Dec 2026)
 - **Ben:** the shorter heading was only meant for one-time boxes. Regular boxes: "Your medium box, every 4 weeks". One-time boxes: "Your medium box" (was "One medium box").
-- Theme branch ben/review-title-once-short. **Not live, waiting for OK.** Picture: mockups/review-heading-regular-and-one-time-2026-12-28.png.
+- **LIVE 28 Dec, Ben's OK** (theme PR 238). Picture: mockups/review-heading-regular-and-one-time-2026-12-28.png.
