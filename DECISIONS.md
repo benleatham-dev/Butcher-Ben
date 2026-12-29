@@ -711,3 +711,10 @@
 ## Less space round the lines in the moving strip, phones (29 Dec 2026)
 - **Ben:** "slightly reduce the space between the orange lines and the text". It was uneven too: 24px before each line, 48px after. Now 18px each side. Phones only, everywhere the strip is used (home and landing pages).
 - Theme branch ben/ticker-space. **Not live, waiting for OK.** Mock-up: mockups/ticker-space-2026-12-29-phone.png.
+
+## Product pages: say what you get first (29 Dec 2026)
+- **Ben:** passed on outside advice to make product pages feel like a butcher's counter: pack size first, then farm, breed, ageing, flavour, a tip from Ben, what it's good for.
+- **Checked:** the page never shows pack size, though all 52 cuts have it stored. The farm link is empty on every cut, and there is no record of breed or ageing by batch, so those two can't be shown truthfully per cut yet.
+- **Mock-up (ribeye):** pack size, how it's packed, how many it serves and "1 choice in your box" above the button; short facts; Ben's tip (draft, shortened from the stored cooking steps); long description moved to a drop-down.
+- **To settle:** farms and breeds per meat, ageing for lamb (badge says 14 days, text says a week) and pork (badge says 12 days, text says 7), and Ben's OK on the tips.
+- **Not live, waiting for OK.** No theme branch yet. Mock-ups: mockups/product-page-2026-12-29-phone.png, -computer.png.
