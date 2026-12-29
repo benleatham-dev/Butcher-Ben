@@ -580,3 +580,7 @@
 - **Ben:** in between the last two on the IM Fell. Headings now #0B0A08. Grey stays #49433D. **Not live, waiting for OK.** Picture: mockups/heading-shades-2026-12-28.png.
 - **Ben, 29 Dec:** no to darker headings, keep them as they are live (#1A1714). Cormorant very slightly lighter: #4C453F, and the text under the four points and three steps goes from black to that grey. New theme branch ben/cormorant-slightly-lighter; ben/grey-one-shade-lighter is dropped. **Not live, waiting for OK.** Pictures: mockups/cormorant-slightly-lighter-2026-12-29-computer.png and -phone.png.
 - **Ben, 29 Dec:** changed his mind, first darker shade on the IM Fell after all: #0E0C0A, with the Cormorant grey #4C453F. Same branch, ben/cormorant-slightly-lighter. **Not live, waiting for OK.** Pictures: mockups/first-darker-headings-lighter-grey-2026-12-29-computer.png and -phone.png.
+
+## Top bar, menu and button share one lettering (29 Dec 2026)
+- **Ben:** the top bar (Oinks, Get in touch) is too wide and the menu too narrow; go in between, matching the Get started button. On computers all three are now 12px with .12em spacing (bar was .16em, menu 11.2px at .1em). Gaps between words match too. Box builder step names follow the menu. Below 1280px wide the menu stays tighter so it fits. Phones unchanged.
+- Theme branch ben/top-bar-matches-menu. **Not live, waiting for OK.** Picture: mockups/menu-lettering-2026-12-29.png.
