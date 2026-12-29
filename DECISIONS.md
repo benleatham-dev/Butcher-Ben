@@ -697,3 +697,8 @@
 ## Scroll animations off on phones and tablets (29 Dec 2026)
 - **Ben:** "Actually, please can we remove the scroll animations? On mobile, I'm not sure they really work very well." The fade-in as each section comes into view goes on phones and tablets. Our Range still slides on its own, and the photo cards keep their tilt.
 - Offered: off everywhere, or keep them on computers. **Ben:** "just leave them on computers." So off on phones and tablets only. **Live 29 Dec 2026**, theme PR 278.
+
+## "In today's box" (29 Dec 2026)
+- **Ben:** rename the "Our Range" heading on the home page to "In today's box", not in the menu. The "Explore our range" button is unchanged too.
+- Raised with Ben: the row shows the whole range, not one day's box, so some people could take it as a set box.
+- Theme branch ben/todays-box. **Not live, waiting for OK.** Mock-ups: mockups/todays-box-2026-12-29-phone.png, -computer.png.
