@@ -606,4 +606,5 @@
 
 ## Frozen line lower on Review (29 Dec 2026)
 - **Ben:** make the delivery card smaller. Move "Frozen, so there's no need to be home." down to the line with "Add delivery instructions" and "Anything you'd rather not have?", with those two moved right. Phones are too narrow for one line, so the links sit under it, closer together.
+- **Ben, then:** make it say "Comes frozen, so there’s no need to be home."
 - Theme branch ben/frozen-line-lower. **Not live, waiting for OK.** Pictures: mockups/frozen-line-lower-2026-12-29-phone.png and -computer.png.
