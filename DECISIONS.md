@@ -701,6 +701,7 @@
 ## "In today's box" (29 Dec 2026)
 - **Ben:** rename the "Our Range" heading on the home page to "In today's box", not in the menu. The "Explore our range" button is unchanged too.
 - Raised with Ben: the row shows the whole range, not one day's box, so some people could take it as a set box.
+- **Ben then chose:** "Available in today's box", which makes clear it is a choice. Same mock-up files, updated.
 - Theme branch ben/todays-box. **Not live, waiting for OK.** Mock-ups: mockups/todays-box-2026-12-29-phone.png, -computer.png.
 
 ## The range goes round in a loop (29 Dec 2026)
