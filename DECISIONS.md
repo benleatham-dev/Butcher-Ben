@@ -584,3 +584,6 @@
 ## Top bar, menu and button share one lettering (29 Dec 2026)
 - **Ben:** the top bar (Oinks, Get in touch) is too wide and the menu too narrow; go in between, matching the Get started button. On computers all three are now 12px with .12em spacing (bar was .16em, menu 11.2px at .1em). Gaps between words match too. Box builder step names follow the menu. Below 1280px wide the menu stays tighter so it fits. Phones unchanged.
 - **LIVE 29 Dec 2026** (PR 251, checked on the live theme). Ben: "yes, put them all live". Picture: mockups/menu-lettering-2026-12-29.png.
+
+## "Exceptional meat in only 3 steps" everywhere (29 Dec 2026)
+- Ben changed the home page heading himself in the Shopify editor, then said yes to matching it on How it works, Easy evenings, Family dinners, Better value meat, Meat with a story, Know your farm and persona one. **LIVE 29 Dec 2026** (PR 253).
