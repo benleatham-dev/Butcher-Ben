@@ -636,3 +636,7 @@
 - **Ben:** "yes, change those to extras too." Review (heading and price box), the "Your box" panel, the basket summary and the "none available" line. Left alone: the subscription wording box on Review, the Terms, and the How it works page.
 - **Live 29 Dec 2026 (Ben: "yes, put them both live"), theme PR 263.** To undo: revert that pull request. Pictures: mockups/extras-review-basket-2026-12-29-phone.png and -computer.png.
 - **Ben, same day:** on the Extras page, "Sent once, with this box only." instead of "Charged once, with this box only." Same branch. Pictures: mockups/extras-sent-once-2026-12-29-phone.png and -computer.png.
+
+## Cormorant grey very slightly darker (29 Dec 2026)
+- **Ben:** "ever so slightly, very minutely darken the cormorant". Site grey #4C453F to #49433D, halfway back to the earlier #46403A, which is shown beside it as one step darker. 51 pages checked, no old grey left. Headings and black text unchanged.
+- Theme branch ben/cormorant-touch-darker. **Not live, waiting for OK.** Pictures: mockups/cormorant-touch-darker-2026-12-29-computer.png and -phone.png.
