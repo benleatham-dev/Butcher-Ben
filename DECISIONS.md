@@ -591,3 +591,7 @@
 ## Shorter text above the delivery dates on Review (29 Dec 2026)
 - **Ben:** take out "Your box then comes every 8 weeks on the same day." It is too many words. "Frozen, so there's no need to be home." stays. How often the box comes is still in the page title, by the Checkout button and in the subscription wording.
 - **LIVE 29 Dec 2026** (PR 254). Ben: "Yes, better." Picture: mockups/shorter-delivery-date-text-2026-12-29.png.
+
+## No litres, only portions and freezer drawers (29 Dec 2026)
+- **Ben:** lose "About X litres per box". It confuses customers, who want portions and freezer drawer space. Taken out of all four places: Review, its freezer pop-up, the Your box panel and the Doorstep page. The drawer sum is unchanged.
+- Theme branch ben/no-litres-on-box. **Not live, waiting for OK.** Picture: mockups/no-litres-2026-12-29.png.
