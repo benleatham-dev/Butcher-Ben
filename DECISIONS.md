@@ -672,3 +672,4 @@
 - Theme branch ben/home-bands (set to B). **Not live, waiting for OK.** Pictures: mockups/home-bands-2026-12-29-phone.png and -computer.png.
 - **Backgrounds, Ben chose:** "As they are now. The same cream... Just do make them alternate." So version A, cream #F6F3EE; B dropped. Pictures updated. Still not live.
 - **Scroll movement, Ben:** "I did like the way that the photo on the Meet Ben section came in first and then the letters came in later." Ben's photo now comes in first and his letter (words and button together) 0.4 seconds after. The gentle-scroll mock-up files now show this and the alternating backgrounds together. Still not live.
+- **Live 29 Dec 2026** (Ben: "Yes."): alternating backgrounds, same cream (theme PR 269), and the scroll movement (theme PR 270).
