@@ -654,3 +654,7 @@
 ## Home page three steps: one short line each (29 Dec 2026)
 - **Ben:** shorten the text: "choose from 4 sizes from £92", no choices per size, drop "Change your selection with every box" (his message read "go to the bit", taken as "get rid of") and drop "You can change, pause or skip". Home page only; the £92 follows the live price.
 - Theme branch ben/shorter-steps. **Live 29 Dec 2026** (Ben: "Yes."), theme PR 267. Pictures: mockups/shorter-steps-2026-12-29-computer.png and -phone.png.
+
+## Home page reviews swipe on phones (29 Dec 2026)
+- **Ben:** "also put the reviews on sliders on mobile too". Uses the swipe option the landing pages already have. 665px tall on a phone, was 1,389px. Tablets and computers unchanged. Position on the page unchanged; moving them up was suggested, no answer yet.
+- Theme branch ben/reviews-swipe. **Not live, waiting for OK.** Picture: mockups/reviews-swipe-2026-12-29-phone.png.
