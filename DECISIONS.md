@@ -599,3 +599,7 @@
 ## No menu while building a box (29 Dec 2026)
 - **Ben:** get rid of the menu in the box builder flow so people don't get distracted. Keep the logo as the way in and out. The basket stays too, as it opens their box. The top bar (Oinks, Get in touch, Search, Sign in) and the phone menu button go as well. Same on Gift a box. Edit my box keeps the menu. The footer below the fold is unchanged.
 - **DROPPED 29 Dec 2026, never live.** Ben, after seeing the mock-ups: "Okay, leave the menu in." The work is kept on theme branch ben/no-menu-in-builder in case he wants it later. Pictures: mockups/no-menu-in-box-builder-2026-12-29-computer.png and -phone.png.
+
+## "Your 4 choices" on Review (29 Dec 2026)
+- **Ben:** get rid of "In your box" and "picked by you". The line now reads "Your 4 choices" (the number follows the box size), with Edit box beside it.
+- Theme branch ben/no-in-your-box-label. **Not live, waiting for OK.** Pictures: mockups/your-choices-2026-12-29-phone.png and -computer.png.
