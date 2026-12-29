@@ -2504,7 +2504,8 @@ input, textarea, select, .card, .product-card {
 
 /* Gentle movement as you scroll, home page only (Ben, 29 Dec 2026). assets/bb-reveal.js adds and removes these. */
 @media (prefers-reduced-motion: no-preference) {
-  .bb .bb-rv { opacity: 0; translate: 0 14px; }
+  .bb .bb-rv { opacity: 0; }
+  .bb .bb-rv--card { translate: 0 14px; }
   .bb .bb-rv--photo { rotate: 1.2deg; }
   .bb .bb-rv--in { opacity: 1; translate: 0 0; rotate: 0deg; transition: opacity .6s ease-out, translate .7s cubic-bezier(.2,.7,.3,1), rotate .8s cubic-bezier(.2,.7,.3,1); }
 }
@@ -2562,59 +2563,46 @@ input, textarea, select, .card, .product-card {
   @media (prefers-reduced-motion: reduce) {
     .bb-hcar__slide, .bb-hcar__slide.is-active { transition: none; }
   }
-</style><script>/* Home page: gentle movement as you scroll (Ben, 29 Dec 2026). Each piece fades in and rises a little, once, when it
-   comes into view. Pictures in a row come in straight and all together. The flick (one after another, each settling by a
-   degree or so) is kept for the photo cards near the top only, and Ben's photo settles the same way
-   (Ben, 29 Dec 2026: "okay to have it sometimes", not on every row).
-   - Only pieces still below the screen when the page loads are touched, so nothing already showing can blink out.
+</style><script>/* Home page: gentle movement as you scroll (Ben, 29 Dec 2026). Each section fades in once, as one piece, when it comes
+   into view: heading, pictures, words and button all at the same moment ("the button popping in not at the same time as
+   the text needs to not happen"). A plain fade, no movement. The one exception is the photo cards near the top, which
+   arrive one after another, each rising a little and settling by a degree or so. Ben's photo settles the same way.
+   - Only sections still below the screen when the page loads are touched, so nothing already showing can blink out.
    - If this file does not load, or the visitor has "reduce motion" on, the page is simply still.
    - Uses translate and rotate, never transform, so the tilt already on the photos is kept.
    Styles: .bb-rv in assets/bb-home.css. */
 (function () {
   if (!('IntersectionObserver' in window) || !window.CSS || !CSS.supports('translate', '0 1px')) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // Second list: pieces side by side, which arrive together once the first is in view (the photo cards: one after another).
-  var FLICK = '.bb-value__item', STEP = 90;
-  var GROUPS = [
-    ['.bb-value .bb-h2', '.bb-steps .bb-center', '.bb-compare .bb-h2, .bb-compare__sub', '.bb-compare__scroll', '.bb-range .bb-h2', '.bb-ben__grid > div:last-child', '.bb-principles > .bb-h2', '.bb-reviews .bb-h2', '.bb-faq .bb-h2', '.bb-faq__list'],
-    ['.bb-value__item', '.bb-step', '.bb-range__row > *', '.bb-principle', '.bb-reviews__card'],
-    ['.bb-ben__photo']
-  ];
+  var SECTIONS = '.bb-value, .bb-steps, .bb-compare, .bb-range, .bb-ben, .bb-reviews, .bb-faq';
+  var CARDS = '.bb-value__item', PHOTOS = CARDS + ', .bb-ben__photo', STEP = 90; // STEP: gap between photo cards (ms)
   function start() {
-    var line = window.innerHeight, sets = [];
-    GROUPS.forEach(function (list, kind) {
-      list.forEach(function (sel) {
-        var els = [].slice.call(document.querySelectorAll(sel));
-        if (kind === 1) {
-          var by = [];
-          els.forEach(function (e) { var g = by.filter(function (x) { return x[0].parentNode === e.parentNode; })[0]; if (g) g.push(e); else by.push([e]); });
-          by.forEach(function (g) {
-            // Stacked one under another (phones), each waits until it is reached; side by side, they come in together
-            var stacked = g.length > 1 && g[1].getBoundingClientRect().top >= g[0].getBoundingClientRect().bottom - 1;
-            if (stacked) g.forEach(function (e) { sets.push([e]); }); else sets.push(g);
-          });
-        } else els.forEach(function (e) { sets.push([e]); });
-      });
-    });
-    sets = sets.filter(function (g) { return g[0].getBoundingClientRect().top > line && g[0].getClientRects().length; });
-    var show = function (g) {
-      g.forEach(function (e, i) {
-        var wait = e.matches(FLICK) ? i * STEP : 0;
-        e.style.transitionDelay = wait + 'ms';
-        e.classList.add('bb-rv--in');
-        setTimeout(function () { e.classList.remove('bb-rv', 'bb-rv--photo', 'bb-rv--in'); e.style.transitionDelay = ''; }, 900 + wait);
-      });
-    };
-    // Anything above the bottom of the screen counts as reached, so a fast flick or a jump down never leaves a gap behind
     // On computers the theme scrolls .page-wrapper, not the page itself, and the margin below only counts for the real scroller
     var frame = document.querySelector('.page-wrapper');
     if (!frame || !/auto|scroll/.test(getComputedStyle(frame).overflowY)) frame = null;
+    // Anything above the bottom of the screen counts as reached, so a fast flick or a jump down never leaves a gap behind
     var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) { io.unobserve(x.target); show(x.target.bbSet); } });
-    }, {root: frame, rootMargin: '100000px 100000px -8% 100000px'});
-    sets.forEach(function (g) {
-      g.forEach(function (e) { e.classList.add('bb-rv'); if (e.matches(FLICK + ', .bb-ben__photo')) e.classList.add('bb-rv--photo'); });
-      g[0].bbSet = g; io.observe(g[0]);
+      en.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        io.unobserve(x.target);
+        var all = x.target.bbSet;
+        all.forEach(function (e) { e.classList.add('bb-rv--in'); });
+        setTimeout(function () {
+          all.forEach(function (e) { e.classList.remove('bb-rv', 'bb-rv--card', 'bb-rv--photo', 'bb-rv--in'); e.style.transitionDelay = ''; });
+        }, 1400);
+      });
+    }, {root: frame, rootMargin: '100000px 100000px -12% 100000px'});
+    [].forEach.call(document.querySelectorAll(SECTIONS), function (s) {
+      var parts = [].filter.call(s.children, function (e) { return e.offsetHeight > 0; });
+      if (!parts.length || parts[0].getBoundingClientRect().top <= window.innerHeight) return;
+      var photos = [].slice.call(s.querySelectorAll(PHOTOS));
+      parts.forEach(function (e) { e.classList.add('bb-rv'); });
+      photos.forEach(function (e, i) {
+        e.classList.add('bb-rv--photo');
+        if (e.matches(CARDS)) { e.classList.add('bb-rv', 'bb-rv--card'); e.style.transitionDelay = i * STEP + 'ms'; }
+      });
+      parts[0].bbSet = parts.concat(photos);
+      io.observe(parts[0]);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
