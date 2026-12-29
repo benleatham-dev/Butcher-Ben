@@ -665,3 +665,8 @@
 - Theme branch ben/gentle-scroll. **Not live, waiting for OK.** Mock-ups: mockups/gentle-scroll-2026-12-29-try-it.html, -phone.mp4, -computer.mp4.
 - **Changed (Ben: "too much to have it on every single one", "okay to have it sometimes"):** the flick (one after another with a slight tilt) stays on the photo cards near the top and Ben's own photo. Steps, cuts, principles and reviews come in straight and together. Same mock-up files, updated. Still not live.
 - **Changed again (Ben: "the button popping in not at the same time as the text... needs to not happen", "the table and the buttons in the text, that all needs to come in at the same time", "too much animation"):** each section is now one plain soft fade, everything together, no movement. Only the photo cards near the top arrive one after another, and they and Ben's photo keep the slight tilt. This replaces the two versions above. Same mock-up files, updated. Still not live.
+
+## Home page: backgrounds take turns again (29 Dec 2026)
+- **Ben:** "it no longer goes light box, darker box, light box, darker box... Can we redesign the way the backgrounds work". Cause: the three steps and the comparison table were both white, next to each other. Now cream, white, cream, white all the way down, by position, so moving a section doesn't break it. Home page only.
+- Two strengths drawn: A, the same cream as now (#F6F3EE); B, a deeper cream (#EFE9DF), recommended because A is hard to tell from white. White cards on white get a thin edge; our table column is white on cream.
+- Theme branch ben/home-bands (set to B). **Not live, waiting for OK.** Pictures: mockups/home-bands-2026-12-29-phone.png and -computer.png.
