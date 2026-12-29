@@ -613,3 +613,7 @@
 - **Ben:** "the gap that that line was in disappears, and therefore we can shrink the box." Only that gap closes, and the two stacked links on laptops sit closer. A first version that tightened the whole Review page was not what he meant and is dropped.
 - **Ben, then:** make "Your X choices" the same size as the delivery date heading. Pictures: mockups/choices-heading-size-2026-12-29-phone.png and -computer.png.
 - **Both LIVE 29 Dec 2026 (PR 258).** Ben: "Yes, push them both live once you've done that." Pictures: mockups/date-gap-closed-2026-12-29-phone.png and -computer.png.
+
+## Delivery date boxes the same height (29 Dec 2026)
+- **Ben:** all the date boxes the same height, with the Saturday +£4.99 to the right of the date. "a box" is dropped so it fits. On phones there isn't room beside the date, so the price sits under it, in a box of the same height.
+- Theme branch ben/date-boxes-same-height. **Not live, waiting for OK.** Pictures: mockups/date-boxes-same-height-2026-12-29-phone.png and -computer.png.
