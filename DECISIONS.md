@@ -694,6 +694,6 @@
 - **Heading live 29 Dec 2026** (Ben: "Yes."), theme PR 276. Mock-ups: mockups/eating-great-meat-2026-12-29-phone.png, -computer.png.
 - **Ben:** "Can the tiles still look a little wonky like they do on desktop on mobile?" Same 1.2 degree tilt as computers, one leaning each way, on phones and tablets. Same height, still swipes and stops neatly. Theme branch ben/eating-great-meat. **Tiles live 29 Dec 2026** (Ben: "Yes."), theme PR 277. Mock-up: mockups/wonky-tiles-2026-12-29-phone.png.
 
-## Scroll animations removed (29 Dec 2026)
-- **Ben:** "Actually, please can we remove the scroll animations? On mobile, I'm not sure they really work very well." The fade-in as each section comes into view goes, on phones and computers. Our Range still slides on its own, and the photo cards keep their tilt.
-- Theme branch ben/no-scroll-movement. **Not live, waiting for OK.** No picture: the page looks the same once loaded.
+## Scroll animations off on phones and tablets (29 Dec 2026)
+- **Ben:** "Actually, please can we remove the scroll animations? On mobile, I'm not sure they really work very well." The fade-in as each section comes into view goes on phones and tablets. Our Range still slides on its own, and the photo cards keep their tilt.
+- Offered: off everywhere, or keep them on computers. **Ben:** "just leave them on computers." So off on phones and tablets only. **Live 29 Dec 2026**, theme PR 278.
