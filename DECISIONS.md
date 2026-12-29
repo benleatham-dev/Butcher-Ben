@@ -603,3 +603,7 @@
 ## "Your 4 choices" on Review (29 Dec 2026)
 - **Ben:** get rid of "In your box" and "picked by you". The line now reads "Your 4 choices" (the number follows the box size), with Edit box beside it.
 - **LIVE 29 Dec 2026 (PR 256).** Ben: "Yes." Pictures: mockups/your-choices-2026-12-29-phone.png and -computer.png.
+
+## Frozen line lower on Review (29 Dec 2026)
+- **Ben:** make the delivery card smaller. Move "Frozen, so there's no need to be home." down to the line with "Add delivery instructions" and "Anything you'd rather not have?", with those two moved right. Phones are too narrow for one line, so the links sit under it, closer together.
+- Theme branch ben/frozen-line-lower. **Not live, waiting for OK.** Pictures: mockups/frozen-line-lower-2026-12-29-phone.png and -computer.png.
