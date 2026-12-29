@@ -639,4 +639,4 @@
 
 ## Cormorant grey very slightly darker (29 Dec 2026)
 - **Ben:** "ever so slightly, very minutely darken the cormorant". Site grey #4C453F to #49433D, halfway back to the earlier #46403A, which is shown beside it as one step darker. 51 pages checked, no old grey left. Headings and black text unchanged.
-- Theme branch ben/cormorant-touch-darker. **Not live, waiting for OK.** Pictures: mockups/cormorant-touch-darker-2026-12-29-computer.png and -phone.png.
+- **Ben chose the one step darker, #46403A** ("let's go for the one step darker again"). **Live 29 Dec 2026**, theme PR 264. To undo: revert that pull request. Pictures: mockups/cormorant-touch-darker-2026-12-29-computer.png and -phone.png.
