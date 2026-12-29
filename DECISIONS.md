@@ -627,3 +627,7 @@
 ## Guarantee above the Checkout button on Review (29 Dec 2026)
 - **Ben:** move Checkout below the 100% guarantee lines, leave the reviews below it. It will look neater.
 - **Live 29 Dec 2026 (Ben: "yes, put it live"), theme PR 261.** To undo: revert that pull request. Pictures: mockups/checkout-below-guarantee-2026-12-29-phone.png and -computer.png.
+
+## "Add ons" step renamed in the box builder tracker (29 Dec 2026)
+- **Ben:** "Rename it to extras", then "Or specials. Specials." Set to "Specials", with "Extras" shown beside it to compare. Only the progress tracker changes.
+- Theme branch ben/extras-step. **Not live, waiting for OK.** Pictures: mockups/specials-step-2026-12-29-phone.png and -computer.png.
