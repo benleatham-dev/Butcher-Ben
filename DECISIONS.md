@@ -707,3 +707,7 @@
 ## The range goes round in a loop (29 Dec 2026)
 - **Ben:** "if you slide too far, it goes all the way to a white screen on the phone. Can it just go back round again?" After the last cut comes the first again, in both directions, sliding or swiped. The white screen was not reproduced here; the likely cause is the phone's own scrolling and ours adding together near the end, so now only one thing moves the row.
 - Theme branch ben/range-loop. **Live 29 Dec 2026** (Ben: "Yes, put it live."), theme PR 280. Mock-ups: mockups/range-loop-2026-12-29-try-it.html, -phone.mp4, -computer.mp4.
+
+## Less space round the lines in the moving strip, phones (29 Dec 2026)
+- **Ben:** "slightly reduce the space between the orange lines and the text". It was uneven too: 24px before each line, 48px after. Now 18px each side. Phones only, everywhere the strip is used (home and landing pages).
+- Theme branch ben/ticker-space. **Not live, waiting for OK.** Mock-up: mockups/ticker-space-2026-12-29-phone.png.
