@@ -595,3 +595,7 @@
 ## No litres, only portions and freezer drawers (29 Dec 2026)
 - **Ben:** lose "About X litres per box". It confuses customers, who want portions and freezer drawer space. Taken out of all four places: Review, its freezer pop-up, the Your box panel and the Doorstep page. The drawer sum is unchanged.
 - **LIVE 29 Dec 2026** (PR 255). Ben: "Yes, push it live." Picture: mockups/no-litres-2026-12-29.png.
+
+## No menu while building a box (29 Dec 2026)
+- **Ben:** get rid of the menu in the box builder flow so people don't get distracted. Keep the logo as the way in and out. The basket stays too, as it opens their box. The top bar (Oinks, Get in touch, Search, Sign in) and the phone menu button go as well. Same on Gift a box. Edit my box keeps the menu. The footer below the fold is unchanged.
+- Theme branch ben/no-menu-in-builder. **Not live, waiting for OK.** Pictures: mockups/no-menu-in-box-builder-2026-12-29-computer.png and -phone.png.
