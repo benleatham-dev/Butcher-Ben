@@ -635,3 +635,4 @@
 ## "Extras" on Review and in the basket too (29 Dec 2026)
 - **Ben:** "yes, change those to extras too." Review (heading and price box), the "Your box" panel, the basket summary and the "none available" line. Left alone: the subscription wording box on Review, the Terms, and the How it works page.
 - Theme branch ben/extras-everywhere. **Not live, waiting for OK.** Pictures: mockups/extras-review-basket-2026-12-29-phone.png and -computer.png.
+- **Ben, same day:** on the Extras page, "Sent once, with this box only." instead of "Charged once, with this box only." Same branch. Pictures: mockups/extras-sent-once-2026-12-29-phone.png and -computer.png.
