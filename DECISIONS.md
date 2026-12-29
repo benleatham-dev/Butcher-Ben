@@ -602,4 +602,4 @@
 
 ## "Your 4 choices" on Review (29 Dec 2026)
 - **Ben:** get rid of "In your box" and "picked by you". The line now reads "Your 4 choices" (the number follows the box size), with Edit box beside it.
-- Theme branch ben/no-in-your-box-label. **Not live, waiting for OK.** Pictures: mockups/your-choices-2026-12-29-phone.png and -computer.png.
+- **LIVE 29 Dec 2026 (PR 256).** Ben: "Yes." Pictures: mockups/your-choices-2026-12-29-phone.png and -computer.png.
