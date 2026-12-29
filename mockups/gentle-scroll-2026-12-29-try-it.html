@@ -2563,7 +2563,9 @@ input, textarea, select, .card, .product-card {
     .bb-hcar__slide, .bb-hcar__slide.is-active { transition: none; }
   }
 </style><script>/* Home page: gentle movement as you scroll (Ben, 29 Dec 2026). Each piece fades in and rises a little, once, when it
-   comes into view. Photos also settle by a degree or so, like a print put down on a table.
+   comes into view. Pictures in a row come in straight and all together. The flick (one after another, each settling by a
+   degree or so) is kept for the photo cards near the top only, and Ben's photo settles the same way
+   (Ben, 29 Dec 2026: "okay to have it sometimes", not on every row).
    - Only pieces still below the screen when the page loads are touched, so nothing already showing can blink out.
    - If this file does not load, or the visitor has "reduce motion" on, the page is simply still.
    - Uses translate and rotate, never transform, so the tilt already on the photos is kept.
@@ -2571,13 +2573,13 @@ input, textarea, select, .card, .product-card {
 (function () {
   if (!('IntersectionObserver' in window) || !window.CSS || !CSS.supports('translate', '0 1px')) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // Pieces in one group arrive one after another; the group starts when any part of it is in view.
+  // Second list: pieces side by side, which arrive together once the first is in view (the photo cards: one after another).
+  var FLICK = '.bb-value__item', STEP = 90;
   var GROUPS = [
     ['.bb-value .bb-h2', '.bb-steps .bb-center', '.bb-compare .bb-h2, .bb-compare__sub', '.bb-compare__scroll', '.bb-range .bb-h2', '.bb-ben__grid > div:last-child', '.bb-principles > .bb-h2', '.bb-reviews .bb-h2', '.bb-faq .bb-h2', '.bb-faq__list'],
     ['.bb-value__item', '.bb-step', '.bb-range__row > *', '.bb-principle', '.bb-reviews__card'],
     ['.bb-ben__photo']
   ];
-  var STEP = 90, MOST = 4; // gap between neighbours (ms), and how many wait their turn before the rest come together
   function start() {
     var line = window.innerHeight, sets = [];
     GROUPS.forEach(function (list, kind) {
@@ -2587,7 +2589,7 @@ input, textarea, select, .card, .product-card {
           var by = [];
           els.forEach(function (e) { var g = by.filter(function (x) { return x[0].parentNode === e.parentNode; })[0]; if (g) g.push(e); else by.push([e]); });
           by.forEach(function (g) {
-            // Stacked one under another (phones), each waits until it is reached; side by side, they follow each other
+            // Stacked one under another (phones), each waits until it is reached; side by side, they come in together
             var stacked = g.length > 1 && g[1].getBoundingClientRect().top >= g[0].getBoundingClientRect().bottom - 1;
             if (stacked) g.forEach(function (e) { sets.push([e]); }); else sets.push(g);
           });
@@ -2597,9 +2599,10 @@ input, textarea, select, .card, .product-card {
     sets = sets.filter(function (g) { return g[0].getBoundingClientRect().top > line && g[0].getClientRects().length; });
     var show = function (g) {
       g.forEach(function (e, i) {
-        e.style.transitionDelay = Math.min(i, MOST) * STEP + 'ms';
+        var wait = e.matches(FLICK) ? i * STEP : 0;
+        e.style.transitionDelay = wait + 'ms';
         e.classList.add('bb-rv--in');
-        setTimeout(function () { e.classList.remove('bb-rv', 'bb-rv--photo', 'bb-rv--in'); e.style.transitionDelay = ''; }, 900 + Math.min(i, MOST) * STEP);
+        setTimeout(function () { e.classList.remove('bb-rv', 'bb-rv--photo', 'bb-rv--in'); e.style.transitionDelay = ''; }, 900 + wait);
       });
     };
     // Anything above the bottom of the screen counts as reached, so a fast flick or a jump down never leaves a gap behind
@@ -2610,7 +2613,7 @@ input, textarea, select, .card, .product-card {
       en.forEach(function (x) { if (x.isIntersecting) { io.unobserve(x.target); show(x.target.bbSet); } });
     }, {root: frame, rootMargin: '100000px 100000px -8% 100000px'});
     sets.forEach(function (g) {
-      g.forEach(function (e) { e.classList.add('bb-rv'); if (e.matches('.bb-value__item, .bb-ben__photo')) e.classList.add('bb-rv--photo'); });
+      g.forEach(function (e) { e.classList.add('bb-rv'); if (e.matches(FLICK + ', .bb-ben__photo')) e.classList.add('bb-rv--photo'); });
       g[0].bbSet = g; io.observe(g[0]);
     });
   }
