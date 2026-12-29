@@ -640,3 +640,8 @@
 ## Cormorant grey very slightly darker (29 Dec 2026)
 - **Ben:** "ever so slightly, very minutely darken the cormorant". Site grey #4C453F to #49433D, halfway back to the earlier #46403A, which is shown beside it as one step darker. 51 pages checked, no old grey left. Headings and black text unchanged.
 - **Ben chose the one step darker, #46403A** ("let's go for the one step darker again"). **Live 29 Dec 2026**, theme PR 264. To undo: revert that pull request. Pictures: mockups/cormorant-touch-darker-2026-12-29-computer.png and -phone.png.
+
+## Home page four points: less wordy (29 Dec 2026)
+- **Ben:** "this block is too wordy in general", then "or do we design it differently". Taken to be "We make great meat genuinely easy" (he did not name it). Three options drawn: 1, same layout with 54 words instead of 111; 2, bigger photos with the titles as captions and no paragraphs; 3, one large photo beside a short list.
+- Height on a phone: live 1,235px; option 1 967px; option 2 674px; option 3 840px.
+- Theme branch ben/shorter-four-points holds option 1's wording only. **Not live, waiting for Ben to choose.** Pictures: mockups/four-points-options-2026-12-29-computer.png and -phone.png.
