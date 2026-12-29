@@ -594,4 +594,4 @@
 
 ## No litres, only portions and freezer drawers (29 Dec 2026)
 - **Ben:** lose "About X litres per box". It confuses customers, who want portions and freezer drawer space. Taken out of all four places: Review, its freezer pop-up, the Your box panel and the Doorstep page. The drawer sum is unchanged.
-- Theme branch ben/no-litres-on-box. **Not live, waiting for OK.** Picture: mockups/no-litres-2026-12-29.png.
+- **LIVE 29 Dec 2026** (PR 255). Ben: "Yes, push it live." Picture: mockups/no-litres-2026-12-29.png.
