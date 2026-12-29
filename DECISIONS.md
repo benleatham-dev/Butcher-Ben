@@ -587,3 +587,7 @@
 
 ## "Exceptional meat in only 3 steps" everywhere (29 Dec 2026)
 - Ben changed the home page heading himself in the Shopify editor, then said yes to matching it on How it works, Easy evenings, Family dinners, Better value meat, Meat with a story, Know your farm and persona one. **LIVE 29 Dec 2026** (PR 253).
+
+## Shorter text above the delivery dates on Review (29 Dec 2026)
+- **Ben:** take out "Your box then comes every 8 weeks on the same day." It is too many words. "Frozen, so there's no need to be home." stays. How often the box comes is still in the page title, by the Checkout button and in the subscription wording.
+- Theme branch ben/shorter-delivery-date-text. **Not live, waiting for OK.** Picture: mockups/shorter-delivery-date-text-2026-12-29.png.
