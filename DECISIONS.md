@@ -611,4 +611,5 @@
 
 ## Close the gap the frozen line left (29 Dec 2026)
 - **Ben:** "the gap that that line was in disappears, and therefore we can shrink the box." Only that gap closes, and the two stacked links on laptops sit closer. A first version that tightened the whole Review page was not what he meant and is dropped.
-- Theme branch ben/review-tighter. **Not live, waiting for OK.** Pictures: mockups/date-gap-closed-2026-12-29-phone.png and -computer.png.
+- **Ben, then:** make "Your X choices" the same size as the delivery date heading. Pictures: mockups/choices-heading-size-2026-12-29-phone.png and -computer.png.
+- **Both LIVE 29 Dec 2026 (PR 258).** Ben: "Yes, push them both live once you've done that." Pictures: mockups/date-gap-closed-2026-12-29-phone.png and -computer.png.
