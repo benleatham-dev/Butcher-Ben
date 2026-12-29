@@ -693,3 +693,7 @@
 - **Ben:** change "We make great meat genuinely easy" to "We make eating great meat genuinely easy". Home page only; the words appear nowhere else in the theme. Still two lines on most phones, three on the smallest (360px and under), one line on tablets and computers.
 - **Heading live 29 Dec 2026** (Ben: "Yes."), theme PR 276. Mock-ups: mockups/eating-great-meat-2026-12-29-phone.png, -computer.png.
 - **Ben:** "Can the tiles still look a little wonky like they do on desktop on mobile?" Same 1.2 degree tilt as computers, one leaning each way, on phones and tablets. Same height, still swipes and stops neatly. Theme branch ben/eating-great-meat. **Tiles live 29 Dec 2026** (Ben: "Yes."), theme PR 277. Mock-up: mockups/wonky-tiles-2026-12-29-phone.png.
+
+## Scroll animations removed (29 Dec 2026)
+- **Ben:** "Actually, please can we remove the scroll animations? On mobile, I'm not sure they really work very well." The fade-in as each section comes into view goes, on phones and computers. Our Range still slides on its own, and the photo cards keep their tilt.
+- Theme branch ben/no-scroll-movement. **Not live, waiting for OK.** No picture: the page looks the same once loaded.
