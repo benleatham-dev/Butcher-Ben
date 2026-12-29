@@ -617,3 +617,8 @@
 ## Delivery date boxes the same height (29 Dec 2026)
 - **Ben:** all the date boxes the same height, with the Saturday +£4.99 to the right of the date. "a box" is dropped so it fits. On phones there isn't room beside the date, so the price sits under it, in a box of the same height.
 - **LIVE 29 Dec 2026 (PR 259).** Ben: "yes, put it live". Pictures: mockups/date-boxes-same-height-2026-12-29-phone.png and -computer.png.
+
+## Choices above the delivery date on Review (29 Dec 2026)
+- **Ben:** all the choices go above the delivery date chooser. The free meat should use the space on the line above rather than a row of its own. Make the screen as tight as possible so everything shows without scrolling.
+- Done: choices first on computers (phones already did this), free meat in the next free space with its green "Free in every box" label and Change, "Your free meat" dropped, four across on bigger screens, smaller freezer picture, gaps closed.
+- Theme branch ben/choices-first. **Not live, waiting for OK.** Pictures: mockups/choices-first-2026-12-29-phone.png, -computer.png and -computer-medium-box.png.
