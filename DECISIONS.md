@@ -718,3 +718,4 @@
 - **Mock-up (ribeye):** pack size, how it's packed, how many it serves and "1 choice in your box" above the button; short facts; Ben's tip (draft, shortened from the stored cooking steps); long description moved to a drop-down.
 - **To settle:** farms and breeds per meat, ageing for lamb (badge says 14 days, text says a week) and pork (badge says 12 days, text says 7), and Ben's OK on the tips.
 - **Not live, waiting for OK.** No theme branch yet. Mock-ups: mockups/product-page-2026-12-29-phone.png, -computer.png.
+- **Ben:** "Yes" to building the layout for all the cuts, to check first. Built on theme branch ben/product-counter and drawn for all 52 cuts. Differences from the first mock-up: no "Tastes" row (nothing stored for it), no tip until Ben approves words, ageing on beef only, cooking times are our estimates rounded up. **Not live, waiting for OK.** Pictures: mockups/product-page-built-2026-12-29-phone.png, -computer.png.
