@@ -645,8 +645,8 @@
 - **Ben:** "this block is too wordy in general", then "or do we design it differently". Taken to be "We make great meat genuinely easy" (he did not name it). Three options drawn: 1, same layout with 54 words instead of 111; 2, bigger photos with the titles as captions and no paragraphs; 3, one large photo beside a short list.
 - Height on a phone: live 1,235px; option 1 967px; option 2 674px; option 3 840px.
 - Theme branch ben/shorter-four-points holds option 1's wording only. **Not live, waiting for Ben to choose.** Pictures: mockups/four-points-options-2026-12-29-computer.png and -phone.png.
-- **Ben:** "what about the photos on a slider like gruns on mobile". Built: photo cards that swipe sideways on phones and tablets with the next one peeking in, four in a row on computers, one short sentence each. 577px tall on a phone against 1,235px live. Home page only. Same theme branch. **Not live, waiting for OK.** Pictures: mockups/four-points-slider-2026-12-29-computer.png and -phone.png.
+- **Ben:** "what about the photos on a slider like gruns on mobile". Built: photo cards that swipe sideways on phones and tablets with the next one peeking in, four in a row on computers, one short sentence each. 577px tall on a phone against 1,235px live. Home page only. Same theme branch. **Live 29 Dec 2026** (Ben: "yes, put them both live"), theme PR 266. Pictures: mockups/four-points-slider-2026-12-29-computer.png and -phone.png.
 
 ## Ben's Principles shorter on phones (29 Dec 2026)
 - **Ben:** "Shrink the principles". On phones the four boxes become a short list, drawing on the left, words beside it: 513px tall, was 1,164px. Words, tablets and computers unchanged.
-- Theme branch ben/shorter-principles. **Not live, waiting for OK.** Picture: mockups/principles-short-list-2026-12-29-phone.png.
+- Theme branch ben/shorter-principles. **Live 29 Dec 2026** (Ben: "yes, put them both live"), theme PR 265. Picture: mockups/principles-short-list-2026-12-29-phone.png.
