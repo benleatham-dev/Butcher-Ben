@@ -621,5 +621,5 @@
 ## Choices above the delivery date on Review (29 Dec 2026)
 - **Ben:** all the choices go above the delivery date chooser. The free meat should use the space on the line above rather than a row of its own. Make the screen as tight as possible so everything shows without scrolling.
 - Done: choices first on computers (phones already did this), free meat in the next free space with its green "Free in every box" label and Change, "Your free meat" dropped, four across on bigger screens, smaller freezer picture, gaps closed.
-- Theme branch ben/choices-first. **Not live, waiting for OK.** Pictures: mockups/choices-first-2026-12-29-phone.png, -computer.png and -computer-medium-box.png.
-- **Ben, same day:** the delivery date is in a white box and the choices aren't, which looks funny. Now the choices sit in a matching white box, with the items styled like the date boxes. Same branch. **Not live, waiting for OK.** Pictures: mockups/choices-white-box-2026-12-29-phone.png, -computer.png and -computer-medium-box.png.
+- First version, loose on the cream background (not used). Pictures: mockups/choices-first-2026-12-29-phone.png, -computer.png and -computer-medium-box.png.
+- **Ben, same day:** the delivery date is in a white box and the choices aren't, which looks funny. Now the choices sit in a matching white box, with the items styled like the date boxes. **Live 29 Dec 2026 (Ben: "yes, put it live"), theme PR 260.** To undo: revert that pull request. Pictures: mockups/choices-white-box-2026-12-29-phone.png, -computer.png and -computer-medium-box.png.
