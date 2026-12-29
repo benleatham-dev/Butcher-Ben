@@ -2959,7 +2959,7 @@ input, textarea, select, .card, .product-card {
    It moves a wrapper with a transform (smooth at slow speeds, where moving scrollLeft judders on phones) and hands the
    place over to the row's real scroll position the moment it is touched. Styles: .bb-range__track in assets/bb-home.css. */
 (function () {
-  var SPEED = 24, REST = 1500; // pixels a second; ms at each end
+  var SPEED = 29, REST = 1500; // pixels a second; ms at each end
   function setup(row) {
     if (!row.children.length || !row.animate || !('IntersectionObserver' in window)) return;
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
