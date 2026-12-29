@@ -590,4 +590,4 @@
 
 ## Shorter text above the delivery dates on Review (29 Dec 2026)
 - **Ben:** take out "Your box then comes every 8 weeks on the same day." It is too many words. "Frozen, so there's no need to be home." stays. How often the box comes is still in the page title, by the Checkout button and in the subscription wording.
-- Theme branch ben/shorter-delivery-date-text. **Not live, waiting for OK.** Picture: mockups/shorter-delivery-date-text-2026-12-29.png.
+- **LIVE 29 Dec 2026** (PR 254). Ben: "Yes, better." Picture: mockups/shorter-delivery-date-text-2026-12-29.png.
