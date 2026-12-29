@@ -658,3 +658,8 @@
 ## Home page reviews swipe on phones (29 Dec 2026)
 - **Ben:** "also put the reviews on sliders on mobile too". Uses the swipe option the landing pages already have. 665px tall on a phone, was 1,389px. Tablets and computers unchanged. Position on the page unchanged; moving them up was suggested, no answer yet.
 - Theme branch ben/reviews-swipe. **Live 29 Dec 2026** (Ben: "Yes, put them live, but don't move them."), theme PR 268. The reviews stay where they are on the page. Picture: mockups/reviews-swipe-2026-12-29-phone.png.
+
+## Home page: gentle movement as you scroll (29 Dec 2026)
+- **Ben:** "Can we design a version that has very subtle animations as you scroll?" Pieces fade in and rise 14px, once, as you reach them (under a second); cards in a row follow each other; photos settle by about a degree. Nothing loops or bounces. The hero does not move. Home page only.
+- Checked 320 to 1920px, slow scroll and a jump to the bottom: nothing left hidden, no layout shift. Still for "reduce motion" and if the file does not load. Computers scroll an inner frame in this theme; the script allows for it.
+- Theme branch ben/gentle-scroll. **Not live, waiting for OK.** Mock-ups: mockups/gentle-scroll-2026-12-29-try-it.html, -phone.mp4, -computer.mp4.
