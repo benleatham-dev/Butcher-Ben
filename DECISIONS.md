@@ -616,4 +616,4 @@
 
 ## Delivery date boxes the same height (29 Dec 2026)
 - **Ben:** all the date boxes the same height, with the Saturday +£4.99 to the right of the date. "a box" is dropped so it fits. On phones there isn't room beside the date, so the price sits under it, in a box of the same height.
-- Theme branch ben/date-boxes-same-height. **Not live, waiting for OK.** Pictures: mockups/date-boxes-same-height-2026-12-29-phone.png and -computer.png.
+- **LIVE 29 Dec 2026 (PR 259).** Ben: "yes, put it live". Pictures: mockups/date-boxes-same-height-2026-12-29-phone.png and -computer.png.
