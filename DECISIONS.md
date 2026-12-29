@@ -609,6 +609,6 @@
 - **Ben, then:** make it say "Comes frozen, so there’s no need to be home."
 - **LIVE 29 Dec 2026 (PR 257).** Ben: "Yes, put it live." Pictures: mockups/frozen-line-lower-2026-12-29-phone.png and -computer.png.
 
-## Less space on Review (29 Dec 2026)
-- **Ben:** "move everything up so we can gain more space." Gaps closed up under the heading, in the delivery card and above "Your 4 choices". No words, text sizes or order changed.
-- Theme branch ben/review-tighter. **Not live, waiting for OK.** Pictures: mockups/review-less-space-2026-12-29-phone.png and -computer.png.
+## Close the gap the frozen line left (29 Dec 2026)
+- **Ben:** "the gap that that line was in disappears, and therefore we can shrink the box." Only that gap closes, and the two stacked links on laptops sit closer. A first version that tightened the whole Review page was not what he meant and is dropped.
+- Theme branch ben/review-tighter. **Not live, waiting for OK.** Pictures: mockups/date-gap-closed-2026-12-29-phone.png and -computer.png.
