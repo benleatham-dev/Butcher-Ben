@@ -702,8 +702,8 @@
 - **Ben:** rename the "Our Range" heading on the home page to "In today's box", not in the menu. The "Explore our range" button is unchanged too.
 - Raised with Ben: the row shows the whole range, not one day's box, so some people could take it as a set box.
 - **Ben then chose:** "Available in today's box", which makes clear it is a choice. Same mock-up files, updated.
-- Theme branch ben/todays-box. **Not live, waiting for OK.** Mock-ups: mockups/todays-box-2026-12-29-phone.png, -computer.png.
+- Theme branch ben/todays-box. **Live 29 Dec 2026** (Ben: "Yes, put it live."), theme PR 279. Mock-ups: mockups/todays-box-2026-12-29-phone.png, -computer.png.
 
 ## The range goes round in a loop (29 Dec 2026)
 - **Ben:** "if you slide too far, it goes all the way to a white screen on the phone. Can it just go back round again?" After the last cut comes the first again, in both directions, sliding or swiped. The white screen was not reproduced here; the likely cause is the phone's own scrolling and ours adding together near the end, so now only one thing moves the row.
-- Theme branch ben/range-loop. **Not live, waiting for OK.** Mock-ups: mockups/range-loop-2026-12-29-try-it.html, -phone.mp4, -computer.mp4.
+- Theme branch ben/range-loop. **Live 29 Dec 2026** (Ben: "Yes, put it live."), theme PR 280. Mock-ups: mockups/range-loop-2026-12-29-try-it.html, -phone.mp4, -computer.mp4.
