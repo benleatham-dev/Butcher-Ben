@@ -631,3 +631,7 @@
 ## "Add ons" step renamed in the box builder tracker (29 Dec 2026)
 - **Ben:** "Rename it to extras", then "Or specials. Specials." Set to "Specials", with "Extras" shown beside it to compare. Only the progress tracker changes.
 - **Live 29 Dec 2026 as "Extras" (Ben: "Okay, let's go extras."), theme PR 262.** To undo: revert that pull request. Pictures: mockups/specials-step-2026-12-29-phone.png and -computer.png.
+
+## "Extras" on Review and in the basket too (29 Dec 2026)
+- **Ben:** "yes, change those to extras too." Review (heading and price box), the "Your box" panel, the basket summary and the "none available" line. Left alone: the subscription wording box on Review, the Terms, and the How it works page.
+- Theme branch ben/extras-everywhere. **Not live, waiting for OK.** Pictures: mockups/extras-review-basket-2026-12-29-phone.png and -computer.png.
