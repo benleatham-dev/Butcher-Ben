@@ -683,3 +683,7 @@
 - **Ben:** "Could we make the range subtly, gently scroll on its own... Unless someone grabs it, in which case they can do it themselves manually." Drifts at 24px a second (a card about every 10 seconds), rests at the end, drifts back. Once someone swipes or drags it, it stays where they leave it. A resting mouse holds it. New: it can be dragged with a mouse. Home page only, with a tick box to turn it off.
 - Theme branch ben/range-drift. **Live 29 Dec 2026** at the faster speed (Ben: "Yes."), theme PR 273. Mock-ups: mockups/range-drift-2026-12-29-try-it.html, -phone.mp4, -computer.mp4.
 - **Ben:** "Could be maybe 20% faster." Now 29px a second (a card about every 8 seconds). Same mock-up files, updated.
+
+## Ben's Principles heading on phones (29 Dec 2026)
+- **Ben:** "left align the Ben's principles header on mobile... a little bit more space above them, below the Meet Ben button." Heading lines up with the letter above; gap from the button 48px to 68px. Phones only (under 640px).
+- Theme branch ben/principles-left. **Not live, waiting for OK.** Mock-up: mockups/principles-left-2026-12-29-phone.png.
