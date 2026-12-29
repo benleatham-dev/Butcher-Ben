@@ -657,4 +657,4 @@
 
 ## Home page reviews swipe on phones (29 Dec 2026)
 - **Ben:** "also put the reviews on sliders on mobile too". Uses the swipe option the landing pages already have. 665px tall on a phone, was 1,389px. Tablets and computers unchanged. Position on the page unchanged; moving them up was suggested, no answer yet.
-- Theme branch ben/reviews-swipe. **Not live, waiting for OK.** Picture: mockups/reviews-swipe-2026-12-29-phone.png.
+- Theme branch ben/reviews-swipe. **Live 29 Dec 2026** (Ben: "Yes, put them live, but don't move them."), theme PR 268. The reviews stay where they are on the page. Picture: mockups/reviews-swipe-2026-12-29-phone.png.
