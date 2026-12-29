@@ -691,5 +691,5 @@
 
 ## "We make eating great meat genuinely easy" (29 Dec 2026)
 - **Ben:** change "We make great meat genuinely easy" to "We make eating great meat genuinely easy". Home page only; the words appear nowhere else in the theme. Still two lines on most phones, three on the smallest (360px and under), one line on tablets and computers.
-- Theme branch ben/eating-great-meat. **Not live, waiting for OK.** Mock-ups: mockups/eating-great-meat-2026-12-29-phone.png, -computer.png.
-- **Ben:** "Can the tiles still look a little wonky like they do on desktop on mobile?" Same 1.2 degree tilt as computers, one leaning each way, on phones and tablets. Same height, still swipes and stops neatly. Same branch. Mock-up: mockups/wonky-tiles-2026-12-29-phone.png.
+- **Heading live 29 Dec 2026** (Ben: "Yes."), theme PR 276. Mock-ups: mockups/eating-great-meat-2026-12-29-phone.png, -computer.png.
+- **Ben:** "Can the tiles still look a little wonky like they do on desktop on mobile?" Same 1.2 degree tilt as computers, one leaning each way, on phones and tablets. Same height, still swipes and stops neatly. Theme branch ben/eating-great-meat. **Tiles not live, waiting for OK.** Mock-up: mockups/wonky-tiles-2026-12-29-phone.png.
