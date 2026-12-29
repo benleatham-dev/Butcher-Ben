@@ -650,3 +650,7 @@
 ## Ben's Principles shorter on phones (29 Dec 2026)
 - **Ben:** "Shrink the principles". On phones the four boxes become a short list, drawing on the left, words beside it: 513px tall, was 1,164px. Words, tablets and computers unchanged.
 - Theme branch ben/shorter-principles. **Live 29 Dec 2026** (Ben: "yes, put them both live"), theme PR 265. Picture: mockups/principles-short-list-2026-12-29-phone.png.
+
+## Home page three steps: one short line each (29 Dec 2026)
+- **Ben:** shorten the text: "choose from 4 sizes from £92", no choices per size, drop "Change your selection with every box" (his message read "go to the bit", taken as "get rid of") and drop "You can change, pause or skip". Home page only; the £92 follows the live price.
+- Theme branch ben/shorter-steps. **Not live, waiting for OK.** Pictures: mockups/shorter-steps-2026-12-29-computer.png and -phone.png.
