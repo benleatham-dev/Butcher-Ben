@@ -630,4 +630,4 @@
 
 ## "Add ons" step renamed in the box builder tracker (29 Dec 2026)
 - **Ben:** "Rename it to extras", then "Or specials. Specials." Set to "Specials", with "Extras" shown beside it to compare. Only the progress tracker changes.
-- Theme branch ben/extras-step. **Not live, waiting for OK.** Pictures: mockups/specials-step-2026-12-29-phone.png and -computer.png.
+- **Live 29 Dec 2026 as "Extras" (Ben: "Okay, let's go extras."), theme PR 262.** To undo: revert that pull request. Pictures: mockups/specials-step-2026-12-29-phone.png and -computer.png.
