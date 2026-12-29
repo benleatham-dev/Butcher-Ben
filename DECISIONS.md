@@ -673,3 +673,7 @@
 - **Backgrounds, Ben chose:** "As they are now. The same cream... Just do make them alternate." So version A, cream #F6F3EE; B dropped. Pictures updated. Still not live.
 - **Scroll movement, Ben:** "I did like the way that the photo on the Meet Ben section came in first and then the letters came in later." Ben's photo now comes in first and his letter (words and button together) 0.4 seconds after. The gentle-scroll mock-up files now show this and the alternating backgrounds together. Still not live.
 - **Live 29 Dec 2026** (Ben: "Yes."): alternating backgrounds, same cream (theme PR 269), and the scroll movement (theme PR 270).
+
+## Home page: a refresh starts at the top (29 Dec 2026)
+- **Ben:** "The website seems to be opening on the footer whenever I refresh. That's not right." Test copy: phones reopen the page where it was left, so a refresh at the bottom opens on the footer (once, a refresh part-way down also landed on it). Same with and without the new scroll movement. Computers always opened at the top in the test, so if Ben saw it on a computer the cause is something else.
+- Fix: a refresh always starts at the top; the back button still returns to the same place. Checked at 8 widths, 320 to 1280px. Theme branch ben/refresh-top. **Not live, waiting for OK.**
