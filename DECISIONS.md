@@ -676,4 +676,4 @@
 
 ## Home page: a refresh starts at the top (29 Dec 2026)
 - **Ben:** "The website seems to be opening on the footer whenever I refresh. That's not right." Test copy: phones reopen the page where it was left, so a refresh at the bottom opens on the footer (once, a refresh part-way down also landed on it). Same with and without the new scroll movement. Computers always opened at the top in the test, so if Ben saw it on a computer the cause is something else.
-- Fix: a refresh always starts at the top; the back button still returns to the same place. Checked at 8 widths, 320 to 1280px. Theme branch ben/refresh-top. **Not live, waiting for OK.**
+- Fix: a refresh always starts at the top; the back button still returns to the same place. Checked at 8 widths, 320 to 1280px. Theme branch ben/refresh-top. **Live 29 Dec 2026** (Ben: "Yes, put it live."), theme PR 271.
