@@ -687,4 +687,8 @@
 
 ## Ben's Principles heading on phones (29 Dec 2026)
 - **Ben:** "left align the Ben's principles header on mobile... a little bit more space above them, below the Meet Ben button." Heading lines up with the letter above; gap from the button 48px to 68px. Phones only (under 640px).
-- Theme branch ben/principles-left. **Not live, waiting for OK.** Mock-up: mockups/principles-left-2026-12-29-phone.png.
+- Theme branch ben/principles-left. **Live 29 Dec 2026** (Ben: "Yes."), theme PR 274. Mock-up: mockups/principles-left-2026-12-29-phone.png.
+
+## "We make eating great meat genuinely easy" (29 Dec 2026)
+- **Ben:** change "We make great meat genuinely easy" to "We make eating great meat genuinely easy". Home page only; the words appear nowhere else in the theme. Still two lines on most phones, three on the smallest (360px and under), one line on tablets and computers.
+- Theme branch ben/eating-great-meat. **Not live, waiting for OK.** Mock-ups: mockups/eating-great-meat-2026-12-29-phone.png, -computer.png.
