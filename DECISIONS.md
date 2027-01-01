@@ -720,3 +720,8 @@
 - **Not live, waiting for OK.** No theme branch yet. Mock-ups: mockups/product-page-2026-12-29-phone.png, -computer.png.
 - **Ben:** "Yes" to building the layout for all the cuts, to check first. Built on theme branch ben/product-counter and drawn for all 52 cuts. Differences from the first mock-up: no "Tastes" row (nothing stored for it), no tip until Ben approves words, ageing on beef only, cooking times are our estimates rounded up. **Not live, waiting for OK.** Pictures: mockups/product-page-built-2026-12-29-phone.png, -computer.png.
 - **Ben:** lose the "Boxes from £92, delivered free..." line under the button, "too much information. Other than that, I think it looks good." Done; same picture files, updated. **Still not live, waiting for a clear yes.**
+
+## Thursday 7 and Friday 8 January, and showing full days (1 Jan 2027)
+- **Ben:** "I think we have to block off Thursday and Friday now", then asked to see how it might look on the delivery date selector.
+- **Blocking them:** ready on theme branch ben/close-7-8-jan, new orders only, so renewals and boxes already booked keep their day. **Not live, waiting for OK and for Ben to confirm the dates.** Wednesday 6 (31 orders) and Saturday 9 stay open.
+- **Showing them:** A = full days stay in the row, crossed out, "Fully booked" (recommended; built on theme branch ben/booked-dates). B = one line above the dates. Only for days that really are full; bank holidays still just don't appear. **Not live, waiting for OK.** Mock-ups: mockups/fully-booked-dates-2027-01-01-phone.png, -computer.png.
