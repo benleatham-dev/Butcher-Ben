@@ -731,4 +731,4 @@
 
 ## Delivery news bar back at the top (2 Jan 2027)
 - **Ben:** bring back the bar that used to say "First boxes arrive…", now saying that due to high demand the next delivery date is Thursday 14 January. He is having the dates before then blocked in another chat.
-- **Ready** on theme branch ben/delivery-news-bar, using the existing "Launch note" setting: "Due to high demand, the next delivery day available is Thursday 14 January". It shows on every page and in the basket. **Not live, waiting for OK and for Friday 8, Saturday 9, Tuesday 12 and Wednesday 13 to be blocked**, so the words are true. Picture: mockups/delivery-news-bar-2027-01-02.png.
+- **Ready** on theme branch ben/delivery-news-bar, using the existing "Launch note" setting: "Due to high demand, the next delivery day available is Thursday 14th Jan". It shows on every page and in the basket. **Not live, waiting for OK and for Friday 8, Saturday 9, Tuesday 12 and Wednesday 13 to be blocked**, so the words are true. Picture: mockups/delivery-news-bar-2027-01-02.png.
