@@ -739,3 +739,4 @@
 
 ## 8, 9, 12 and 13 January blocked (2 Jan 2027)
 - **Ben:** "Actually, please can you block the dates?" (instead of the other chat). **Live 2 Jan 2027**, theme PR 289: blocked for new orders and shown as fully booked. First day to pick: Thursday 14 January, matching the bar.
+- **Ben, later on 2 Jan:** "Please remove the build your box from the ticker tape." Button taken out of the delivery news bar, words kept: **live 2 Jan 2027**, theme PR 290. Picture: mockups/delivery-news-bar-no-button-2027-01-02.png.
