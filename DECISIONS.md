@@ -736,3 +736,6 @@
 
 ## Lamb Cutlets and Pork Chops off sale (2 Jan 2027)
 - **Ben:** "Please remove lamb cutlets and pork chops from the website." Took the "live" tag off both (nothing deleted). To bring one back: add the tag "live" again.
+
+## 8, 9, 12 and 13 January blocked (2 Jan 2027)
+- **Ben:** "Actually, please can you block the dates?" (instead of the other chat). **Live 2 Jan 2027**, theme PR 289: blocked for new orders and shown as fully booked. First day to pick: Thursday 14 January, matching the bar.
