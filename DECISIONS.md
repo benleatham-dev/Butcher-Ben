@@ -732,3 +732,7 @@
 ## Delivery news bar back at the top (2 Jan 2027)
 - **Ben:** bring back the bar that used to say "First boxes arrive…", now saying that due to high demand the next delivery date is Thursday 14 January. He is having the dates before then blocked in another chat.
 - **Ready** on theme branch ben/delivery-news-bar, using the existing "Launch note" setting: "Due to high demand, the next delivery day available is Thu 14th Jan". It shows on every page and in the basket. **Not live, waiting for OK and for Friday 8, Saturday 9, Tuesday 12 and Wednesday 13 to be blocked**, so the words are true. Picture: mockups/delivery-news-bar-2027-01-02.png.
+- **Ben: "Please just put it up. The other chat's blocking them."** Bar **live 2 Jan 2027**, theme PR 288. Change or clear the "Launch note" setting when the next free day moves.
+
+## Lamb Cutlets and Pork Chops off sale (2 Jan 2027)
+- **Ben:** "Please remove lamb cutlets and pork chops from the website." Took the "live" tag off both (nothing deleted). To bring one back: add the tag "live" again.
