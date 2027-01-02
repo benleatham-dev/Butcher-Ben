@@ -728,3 +728,7 @@
 - **Ben, then:** "Please block Wednesday, Thursday." Wednesday 6 and Thursday 7 closed to new orders: **live 1 Jan 2027**, theme PR 284. Friday 8 left open until Ben has seen the numbers (16 boxes leave Thursday 7 for Friday, 1 leaves Friday 8 for Saturday). Option A for showing full days: still waiting for a clear yes.
 - **Ben: "Yes do it"** to blocking Friday 8 and Saturday 9 and putting option A live. **Live 1 Jan 2027**, theme PRs 285 (dates) and 286 (design). The first day a new order can pick is Tuesday 12 January. On phones at most the last four full days show, so there are never more than three rows. Picture: mockups/fully-booked-dates-live-2027-01-01.png.
 - **Ben, minutes later:** "Actually, please remove the block on Friday. And Saturday." Both open again: **live 1 Jan 2027**, theme PR 287. 5, 6 and 7 January stay blocked and show as fully booked.
+
+## Delivery news bar back at the top (2 Jan 2027)
+- **Ben:** bring back the bar that used to say "First boxes arrive…", now saying that due to high demand the next delivery date is Thursday 14 January. He is having the dates before then blocked in another chat.
+- **Ready** on theme branch ben/delivery-news-bar, using the existing "Launch note" setting: "Due to high demand, our next available delivery date is Thursday 14 January". It shows on every page and in the basket. **Not live, waiting for OK and for Friday 8, Saturday 9, Tuesday 12 and Wednesday 13 to be blocked**, so the words are true. Picture: mockups/delivery-news-bar-2027-01-02.png.
